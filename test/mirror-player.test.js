@@ -2,6 +2,8 @@ const assert = require('assert');
 const { loadPlayer } = require('./support/env');
 
 const Player = loadPlayer();
+// The real Player.actions.play, before setup() replaces Player.actions.
+const realPlay = Player.actions.play;
 const cat = 'https://files.catbox.moe/a.mp3';
 const fat = 'https://files.fatbox.moe/a.mp3';
 
@@ -11,6 +13,8 @@ const setup = (mode, props = {}) => {
   plays = [];
   errors = [];
   Player.config.fatboxRerouter = mode;
+  Player.config.allow = [ 'catbox.moe', 'fatbox.moe' ];
+  Player.config.filters = [];
   Player.audio = { src: cat, paused: false, dataset: { id: 'main' } };
   Player.actions = {};
   Player.play = (sound, opts) => plays.push([ sound, opts ]);
@@ -40,12 +44,53 @@ assert.strictEqual(plays[0][0], p);
 assert.strictEqual(plays[0][1].paused, false);
 assert.strictEqual(errors.length, 0);
 
-// the mirror failing too runs the normal dead path
+// the mirror failing too runs the normal dead path, and puts the sound back on its own link
+// (the element keeps the mirror: reloading it would fail into a fresh retry, without end)
 fail();
 assert.ok(p.error);
 assert.strictEqual(Player._failStreak, 1);
 assert.strictEqual(plays.length, 1);
 assert.strictEqual(errors.length, 1);
+assert.strictEqual(p.src, cat, 'both failed: back on the original link');
+assert.strictEqual(p._mirrorTried, undefined);
+assert.strictEqual(Player.audio.src, fat, 'the element is not reloaded');
+clearTimeout(Player._errorAdvanceTO);
+
+// clicking it again reloads the original link (not the mirror the element still holds)...
+Player.audio.error = { code: 4 };
+realPlay(p, { paused: true });
+assert.strictEqual(Player.audio.src, cat, 'the retry loads the original link');
+// ...so its failure starts a new cycle with one mirror retry
+fail();
+assert.strictEqual(p.src, fat);
+assert.strictEqual(plays.length, 2);
+
+// a mirror host that isn't in Allowed Hosts gets no retry
+p = setup('error');
+Player.config.allow = [ 'catbox.moe' ];
+fail();
+assert.strictEqual(p.src, cat);
+assert.strictEqual(plays.length, 0);
+assert.ok(p.error);
+clearTimeout(Player._errorAdvanceTO);
+
+// nor one that's filtered
+p = setup('error');
+Player.config.filters = [ fat ];
+fail();
+assert.strictEqual(plays.length, 0);
+assert.ok(p.error);
+clearTimeout(Player._errorAdvanceTO);
+
+// Always mode: a failed fatbox load retries catbox, unless catbox was removed from Allowed Hosts
+p = setup('always', { src: fat });
+fail();
+assert.strictEqual(p.src, cat);
+p = setup('always', { src: fat });
+Player.config.allow = [ 'fatbox.moe' ];
+fail();
+assert.strictEqual(p.src, fat);
+assert.strictEqual(plays.length, 0);
 clearTimeout(Player._errorAdvanceTO);
 
 // off mode: straight to dead, src untouched
@@ -89,5 +134,24 @@ const warn = mode => {
 };
 assert.ok(!/Fatbox Rerouter/.test(warn('error')));
 assert.ok(/Fatbox Rerouter/.test(warn('off')));
+
+// --- the shared helper the downloads use too ---
+setup('error');
+const alt = Player.posts.mirrorAlternate;
+assert.strictEqual(alt({ src: cat, _origSrc: cat }), fat);
+assert.strictEqual(alt({ src: cat, _origSrc: cat, _mirrorTried: true }), null, 'already tried');
+assert.strictEqual(alt({ src: cat }), fat, 'a bare URL (an image, a link with no sound)');
+Player.config.allow = [ 'catbox.moe' ];
+assert.strictEqual(alt({ src: cat, _origSrc: cat }), null, 'not an allowed host');
+Player.config.fatboxRerouter = 'always';
+Player.config.allow = [ 'fatbox.moe' ];
+assert.strictEqual(alt({ src: fat, _origSrc: cat }), null, 'always: catbox not allowed');
+// A download found the sound only on the mirror: it plays from there too, unless its link changed meanwhile.
+const s1 = { src: cat, _origSrc: cat };
+Player.posts.keepMirror(s1, cat, fat);
+assert.deepStrictEqual([ s1.src, s1._mirrorTried ], [ fat, true ]);
+const s2 = { src: fat, _origSrc: cat };
+Player.posts.keepMirror(s2, cat, fat);
+assert.strictEqual(s2._mirrorTried, undefined, 'link changed mid-download');
 
 console.log('mirror-player tests passed');

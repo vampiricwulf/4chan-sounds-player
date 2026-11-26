@@ -1,5 +1,4 @@
 const selectors = require('../../selectors');
-const { alternateSrc } = require('../../mirror');
 const controlsTemplate = require('../controls/templates/controls.tpl');
 
 module.exports = {
@@ -682,15 +681,28 @@ module.exports = {
       return false;
     }
     const sound = data.sounds[data.index];
-    const alt = sound && !sound._mirrorTried && alternateSrc(sound.src, sound._origSrc, Player.config.fatboxRerouter);
+    const alt = sound && Player.posts.mirrorAlternate(sound);
     if (alt) {
+      // Only resume what was playing: an expanded image found by Expand All Images isn't
+      // started, and a video waiting for both to load resumes from its canplaythrough
+      // listeners. Read before the src change, which leaves the element paused.
+      const wasPlaying = !data.master.paused;
       // Drop a pending rerouter swap so it can't overwrite the mirror, then retry once.
       audio._pendingReroute && audio._pendingReroute();
       sound._mirrorTried = true;
       sound.src = alt;
       audio.src = alt;
-      data.master.play().catch(() => {});
+      // The sound is also the playlist's: its row links should use the new src.
+      Player.playlist.refreshRow(sound);
+      wasPlaying && data.master.play().catch(() => {});
       return true;
+    }
+    // The mirror failed too: go back to the sound's own link for the next try. The element
+    // is left alone: loading it again would only fail into a new retry.
+    if (sound && sound._mirrorTried) {
+      delete sound._mirrorTried;
+      typeof sound._origSrc === 'string' && (sound.src = Player.posts.rerouteSrc(sound._origSrc));
+      Player.playlist.refreshRow(sound);
     }
     if (data.sounds.length < 2 || ++data.failed >= data.sounds.length
       // With Repeat off there's nothing after the last one.

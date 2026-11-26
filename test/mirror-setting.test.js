@@ -65,6 +65,18 @@ assert.strictEqual(mig.version, '3.8.0');
   assert.strictEqual(sound.src, cat);
   assert.strictEqual(sound._mirrorTried, undefined);
 
+  // --- Off -> On error: dead catbox sounds get their retry (their link doesn't change) ---
+  const other = { src: 'https://example.com/b.mp3', _origSrc: 'https://example.com/b.mp3', error: {} };
+  Object.assign(sound, { src: cat, error: {} });
+  Player.sounds.push(other);
+  let deadChanges = 0;
+  Player.on('dead-change', () => deadChanges++);
+  Player.set('fatboxRerouter', 'error');
+  assert.strictEqual(sound.src, cat);
+  assert.strictEqual(sound.error, undefined, 'dead catbox sound cleared');
+  assert.ok(other.error, 'a non-catbox sound stays dead');
+  assert.strictEqual(deadChanges, 1);
+
   console.log('mirror-setting tests passed');
 })().catch(err => {
   console.error(err);

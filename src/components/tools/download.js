@@ -131,8 +131,11 @@ const downloadTool = module.exports = {
       // middle, which is harmless once the real one follows it.
       const base = name.replace(videoUtil.MEDIA_EXTENSION_RE, '') || 'download';
       name = safeFileName(urlExt ? `${base}.${urlExt}` : name);
-      // A catbox link that fails is retried once on the fatbox mirror (no origin: URL-only caller).
-      const blob = await mirror.retryOnMirror(get, src, mirror.alternateSrc(src, undefined, Player.config.fatboxRerouter));
+      // A catbox link that fails is retried once on the fatbox mirror. The sound behind the
+      // link, if it's one, has the original link (Always mode falls back to it) and the
+      // retry state; anything else (an image) goes by its URL alone.
+      const sound = Player.sounds.concat(Player.filteredSounds, [ ...Player.playlist._removed.values() ]).find(s => s.src === src);
+      const blob = await mirror.retryOnMirror(get, src, Player.posts.mirrorAlternate(sound || { src }));
       // Nothing to go on from the link (a local file's blob: URL): name it by its type.
       const typeExt = !urlExt && !videoUtil.MEDIA_EXTENSION_RE.test(name) && MEDIA_EXTENSIONS[(blob.type || '').split(';')[0]];
       typeExt && (name = `${name}.${typeExt}`);
@@ -255,7 +258,9 @@ const downloadTool = module.exports = {
     // abort is re-attached so Skip and Cancel reach whichever request is current.
     const getSound = (data, sound, src) => {
       const { catch: onError, ...args } = getArgs(data, sound, 'sound');
-      const req = mirror.retryOnMirror(u => get(u, args), src, mirror.alternateSrc(src, sound._origSrc, Player.config.fatboxRerouter));
+      const req = mirror.retryOnMirror(u => get(u, args), src, Player.posts.mirrorAlternate({ ...sound, src }),
+        // Found only on the mirror: play it from there too.
+        alt => Player.posts.keepMirror(sound, src, alt));
       const p = req.catch(onError);
       p.abort = req.abort;
       return p;

@@ -27,6 +27,30 @@ function rerouteSrc(src) {
 module.exports = {
   rerouteSrc,
 
+  /**
+   * The other catbox/fatbox host to retry a failed sound on, or null: none for the mode,
+   * already tried for this sound, or a host the user removed from Allowed Hosts or filtered.
+   * `sound` can be a plain { src, _origSrc } for a URL with no sound behind it.
+   */
+  mirrorAlternate(sound) {
+    const alt = !sound._mirrorTried && mirror.alternateSrc(sound.src, sound._origSrc, Player.config.fatboxRerouter);
+    // The retry goes to another host than the one checked when the post was parsed: check it too.
+    return alt && !Player.disallowedSound({ ...sound, src: alt }) ? alt : null;
+  },
+
+  /**
+   * A download only found `sound` on its mirror: keep it there for playback too, unless its
+   * link changed from `src` meanwhile (the Fatbox Rerouter setting changed mid-download).
+   */
+  keepMirror(sound, src, alt) {
+    if (sound.src !== src) {
+      return;
+    }
+    sound._mirrorTried = true;
+    sound.src = alt;
+    Player.playlist.refreshRow(sound);
+  },
+
   initialize() {
     // "Include Video" applies to the open thread straight away (it needed a reload): drop
     // the thread's standalone videos it no longer allows, then parse the posts again to add
@@ -46,11 +70,14 @@ module.exports = {
       Player.posts.addPosts(document.body, true);
       Player.trigger('filters-applied');
     });
-    Player.on('config:fatboxRerouter', () => {
+    Player.on('config:fatboxRerouter', (value, previous) => {
       // Re-derive src from each sound's stored original. Idempotent and safe to repeat.
       // fatbox is a byte-identical mirror so sound.tags (ID3) stays valid; no cache wipe.
       let changed = false;
       let deadCleared = false;
+      // Off -> On error keeps every link, but dead catbox sounds now have a retry to make.
+      const retryDead = mirror.normalizeMode(previous) === 'off' && mirror.normalizeMode(value) !== 'off';
+      const retryable = [];
       Player.allSounds(sound => {
         if (typeof sound._origSrc !== 'string') return;
         // A changed setting also forgets any earlier on-error retry of this sound.
@@ -61,8 +88,12 @@ module.exports = {
           // A new link deserves a new try: dead marks are often what the rerouter fixes.
           sound.error && (delete sound.error, deadCleared = true);
           changed = true;
+        } else if (retryDead && sound.error && mirror.isCatbox(sound._origSrc)) {
+          retryable.push(sound);
         }
       });
+      // Clears their marks, refreshes their rows and announces the change.
+      retryable.length && Player.controls.clearDeadMarks(retryable);
       // Skip the downstream cascade when nothing was actually rerouted (no catbox sounds).
       if (!changed) return;
       Player._failStreak = 0;

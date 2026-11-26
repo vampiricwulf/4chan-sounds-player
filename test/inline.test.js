@@ -5,14 +5,17 @@ const Player = loadPlayer();
 const inline = Player.inline;
 // The earlier cases are about the next-sound logic; the mirror retry has its own cases at the end.
 Player.config.fatboxRerouter = 'off';
+Player.config.allow = [ 'catbox.moe', 'fatbox.moe' ];
+Player.config.filters = [];
 
-// A media element: counts src assignments (each one reloads the file) and plays.
+// A media element: counts src assignments (each one reloads the file, and leaves it paused) and plays.
 const media = (props = {}) => {
   let src = props.src || '';
   const el = {
     srcSets: 0,
     plays: 0,
     pauses: 0,
+    paused: true,
     currentTime: 42,
     readyState: 4,
     error: null,
@@ -23,14 +26,17 @@ const media = (props = {}) => {
     },
     set src(value) {
       el.srcSets++;
+      el.paused = true;
       src = value;
     },
     play() {
       el.plays++;
+      el.paused = false;
       return Promise.resolve();
     },
     pause() {
       el.pauses++;
+      el.paused = true;
     },
     addEventListener(evt) {
       el.listeners.push(evt);
@@ -45,7 +51,7 @@ const button = () => {
 };
 const setup = (count, index, repeat, props) => {
   Player.config.expandedRepeat = repeat;
-  const sounds = Array.from({ length: count }, (_, i) => ({ src: `https://files.catbox.moe/${i}.mp3` }));
+  const sounds = Array.from({ length: count }, (_, i) => ({ src: `https://files.catbox.moe/${i}.mp3`, _origSrc: `https://files.catbox.moe/${i}.mp3` }));
   const audio = media({ src: sounds[index].src, ...props });
   const prev = button();
   const next = button();
@@ -177,14 +183,30 @@ assert.strictEqual(inline._tryNextAfterError(media()), false, 'no inline player'
   Player.config.fatboxRerouter = 'error';
   const cat = 'https://files.catbox.moe/0.mp3';
   const fat = 'https://files.fatbox.moe/0.mp3';
-  const { audio, data } = setup(1, 0, 'all');
+  const { audio, data } = setup(1, 0, 'all', { paused: false });
   let cancelled = 0;
   audio._pendingReroute = () => cancelled++;
   assert.strictEqual(inline._tryNextAfterError(audio), true, 'first error retries on the mirror');
-  assert.deepStrictEqual([ audio.src, data.sounds[0].src, data.sounds[0]._mirrorTried, audio.plays, cancelled, data.failed ], [ fat, fat, true, 1, 1, 0 ]);
+  assert.deepStrictEqual([ audio.src, data.sounds[0].src, data.sounds[0]._mirrorTried, audio.plays, cancelled, data.failed ], [ fat, fat, true, 1, 1, 0 ], 'playing: plays on');
   assert.strictEqual(inline._tryNextAfterError(audio), false, 'a second error on a single sound gives up');
-  assert.strictEqual(audio.src, fat);
-  assert.notStrictEqual(audio.src, cat);
+  // Both failed: the sound is back on its own link for the next try (expanding it again);
+  // the element isn't reloaded, which would only fail into a new retry.
+  assert.deepStrictEqual([ audio.src, data.sounds[0].src, data.sounds[0]._mirrorTried, audio.srcSets ], [ fat, cat, undefined, 1 ]);
+}
+{
+  // Not playing (Expand All Images' autoplay: false, or a video waiting for both to load):
+  // the mirror is loaded but not started.
+  const { audio, data } = setup(1, 0, 'all');
+  assert.strictEqual(inline._tryNextAfterError(audio), true);
+  assert.deepStrictEqual([ audio.src, data.sounds[0].src, audio.plays ], [ 'https://files.fatbox.moe/0.mp3', 'https://files.fatbox.moe/0.mp3', 0 ], 'paused: not started');
+}
+{
+  // The mirror isn't in Allowed Hosts: no retry.
+  Player.config.allow = [ 'catbox.moe' ];
+  const { audio, data } = setup(1, 0, 'all', { paused: false });
+  assert.strictEqual(inline._tryNextAfterError(audio), false);
+  assert.deepStrictEqual([ audio.srcSets, data.sounds[0].src, data.sounds[0]._mirrorTried ], [ 0, 'https://files.catbox.moe/0.mp3', undefined ], 'blocked mirror: no retry');
+  Player.config.allow = [ 'catbox.moe', 'fatbox.moe' ];
 }
 {
   const { audio, data } = setup(3, 0, 'all');

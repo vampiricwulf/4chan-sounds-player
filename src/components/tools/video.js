@@ -357,8 +357,11 @@ const videoTool = module.exports = {
     // Fetch both streams (remote via GM.xhr, local blob: via fetch).
     let audioBytes;
     try {
-      // Retry once on the fatbox mirror; tracked so cancel aborts whichever request is current.
-      audioBytes = await track(mirror.retryOnMirror(u => fetchBytes(u, r => report('Downloading the sound', W.load + r * W.fetch * 0.5)), sound.src, mirror.alternateSrc(sound.src, sound._origSrc, Player.config.fatboxRerouter)));
+      // Retry once on the fatbox mirror (and keep a sound found only there on it for playback);
+      // tracked so cancel aborts whichever request is current.
+      const src = sound.src;
+      audioBytes = await track(mirror.retryOnMirror(u => fetchBytes(u, r => report('Downloading the sound', W.load + r * W.fetch * 0.5)), src, Player.posts.mirrorAlternate(sound),
+        alt => Player.posts.keepMirror(sound, src, alt)));
     } catch (err) {
       checkCanceled();
       let host = '';

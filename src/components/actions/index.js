@@ -49,10 +49,11 @@ module.exports = {
       let fromStart = false;
 
       // Retrying the selected sound after it failed to load: play() on an errored element
-      // only rejects, so reload it, and cancel the pending auto-advance.
+      // only rejects, so reload it, and cancel the pending auto-advance. From sound.src: after
+      // a failed mirror retry the element still has the mirror, and the sound its own link.
       if (sound && sound === Player.playing && Player.audio.error) {
         clearTimeout(Player._errorAdvanceTO);
-        Player.audio.load();
+        sound.standaloneVideo ? Player.audio.load() : (Player.audio.src = sound.src);
         fromStart = true;
       }
 

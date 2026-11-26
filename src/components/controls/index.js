@@ -1,4 +1,4 @@
-const { alternateSrc, normalizeMode } = require('../../mirror');
+const { normalizeMode } = require('../../mirror');
 
 // Volume changes fire many times a second while dragging the bar or holding the key, and
 // every storage write is also sent to the other open tabs.
@@ -116,6 +116,13 @@ module.exports = {
       Player.logError(`Failed to play ${_.escHTML(Player.playing.title)}. Please check the console for details.`, err, 'warning');
       Player.playing.error = err;
       Player.playing.errorAt = Date.now();
+      // The mirror failed too: go back to the sound's own link, so trying it again (a click,
+      // which loads sound.src) retries that first, then the mirror. Only the sound changes:
+      // reloading the element now would fail into a fresh retry, over and over.
+      if (Player.playing._mirrorTried) {
+        delete Player.playing._mirrorTried;
+        typeof Player.playing._origSrc === 'string' && (Player.playing.src = Player.posts.rerouteSrc(Player.playing._origSrc));
+      }
       // Mark the row dead so it's visible and skipped during playlist traversal, and
       // refresh count templates (sound-count drops it; dead-count / d:{ } surface it).
       Player.playlist.refreshRow(Player.playing);
@@ -153,10 +160,10 @@ module.exports = {
 	 * Returns whether a retry was started.
 	 */
   _tryMirror(sound) {
-    if (!sound || sound.standaloneVideo || sound.local || sound._mirrorTried) {
+    if (!sound || sound.standaloneVideo || sound.local) {
       return false;
     }
-    const alt = alternateSrc(sound.src, sound._origSrc, Player.config.fatboxRerouter);
+    const alt = Player.posts.mirrorAlternate(sound);
     if (!alt) {
       return false;
     }
