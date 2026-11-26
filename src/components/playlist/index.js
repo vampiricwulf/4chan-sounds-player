@@ -136,12 +136,8 @@ module.exports = {
 
     // Preload the next audio.
     Player.on(['playsound', 'order'], () => {
-      const next =
-        Player.sounds[
-          (Player.sounds.indexOf(Player.playing) + 1) % Player.sounds.length
-        ];
-      // With a single sound the next one is the playing one, already loading.
-      next && next !== Player.playing && Player.playlist.preload(next);
+      const next = Player.playlist._nextToPreload();
+      next && Player.playlist.preload(next);
     });
 
     // Maintain changes to the user templates it's dependent values
@@ -151,6 +147,17 @@ module.exports = {
     Player.playlist.imageResizeObserver = new ResizeObserver(
       Player.playlist.resizeTransBG,
     );
+  },
+
+  /**
+   * The sound after the playing one, in the saved list being played or else the thread, to
+   * preload. Null when there's none, or it's blocked and won't be played.
+   */
+  _nextToPreload() {
+    const list = Player.queue ? Player.queue.sounds : Player.sounds;
+    const next = list[(list.indexOf(Player.playing) + 1) % list.length];
+    // With a single sound the next one is the playing one, already loading.
+    return next && next !== Player.playing && !next.disallow ? next : null;
   },
 
   /**
@@ -183,6 +190,12 @@ module.exports = {
       Player.playlist.imageResizeObserver.observe(Player.playlist.image);
       Player.playlist.image.onload = Player.playlist.resizeTransBG;
     }
+    // A deleted image (a purged thread, or a saved sound's) shows the placeholder rather than a
+    // broken image. Once per element: renders can keep the same elements.
+    [ Player.playlist.image, document.querySelector(`.${ns}-background-image`) ].forEach(el => {
+      el && !el._imageErrorHandled && el.addEventListener('error', Player.playlist._handleImageError);
+      el && (el._imageErrorHandled = true);
+    });
   },
 
   /**
@@ -208,6 +221,21 @@ module.exports = {
       container.href = sound.image;
     }
     container.classList[Player.isVideo ? 'add' : 'remove'](ns + '-show-video');
+  },
+
+  /**
+   * The player's image or background failed to load: the image shows the placeholder, the
+   * background nothing.
+   */
+  _handleImageError(e) {
+    const el = e.currentTarget;
+    const src = el.getAttribute('src');
+    // showImage and stop clear src first, which can fire error too; and the placeholder
+    // itself must not be replaced again.
+    if (!src || src.startsWith('data:')) {
+      return;
+    }
+    el.src = el.classList.contains(`${ns}-background-image`) ? '' : `data:image/svg+xml;base64,${btoa(Icons.fcSounds)}`;
   },
 
   /**
@@ -1056,9 +1084,11 @@ module.exports = {
    * @param {String} id The sound id
    */
   loadTags(id) {
-    const sound = Player.sounds.find((s) => s.id === id);
-    // Fall out if they've already been loaded.
-    if (sound.tags) {
+    // A saved-list sound isn't in the thread's sounds.
+    const sound = Player.sounds.find((s) => s.id === id) ||
+      (Player.queue && Player.queue.sounds || []).find((s) => s.id === id);
+    // Fall out if they've already been loaded, or the sound is gone.
+    if (!sound || sound.tags) {
       return;
     }
     // Wait a bit before fetching to ignore the mouse going across. Clear any pending

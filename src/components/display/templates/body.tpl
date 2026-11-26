@@ -12,6 +12,9 @@
 	<div class="${ns}-threads ${ns}-panel">
 		${Player.threads.template(data)}
 	</div>
+	<div class="${ns}-favourites ${ns}-panel">
+		${Player.favourites.template(data)}
+	</div>
 	<div class="${ns}-tools ${ns}-panel">
 		${Player.tools.template(data)}
 	</div>

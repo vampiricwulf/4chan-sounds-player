@@ -49,6 +49,17 @@ reset();
 // a group move is a single move in a queue
 assert.strictEqual(go(a, 'next', { group: true }), b);
 
+// the next sound preloaded follows the queue, and skips a blocked one
+Player.queue = queue;
+Player.playing = a;
+assert.strictEqual(Player.playlist._nextToPreload(), b);
+b.disallow = {};
+assert.strictEqual(Player.playlist._nextToPreload(), null, 'blocked next not preloaded');
+reset();
+Player.queue = null;
+Player.playing = t1;
+assert.strictEqual(Player.playlist._nextToPreload(), t2, 'thread order without a queue');
+
 // the real play() leaves the queue for a thread sound, not for a queue sound
 Player.queue = queue;
 Player.playing = null;

@@ -1,4 +1,6 @@
 const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
 const { loadPlayer } = require('./support/env');
 
 // Page/GM stubs must exist before the component runs.
@@ -76,4 +78,113 @@ const cat = { id: 's1', src: 'https://files.catbox.moe/a.mp3', title: 'T', image
   assert.strictEqual(fav.library.favourites.length, 0);
   assert.strictEqual(changes, 1);
   console.log('favourites ok');
+
+  // --- the view ---
+  Player.config.fatboxRerouter = 'always';
+  Player.config.allow = [ 'catbox.moe', 'fatbox.moe' ];
+  Player.config.filters = [];
+  const catEntry = { key: 'files.catbox.moe/a.mp3', src: 'https://files.catbox.moe/a.mp3', title: 'Cat', image: 'https://i.4cdn.org/mu/1.png',
+    thumb: 'https://i.4cdn.org/mu/1s.jpg', board: 'mu', thread: '123', post: '456', site: 'boards.4chan.org', at: 1 };
+
+  // Built sounds: rerouted src, original kept, no post, origin under `library`.
+  let built = fav.buildSounds([ catEntry ])[0];
+  assert.strictEqual(built.id, 'lib-0');
+  assert.strictEqual(built.src, 'https://files.fatbox.moe/a.mp3');
+  assert.strictEqual(built._origSrc, catEntry.src);
+  assert.strictEqual('post' in built, false, 'no post field');
+  assert.deepStrictEqual(built.library, { board: 'mu', thread: '123', post: '456', site: 'boards.4chan.org' });
+  assert.strictEqual(built.imageOrThumb, catEntry.image);
+  assert.ok(!built.disallow);
+  Player.config.allow = [ 'example.com' ];
+  assert.ok(fav.buildSounds([ catEntry ])[0].disallow, 'host not allowed');
+  Player.config.allow = [ 'catbox.moe', 'fatbox.moe' ];
+
+  // Untrusted fields: non-strings and unsafe links are dropped, so play() and showImage can use them.
+  built = fav.buildSounds([ { key: 'x.y/z.mp3', src: 'https://x.y/z.mp3', title: 5, image: 'javascript:alert(1)', thumb: { a: 1 }, standaloneVideo: 'yes', board: 7 } ])[0];
+  assert.strictEqual(built.title, '');
+  assert.strictEqual(built.image, '');
+  assert.strictEqual(built.thumb, '');
+  assert.strictEqual(built.imageOrThumb, '');
+  assert.strictEqual(built.standaloneVideo, false);
+  assert.strictEqual(built.library.board, '');
+  // The "from" link only for plain, well-formed origins.
+  assert.strictEqual(fav.fromLink(catEntry), 'https://boards.4chan.org/mu/thread/123#p456');
+  assert.strictEqual(fav.fromLink({ ...catEntry, post: undefined }), 'https://boards.4chan.org/mu/thread/123');
+  assert.strictEqual(fav.fromLink({ ...catEntry, board: 'mu/../x' }), '');
+  assert.strictEqual(fav.fromLink({ ...catEntry, thread: 123 }), '');
+  assert.strictEqual(fav.fromLink({ ...catEntry, site: 'evil.com/"x' }), '');
+  assert.strictEqual(fav.fromLink({ ...catEntry, board: undefined }), '');
+
+  // Playing from the recent list plays a snapshot: later plays reorder recent, not the queue.
+  const e = n => ({ key: `x.y/${n}.mp3`, src: `https://x.y/${n}.mp3`, title: n, site: 'boards.4chan.org', at: 1 });
+  Player.config.allow.push('x.y');
+  fav.library = { version: 1, favourites: [], recent: [ e('a'), e('b'), e('c') ] };
+  const realPlayFromQueue = Player.actions.playFromQueue;
+  let queued;
+  Player.actions.playFromQueue = (queue, sound) => { queued = { queue, sound }; Player.queue = queue; };
+  Player.config.shuffle = false;
+  fav.playEntry('recent', 1);
+  assert.strictEqual(queued.queue.name, 'recent');
+  assert.deepStrictEqual(queued.queue.sounds.map(s => s.title), [ 'a', 'b', 'c' ]);
+  assert.strictEqual(queued.sound.title, 'b');
+  fav.recordPlay(queued.sound);
+  assert.deepStrictEqual(fav.library.recent.map(r => r.title), [ 'b', 'a', 'c' ]);
+  assert.deepStrictEqual(Player.queue.sounds.map(s => s.title), [ 'a', 'b', 'c' ], 'queue is a snapshot');
+  // Shuffle reorders a copy and still plays the clicked entry.
+  Player.config.shuffle = true;
+  fav.playEntry('recent', 2);
+  assert.strictEqual(queued.sound.title, 'c');
+  assert.deepStrictEqual(queued.queue.sounds.map(s => s.title).sort(), [ 'a', 'b', 'c' ]);
+  Player.config.shuffle = false;
+  // A blocked entry isn't played.
+  queued = undefined;
+  fav.library = { version: 1, favourites: [], recent: [ { ...e('a'), src: 'https://blocked.example/a.mp3' } ] };
+  fav.playEntry('recent', 0);
+  assert.strictEqual(queued, undefined, 'blocked entry not played');
+  Player.actions.playFromQueue = realPlayFromQueue;
+  Player.queue = null;
+
+  // The row template escapes everything.
+  const tplSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'favourites', 'templates', 'list.tpl'), 'utf8');
+  // Compiled as src/loaders/tpl.js does in the real build.
+  const listTpl = new Function('return (data = {}) => ' + tplSrc)();
+  const evil = { key: 'a.b/"onmouseover="x', src: 'https://a.b/"onmouseover="x', title: '<img src=x onerror=alert(1)>',
+    thumb: 'https://a.b/"onmouseover="x', board: 'mu', thread: '1', site: 'boards.4chan.org', at: 1 };
+  fav.library = { version: 1, favourites: [], recent: [ evil ] };
+  const html = listTpl({ tab: 'recent' });
+  assert.ok(!html.includes('<img src=x'), 'title escaped');
+  assert.ok(html.includes('&lt;img src=x onerror=alert(1)&gt;'), 'title shown');
+  assert.ok(!html.includes('"onmouseover'), 'no attribute breakout: ' + html);
+  assert.ok(html.includes('https://boards.4chan.org/mu/thread/1'), 'from link');
+
+  // Import: bad JSON changes nothing and warns; a valid file merges.
+  fav.library = { version: 1, favourites: [ catEntry ], recent: [] };
+  const before = JSON.stringify(fav.library);
+  const realLogError = Player.logError;
+  const logged = [];
+  Player.logError = (...a) => logged.push(a);
+  await fav._importText('{bad');
+  assert.strictEqual(JSON.stringify(fav.library), before);
+  assert.strictEqual(logged.length, 1);
+  assert.strictEqual(logged[0][2], 'warning');
+  changes = 0;
+  await fav._importText(JSON.stringify({ version: 1, favourites: [ e('n') ], recent: [ e('r') ] }));
+  assert.deepStrictEqual(fav.library.favourites.map(f => f.key), [ catEntry.key, 'x.y/n.mp3' ]);
+  assert.deepStrictEqual(fav.library.recent.map(f => f.key), [ 'x.y/r.mp3' ]);
+  assert.strictEqual(changes, 1);
+  Player.logError = realLogError;
+
+  // The row star on the recent tab stars, then unstars, that entry.
+  fav.library = { version: 1, favourites: [], recent: [ e('s') ] };
+  fav.toggleEntry('recent', 'x.y/s.mp3');
+  assert.deepStrictEqual(fav.library.favourites.map(f => f.key), [ 'x.y/s.mp3' ]);
+  fav.toggleEntry('recent', 'x.y/s.mp3');
+  assert.strictEqual(fav.library.favourites.length, 0);
+  // On the favourites tab it removes.
+  fav.library = { version: 1, favourites: [ e('s') ], recent: [ e('s') ] };
+  fav.toggleEntry('favourites', 'x.y/s.mp3');
+  assert.strictEqual(fav.library.favourites.length, 0);
+  fav.remove('recent', 'x.y/s.mp3');
+  assert.strictEqual(fav.library.recent.length, 0);
+  console.log('favourites view ok');
 })().catch(e => { console.error(e); process.exit(1); });

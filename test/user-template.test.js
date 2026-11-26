@@ -58,6 +58,19 @@ assert.strictEqual(build('[sound-imageMD5]', { sound: null }), '[]');
 
 // --- counts and version ---
 assert.strictEqual(build('sound-index/sound-count'), '1/1', 'dead sounds are skipped');
+// While a saved-list sound plays, index and count are within that list.
+{
+  const q1 = { id: 'lib-0', title: 'Q1' };
+  const q2 = { id: 'lib-1', title: 'Q2' };
+  const q3 = { id: 'lib-2', title: 'Q3', disallow: { host: 'x' } };
+  Player.queue = { name: 'favourites', sounds: [ q1, q2, q3 ] };
+  Player.playing = q2;
+  assert.strictEqual(build('sound-index/sound-count', { sound: q2 }), '2/2', 'queue position and playable queue length');
+  Player.playing = sound;
+  assert.strictEqual(build('sound-index/sound-count'), '1/1', 'a thread sound still counts the thread');
+  delete Player.queue;
+  assert.ok(userTemplate.findDependencies('footerTemplate', 'sound-count').events.includes('playsound'), 'count follows the list being played');
+}
 assert.strictEqual(build('dead-count'), '1');
 assert.strictEqual(build('filtered-count'), '3');
 assert.strictEqual(build('removed-count r:{shown}'), '0 ', 'r:{ } hidden while nothing is removed');

@@ -31,6 +31,11 @@ const removedCountRE = /removed-count/g;
 const restoreButtonRE = /restore-(?:button|link)/g;
 const configRE = /\$config\[([^\]]+)\]/g;
 
+/** The list a sound is played in: the active saved list when it holds the sound, else the thread. */
+function soundList(sound) {
+  return sound && Player.queue && Player.queue.sounds.includes(sound) ? Player.queue.sounds : Player.sounds;
+}
+
 // Hold information on which config values components templates depend on.
 const componentDeps = [ ];
 
@@ -142,11 +147,12 @@ module.exports = {
       // exclude them from the index too — otherwise "sound-index / sound-count" can read
       // e.g. 3 / 2 when the playing sound sits after a dead one. Lazy function so builds
       // without the token skip the O(n) walk (the old eager indexOf ran on every build).
+      // A saved-list sound's position is in that list (blocked ones are skipped there too).
       .replace(soundIndexRE, () => {
         if (!data.sound) return 0;
         let idx = 0;
-        for (const s of Player.sounds) {
-          !s.error && idx++;
+        for (const s of soundList(data.sound)) {
+          !s.error && !s.disallow && idx++;
           if (s === data.sound) return idx;
         }
         return 0;
@@ -155,7 +161,8 @@ module.exports = {
       // excluded. The dead total is exposed separately via the `dead-count` token and
       // the `d:{ }` block (shown only when something is dead). Computed lazily so
       // templates without the token (e.g. the per-sound row template) skip the scan.
-      .replace(soundCountRE, () => Player.sounds.reduce((n, s) => s.error ? n : n + 1, 0))
+      // While a saved-list sound plays it's that list's total.
+      .replace(soundCountRE, () => soundList(Player.playing).reduce((n, s) => s.error || s.disallow ? n : n + 1, 0))
       .replace(deadCountRE, () => Player.sounds.reduce((n, s) => s.error ? n + 1 : n, 0))
       .replace(removedCountRE, () => Player.playlist.removedCount())
       .replace(soundFilterCountRE, Player.filteredSounds.length));
@@ -226,6 +233,8 @@ module.exports = {
     // suppresses the per-sound 'add'/'remove' cascade) still refresh the count
     // exactly once at the end.
     hasCount && events.push('add', 'remove', 'filters-applied', 'dead-change');
+    // The count is the saved list's while one of its sounds plays, so it changes with the sound.
+    hasCount && property !== 'rowTemplate' && events.push('playsound', 'stop');
     // The row template handles this itself to avoid a full playlist render.
     // hasSoundProp/hasIndex/hasPlaying also subscribe to 'filters-applied' so
     // bulk applyFilters refreshes the dependent template even when its

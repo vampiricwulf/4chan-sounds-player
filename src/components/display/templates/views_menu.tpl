@@ -5,6 +5,8 @@
 		: `<a class="${ns}-row nowrap ${ns}-align-center entry" href="#" @click.prevent="settings.toggle()"><div class="${ns}-col">Settings</div><div class="${ns}-col-auto">${Icons.gear}</div></a>`}
 	${Player.config.viewStyle === 'threads' ? ''
 		: `<a class="${ns}-row nowrap ${ns}-align-center entry" href="#" @click.prevent="threads.toggle"><div class="${ns}-col">Threads</div><div class="${ns}-col-auto">${Icons.search}</div></a>`}
+	${Player.config.viewStyle === 'favourites' ? ''
+		: `<a class="${ns}-row nowrap ${ns}-align-center entry" href="#" @click.prevent="favourites.toggleView"><div class="${ns}-col">Favourites</div><div class="${ns}-col-auto">${Icons.star}</div></a>`}
 	${Player.config.viewStyle === 'tools' ? ''
 		: `<a class="${ns}-row nowrap ${ns}-align-center entry" href="#" @click.prevent="tools.toggle"><div class="${ns}-col">Tools</div><div class="${ns}-col-auto">${Icons.tools}</div></a>`}
 </div>`

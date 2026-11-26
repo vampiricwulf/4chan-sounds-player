@@ -1,0 +1,76 @@
+.#{$ns}-favourites {
+	& .#{$ns}-favourites-actions {
+		margin: .25rem 0 .5rem;
+	}
+
+	& .#{$ns}-favourites-empty {
+		margin: 1rem .25rem;
+		opacity: .7;
+	}
+
+	// The same table styling as the threads view.
+	& table {
+		border-top: solid 1px var(--fcsp-border);
+		width: 100%;
+		border-collapse: collapse;
+		table-layout: fixed;
+
+		& td {
+			text-align: left;
+			padding: .25rem;
+			vertical-align: middle;
+		}
+	}
+
+	& .#{$ns}-favourites-body {
+		& tr {
+			background: var(--fcsp-even-row);
+			cursor: pointer;
+		}
+		& tr:nth-child(2n) {
+			background: var(--fcsp-odd-row);
+		}
+		& tr.playing {
+			font-weight: 600;
+		}
+		// Blocked by Allowed Hosts or a filter: shown but not played.
+		& tr.#{$ns}-disallowed {
+			opacity: .5;
+			cursor: default;
+		}
+		// Failed to load, as in the playlist.
+		& tr.#{$ns}-dead {
+			opacity: .5;
+			text-decoration: line-through;
+		}
+	}
+
+	& .#{$ns}-favourites-thumb {
+		width: 2.5rem;
+
+		& img {
+			display: block;
+			width: 2.5rem;
+			height: 2.5rem;
+			object-fit: cover;
+		}
+	}
+
+	& .#{$ns}-favourites-title {
+		overflow: hidden;
+	}
+
+	& .#{$ns}-favourites-from {
+		font-size: .85em;
+	}
+
+	& .#{$ns}-favourites-actions-cell {
+		width: 3rem;
+		white-space: nowrap;
+		text-align: right;
+
+		& a {
+			text-decoration: none;
+		}
+	}
+}
