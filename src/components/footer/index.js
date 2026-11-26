@@ -9,7 +9,7 @@ module.exports = {
   }),
 
   initialize() {
-    Player.userTemplate.maintain(Player.footer, 'footerTemplate');
+    Player.userTemplate.maintain(Player.footer, 'footerTemplate', [], [ 'library-change' ]);
   },
 
   render() {

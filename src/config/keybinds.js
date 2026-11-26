@@ -138,6 +138,12 @@ module.exports = [
         allowFocusedInput: true
       },
       {
+        property: 'hotkey_bindings.favourite',
+        title: 'Favourite',
+        keyHandler: () => Player.playing && Player.favourites.toggle(Player.playing),
+        default: { key: '' }
+      },
+      {
         property: 'hotkey_bindings.scrollToPlaying',
         title: 'Jump To Playing',
         keyHandler: () => Player.playlist.scrollToPlaying(),

@@ -28,5 +28,6 @@
 			<a class="entry" href="#" @click.prevent='playlist.addFilter("${_.escAttr(data.sound._origSrc || data.sound.src, true).replace(/^(https?\:)?\/\//, '')}")'>Sound</a>
 		</div>
 	</div>
+	${data.sound.local ? '' : `<a class="entry" href="#" @click.prevent='favourites.toggle("${_.escAttr(data.sound.id, true)}")'>${Player.favourites.isFavourite(data.sound) ? 'Unfavourite' : 'Favourite'}</a>`}
 	<a class="entry" href="#" @click.prevent='remove("${_.escAttr(data.sound.id, true)}")'>Remove</a>
 </div>`

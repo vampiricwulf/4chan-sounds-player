@@ -92,6 +92,17 @@ module.exports = [
     }
   },
   {
+    // Written in templates as favourite-button (the -button suffix is added by the matcher).
+    tplName: 'favourite',
+    requireSound: true,
+    // Local sounds are never saved, so they get no star.
+    showIf: data => !data.sound.local,
+    action: data => `favourites.toggle("${_.escAttr(data.sound.id, true)}")`,
+    actionMods: '.prevent',
+    icon: data => (Player.favourites.isFavourite(data.sound) ? Icons.starFill : Icons.star),
+    attrs: data => [ `title="${Player.favourites.isFavourite(data.sound) ? 'Remove from favourites' : 'Add to favourites'}"` ]
+  },
+  {
     tplName: 'close',
     action: 'hide',
     actionMods: '.prevent',

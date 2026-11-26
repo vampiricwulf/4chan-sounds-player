@@ -155,5 +155,21 @@ module.exports = [
       Player.config.fatboxRerouter = 'always';
       return { fatboxRerouter: [ previous, 'always' ] };
     }
+  },
+  {
+    version: '3.8.0',
+    name: 'add-favourite-button-to-footer',
+    async run() {
+      // Put the star button on its own line right after the footer's column break, the
+      // same spot as in the new default footer. A footer without that break is left alone.
+      const tpl = Player.config.footerTemplate;
+      const marker = '<div class="fcsp-col"></div>\n';
+      if (typeof tpl !== 'string' || tpl.includes('favourite-button') || !tpl.includes(marker)) {
+        return {};
+      }
+      const updated = tpl.replace(marker, marker + 'favourite-button\n');
+      Player.config.footerTemplate = updated;
+      return { footerTemplate: [ tpl, updated ] };
+    }
   }
 ];

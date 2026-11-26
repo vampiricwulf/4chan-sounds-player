@@ -45,6 +45,7 @@ module.exports = [
     actions: [ { title: 'Reset', handler: 'settings.reset("footerTemplate")', mods: '.prevent' } ],
     default: 'playing-button:"sound-index /&nbsp;" sound-count sounds d:{ (+ dead-count dead)} r:{ restore-link:"&nbsp;(removed-count removed)"}\n'
 			+ '<div class="fcsp-col"></div>\n'
+			+ 'favourite-button '
 			+ 'p:{\n'
 			+ '		post-link\n'
 			+ '		Open [ image-link sound-link ]\n'
