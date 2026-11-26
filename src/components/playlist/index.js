@@ -515,6 +515,7 @@ module.exports = {
       typeof sound._origSrc === 'string' && (sound.src = Player.posts.rerouteSrc(sound._origSrc));
       // Coming back is a fresh try.
       delete sound.error;
+      delete sound._mirrorTried;
       // Filters or allowed hosts changed since then apply as they would to a new post.
       sound.disallow = Player.disallowedSound(sound);
       if (!sound.disallow) {

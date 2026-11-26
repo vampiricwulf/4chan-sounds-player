@@ -279,7 +279,7 @@ module.exports = {
     // For an import, only keep migrations of settings the file contains: the upgrade steps
     // (e.g. turning inline playback off) aren't meant for the current settings.
     const beforeMigrations = opts.migrateImportedOnly && _.clone(Player.config);
-    Object.entries(await Player.settings.migrate(settings.VERSION)).forEach(([ prop, [ previous, current ] ]) => {
+    Object.entries(await Player.settings.migrate(settings.VERSION, settings)).forEach(([ prop, [ previous, current ] ]) => {
       if (beforeMigrations && _.get(settings, prop) === undefined) {
         _.set(Player.config, prop, _.get(beforeMigrations, prop));
         return;
@@ -398,9 +398,10 @@ module.exports = {
   },
 
   /**
-	 * Run migrations when the player is updated.
+	 * Run migrations when the player is updated. `settings` is the raw stored or imported
+	 * object, for migrations that need a value the type check in load() discarded.
 	 */
-  async migrate(fromVersion) {
+  async migrate(fromVersion, settings) {
     // Fall out if the player hasn't updated.
     if (!fromVersion || fromVersion === VERSION) {
       return {};
@@ -414,7 +415,7 @@ module.exports = {
           // migrations touch the same prop (e.g. `allow` in 3.4.7 and 3.6.3) keep the
           // ORIGINAL previous (changes[prop][0]) and the latest updated value so the
           // emitted config event reflects the full before/after, not an intermediate.
-          Object.entries(await mig.run()).forEach(([ prop, [ previous, current ] ]) => {
+          Object.entries(await mig.run(settings || {})).forEach(([ prop, [ previous, current ] ]) => {
             changes[prop] = [ changes[prop] ? changes[prop][0] : previous, current ];
           });
         } catch (err) {					console.error(err);

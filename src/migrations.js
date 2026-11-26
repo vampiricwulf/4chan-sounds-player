@@ -139,5 +139,21 @@ module.exports = [
       Player.config.footerTemplate = updated;
       return { footerTemplate: [ tpl, updated ] };
     }
+  },
+  {
+    version: '3.8.0',
+    name: 'fatbox-rerouter-modes',
+    // The Fatbox Rerouter was an on/off switch and is now Off / On error / Always. Loading
+    // rejects the stored boolean as the wrong type, so read it from the raw settings: a
+    // user who had it on keeps rerouting everything (Always).
+    async run(settings) {
+      const old = _.get(settings, 'fatboxRerouter');
+      if ((old !== true && old !== 'true') || Player.config.fatboxRerouter === 'always') {
+        return {};
+      }
+      const previous = Player.config.fatboxRerouter;
+      Player.config.fatboxRerouter = 'always';
+      return { fatboxRerouter: [ previous, 'always' ] };
+    }
   }
 ];

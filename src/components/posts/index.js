@@ -53,6 +53,8 @@ module.exports = {
       let deadCleared = false;
       Player.allSounds(sound => {
         if (typeof sound._origSrc !== 'string') return;
+        // A changed setting also forgets any earlier on-error retry of this sound.
+        delete sound._mirrorTried;
         const newSrc = rerouteSrc(sound._origSrc);
         if (sound.src !== newSrc) {
           sound.src = newSrc;

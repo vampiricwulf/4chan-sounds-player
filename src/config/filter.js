@@ -14,9 +14,14 @@ module.exports = [
   {
     property: 'fatboxRerouter',
     title: 'Fatbox Rerouter',
-    description: 'Reroute all catbox.moe sounds through the fatbox.moe mirror.',
-    default: false,
-    displayGroup: 'Filter'
+    description: 'Load catbox.moe sounds from the fatbox.moe mirror: only when catbox fails (On error), for every sound (Always), or never (Off).',
+    default: 'error',
+    displayGroup: 'Filter',
+    options: {
+      off: 'Off',
+      error: 'On error',
+      always: 'Always'
+    }
   },
   {
     property: 'allow',
