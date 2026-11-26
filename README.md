@@ -14,6 +14,8 @@ For a step-by-step installation guide and an explanation of every setting, see t
 - [Creating Sound Images](#creating-sound-images)
 - [Combined Video Downloads](#combined-video-downloads)
 - [Searching for Threads](#sound-threads-search)
+- [Favourites and Recently Played](#favourites-and-recently-played)
+- [Fatbox Rerouter](#fatbox-rerouter)
 - [Themes](#themes)
 - [API](#api)
 
@@ -105,6 +107,27 @@ The threads can be displayed in a table or a pseudo-board.
 
 ![Threads Search View](./images/search-threads.png)
 
+## Favourites and Recently Played
+
+Star a sound to keep it after its thread is gone. You can star the playing sound with the star in the footer, from a sound's dropdown menu, or with the Favourite keybind. Local files can't be starred.
+
+The Favourites view, opened from the view menu or with a `favourites-button` in a template, has two tabs:
+
+- **Favourites** - Every sound you starred, with a link back to the thread it came from.
+- **Recently played** - The last 200 sounds you played. Clear history empties it.
+
+Clicking a sound plays through that list. Your favourites and history are shared between tabs, and Export/Import save them to a file and load them back, so you can move them to another browser.
+
+## Fatbox Rerouter
+
+catbox.moe links can be loaded from the fatbox.moe mirror instead. The Fatbox Rerouter setting, under Filter, has three modes:
+
+- **On error** (the default) - Use fatbox only when a catbox sound fails to load.
+- **Always** - Load every catbox sound from fatbox.
+- **Off** - Never use fatbox.
+
+Filters always match the original catbox link, so a filter keeps working whichever mode you use.
+
 ## Themes
 
 There are two theme provided by default. The floating player, and a fixed playlist. By using templates and custom CSS you can create your own saved themes, and set keybinds to switch between.
@@ -180,6 +203,7 @@ All the values here can be followed by `:""` to specify the text, otherwise they
 - `remove-button` - Remove the sound from the player. Removed sounds can be re-added with the add button on their post, the restore button or the reload button.
 - `restore-button` - Add every sound you removed back to the player. Only shown when there are some.
 - `menu-button` - Open the dropdown menu for the sound. You can right click the sound item to open it instead.
+- `favourite-button` - Star or unstar the sound. Filled in when it's a [favourite](#favourites-and-recently-played). Not shown for local files.
 - `repeat-button` - Toggles the repeat setting between all, one and none.
 - `shuffle-button` - Toggles shuffle.
 - `playlist-button` - Toggles between the playlist and image view.
@@ -191,6 +215,7 @@ All the values here can be followed by `:""` to specify the text, otherwise they
 - `settings-button` - Open/close the settings.
 - `threads-button` - Open/close the threads search view.
 - `tools-button` - Open/close the tools view.
+- `favourites-button` - Open/close the [favourites view](#favourites-and-recently-played).
 - `close-button` - Hide the player.
 - `untz-button` - Toggle party mode, which plays 1.3x faster with pulsing colors.
 
