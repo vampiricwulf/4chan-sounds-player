@@ -3,6 +3,8 @@ const { loadPlayer } = require('./support/env');
 
 const Player = loadPlayer();
 const inline = Player.inline;
+// The earlier cases are about the next-sound logic; the mirror retry has its own cases at the end.
+Player.config.fatboxRerouter = 'off';
 
 // A media element: counts src assignments (each one reloads the file) and plays.
 const media = (props = {}) => {
@@ -169,5 +171,33 @@ inline._movePlaying('missing', 1);
   assert.strictEqual(data.index, 0);
 }
 assert.strictEqual(inline._tryNextAfterError(media()), false, 'no inline player');
+
+// --- _tryNextAfterError: retry a catbox sound on the fatbox mirror first ---
+{
+  Player.config.fatboxRerouter = 'error';
+  const cat = 'https://files.catbox.moe/0.mp3';
+  const fat = 'https://files.fatbox.moe/0.mp3';
+  const { audio, data } = setup(1, 0, 'all');
+  let cancelled = 0;
+  audio._pendingReroute = () => cancelled++;
+  assert.strictEqual(inline._tryNextAfterError(audio), true, 'first error retries on the mirror');
+  assert.deepStrictEqual([ audio.src, data.sounds[0].src, data.sounds[0]._mirrorTried, audio.plays, cancelled, data.failed ], [ fat, fat, true, 1, 1, 0 ]);
+  assert.strictEqual(inline._tryNextAfterError(audio), false, 'a second error on a single sound gives up');
+  assert.strictEqual(audio.src, fat);
+  assert.notStrictEqual(audio.src, cat);
+}
+{
+  const { audio, data } = setup(3, 0, 'all');
+  assert.strictEqual(inline._tryNextAfterError(audio), true);
+  assert.strictEqual(data.index, 0, 'mirror retry stays on the sound');
+  assert.strictEqual(inline._tryNextAfterError(audio), true);
+  assert.strictEqual(data.index, 1, 'the next error moves on');
+}
+{
+  Player.config.fatboxRerouter = 'off';
+  const { audio, data } = setup(3, 0, 'all');
+  assert.strictEqual(inline._tryNextAfterError(audio), true);
+  assert.deepStrictEqual([ data.index, data.sounds[0].src, data.sounds[0]._mirrorTried ], [ 1, 'https://files.catbox.moe/0.mp3', undefined ], 'off: straight to the next sound');
+}
 
 console.log('inline: all assertions passed');

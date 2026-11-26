@@ -1,4 +1,5 @@
 const selectors = require('../../selectors');
+const { alternateSrc } = require('../../mirror');
 const controlsTemplate = require('../controls/templates/controls.tpl');
 
 module.exports = {
@@ -672,11 +673,26 @@ module.exports = {
 
   /**
 	 * After a sound fails, play the post's next sound if there is one it hasn't tried since
-	 * one last played. Returns whether it did.
+	 * one last played. Returns whether it did. A catbox sound is first retried once on its
+	 * fatbox mirror (per the Fatbox Rerouter setting); that also counts as handled.
 	 */
   _tryNextAfterError(audio) {
     const data = audio._inlinePlayer;
-    if (!data || data.sounds.length < 2 || ++data.failed >= data.sounds.length
+    if (!data) {
+      return false;
+    }
+    const sound = data.sounds[data.index];
+    const alt = sound && !sound._mirrorTried && alternateSrc(sound.src, sound._origSrc, Player.config.fatboxRerouter);
+    if (alt) {
+      // Drop a pending rerouter swap so it can't overwrite the mirror, then retry once.
+      audio._pendingReroute && audio._pendingReroute();
+      sound._mirrorTried = true;
+      sound.src = alt;
+      audio.src = alt;
+      data.master.play().catch(() => {});
+      return true;
+    }
+    if (data.sounds.length < 2 || ++data.failed >= data.sounds.length
       // With Repeat off there's nothing after the last one.
       || (Player.config.expandedRepeat === 'none' && data.index + 1 >= data.sounds.length)) {
       return false;
