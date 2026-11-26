@@ -98,6 +98,14 @@ const cat = { id: 's1', src: 'https://files.catbox.moe/a.mp3', title: 'T', image
   Player.config.allow = [ 'example.com' ];
   assert.ok(fav.buildSounds([ catEntry ])[0].disallow, 'host not allowed');
   Player.config.allow = [ 'catbox.moe', 'fatbox.moe' ];
+  // A standalone video entry still has its host checked: an imported one can name any host.
+  const evilVideo = { key: 'evil.example/x.webm', src: 'https://evil.example/x.webm', image: 'https://evil.example/x.webm', standaloneVideo: true, at: 1 };
+  assert.ok(fav.buildSounds([ evilVideo ])[0].disallow, 'imported standalone video on an unallowed host');
+  // A real one from 4chan's media host passes with the default Allowed Hosts.
+  Player.config.allow = require('../src/config/filter').find(s => s.property === 'allow').default.slice();
+  const cdnVideo = { key: 'i.4cdn.org/wsg/1.webm', src: 'https://i.4cdn.org/wsg/1.webm', image: 'https://i.4cdn.org/wsg/1.webm', standaloneVideo: true, at: 1 };
+  assert.ok(!fav.buildSounds([ cdnVideo ])[0].disallow, '4cdn standalone video allowed by default');
+  Player.config.allow = [ 'catbox.moe', 'fatbox.moe' ];
 
   // Untrusted fields: non-strings and unsafe links are dropped, so play() and showImage can use them.
   built = fav.buildSounds([ { key: 'x.y/z.mp3', src: 'https://x.y/z.mp3', title: 5, image: 'javascript:alert(1)', thumb: { a: 1 }, standaloneVideo: 'yes', board: 7 } ])[0];

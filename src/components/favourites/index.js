@@ -112,7 +112,9 @@ module.exports = {
         standaloneVideo: entry.standaloneVideo === true,
         library: { board: str(entry.board), thread: str(entry.thread), post: str(entry.post), site: str(entry.site) }
       };
-      sound.disallow = Player.disallowedSound(sound);
+      // Always check the host: a standalone video skips it because its link comes from the
+      // site's own media host, which a saved or imported entry can't promise.
+      sound.disallow = Player.disallowedSound({ ...sound, standaloneVideo: false });
       return sound;
     });
   },
