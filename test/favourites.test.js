@@ -10,6 +10,7 @@ let syncCb;
 global.GM_addValueChangeListener = (prop, cb) => { prop === 'library' && (syncCb = cb); };
 
 const Player = loadPlayer();
+const lib = require('../src/library');
 const fav = Player.favourites;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const warnings = [];
@@ -27,7 +28,6 @@ const cat = { id: 's1', src: 'https://files.catbox.moe/a.mp3', title: 'T', image
   assert.deepStrictEqual(fav.library, { version: 1, favourites: [], recent: [] });
   assert.strictEqual(GM.store.library, 'not json');
   assert.strictEqual(warnings.length, 1);
-  console.warn = realWarn;
 
   // Recording a play takes the origin from the page.
   fav.recordPlay(cat);
@@ -67,9 +67,12 @@ const cat = { id: 's1', src: 'https://files.catbox.moe/a.mp3', title: 'T', image
   assert.strictEqual(fav.library.favourites.length, 2);
   delete Player.queue;
 
-  // Debounced write.
+  // Debounced write. The unreadable value was kept aside first.
   await wait(600);
   assert.strictEqual(JSON.parse(GM.store.library).favourites.length, 2);
+  assert.strictEqual(GM.store['library-backup'], 'not json', 'the unreadable library is backed up before the first save');
+  assert.ok(warnings.slice(1).some(w => String(w[0]).includes('library-backup')), 'warned where the backup went');
+  console.warn = realWarn;
 
   // A change from another tab replaces the library.
   changes = 0;
@@ -105,6 +108,14 @@ const cat = { id: 's1', src: 'https://files.catbox.moe/a.mp3', title: 'T', image
   Player.config.allow = require('../src/config/filter').find(s => s.property === 'allow').default.slice();
   const cdnVideo = { key: 'i.4cdn.org/wsg/1.webm', src: 'https://i.4cdn.org/wsg/1.webm', image: 'https://i.4cdn.org/wsg/1.webm', standaloneVideo: true, at: 1 };
   assert.ok(!fav.buildSounds([ cdnVideo ])[0].disallow, '4cdn standalone video allowed by default');
+  // A standalone video plays its image, so one whose image isn't its own link is blocked.
+  const swapped = { key: 'i.4cdn.org/x.webm', src: 'https://i.4cdn.org/x.webm', image: 'https://evil.example/x.webm', standaloneVideo: true, at: 1 };
+  assert.ok(fav.buildSounds([ swapped ])[0].disallow, 'standalone video playing an image from another host');
+  // A real standalone thread sound survives the round trip: still standalone and allowed.
+  const threadVideo = { id: '9:0', src: 'https://i.4cdn.org/wsg/9.webm', image: 'https://i.4cdn.org/wsg/9.webm', standaloneVideo: true, post: '9' };
+  const roundTrip = fav.buildSounds(lib.validate({ favourites: [ lib.entryFromSound(threadVideo, {}, 1) ] }).favourites)[0];
+  assert.strictEqual(roundTrip.standaloneVideo, true);
+  assert.ok(!roundTrip.disallow, 'a real standalone video stays allowed');
   Player.config.allow = [ 'catbox.moe', 'fatbox.moe' ];
 
   // Untrusted fields: non-strings and unsafe links are dropped, so play() and showImage can use them.
@@ -144,6 +155,20 @@ const cat = { id: 's1', src: 'https://files.catbox.moe/a.mp3', title: 'T', image
   assert.strictEqual(queued.sound.title, 'c');
   assert.deepStrictEqual(queued.queue.sounds.map(s => s.title).sort(), [ 'a', 'b', 'c' ]);
   Player.config.shuffle = false;
+  // The row playing from this list's queue pauses/resumes instead of restarting.
+  const realTogglePlay = Player.togglePlay;
+  let toggled = 0;
+  Player.togglePlay = () => toggled++;
+  queued = undefined;
+  Player.playing = Player.queue.sounds.find(s => s.title === 'c');
+  fav.playEntry('recent', fav.library.recent.findIndex(r => r.title === 'c'));
+  assert.strictEqual(toggled, 1, 'the playing row toggles play');
+  assert.strictEqual(queued, undefined, 'and does not restart it');
+  Player.queue = { ...Player.queue, name: 'favourites' };
+  fav.playEntry('recent', fav.library.recent.findIndex(r => r.title === 'c'));
+  assert.strictEqual(queued.sound.title, 'c', 'the same sound from another list restarts');
+  Player.togglePlay = realTogglePlay;
+  Player.playing = null;
   // A blocked entry isn't played.
   queued = undefined;
   fav.library = { version: 1, favourites: [], recent: [ { ...e('a'), src: 'https://blocked.example/a.mp3' } ] };
@@ -180,6 +205,16 @@ const cat = { id: 's1', src: 'https://files.catbox.moe/a.mp3', title: 'T', image
   assert.deepStrictEqual(fav.library.favourites.map(f => f.key), [ catEntry.key, 'x.y/n.mp3' ]);
   assert.deepStrictEqual(fav.library.recent.map(f => f.key), [ 'x.y/r.mp3' ]);
   assert.strictEqual(changes, 1);
+  // A file that can't be read is a warning too.
+  logged.length = 0;
+  const realElement = _.element;
+  let input;
+  _.element = () => (input = { files: [ { text: async () => { throw new Error('read failed'); } } ], addEventListener: (e, cb) => (input.cb = cb), removeEventListener() {}, click() {} });
+  fav.import();
+  await input.cb();
+  _.element = realElement;
+  assert.strictEqual(logged.length, 1, 'unreadable file warned');
+  assert.strictEqual(logged[0][2], 'warning');
   Player.logError = realLogError;
 
   // The row star on the recent tab stars, then unstars, that entry.
@@ -188,11 +223,29 @@ const cat = { id: 's1', src: 'https://files.catbox.moe/a.mp3', title: 'T', image
   assert.deepStrictEqual(fav.library.favourites.map(f => f.key), [ 'x.y/s.mp3' ]);
   fav.toggleEntry('recent', 'x.y/s.mp3');
   assert.strictEqual(fav.library.favourites.length, 0);
+  // Rows say whether they're starred.
+  fav.library = { version: 1, favourites: [ e('s') ], recent: [ e('s'), e('t') ] };
+  assert.deepStrictEqual(fav.rows('recent').map(r => r.starred), [ true, false ]);
+  assert.deepStrictEqual(fav.rows('favourites').map(r => r.starred), [ true ]);
   // On the favourites tab it removes.
   fav.library = { version: 1, favourites: [ e('s') ], recent: [ e('s') ] };
   fav.toggleEntry('favourites', 'x.y/s.mp3');
   assert.strictEqual(fav.library.favourites.length, 0);
   fav.remove('recent', 'x.y/s.mp3');
   assert.strictEqual(fav.library.recent.length, 0);
+
+  // A library that couldn't be read at all (GM.getValue rejected) is backed up too.
+  delete GM.store['library-backup'];
+  const realGet = GM.getValue;
+  GM.getValue = async () => { throw new Error('transient'); };
+  console.warn = (...a) => warnings.push(a);
+  await fav.initialize();
+  GM.getValue = realGet;
+  GM.store.library = JSON.stringify({ version: 1, favourites: [ catEntry ], recent: [] });
+  const stored = GM.store.library;
+  fav.recordPlay(cat);
+  await wait(600);
+  console.warn = realWarn;
+  assert.strictEqual(GM.store['library-backup'], stored, 'a value that failed to load is backed up');
   console.log('favourites view ok');
 })().catch(e => { console.error(e); process.exit(1); });

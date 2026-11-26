@@ -156,6 +156,8 @@ module.exports = [
       return `tools.download("${_.escAttr(src, true)}", "${_.escAttr(name, true)}")`;
     },
     actionMods: '.prevent',
+    // A saved sound can have no image to download.
+    showIf: data => data.tplNameMatch[1] !== 'image' || data.sound.image,
     icon: data => data.tplNameMatch[1] === 'image'
       ? Icons.fileEarmarkImage
       : Icons.fileEarmarkMusic,
@@ -169,7 +171,7 @@ module.exports = [
     class: `${ns}-download-video-button`,
     action: data => `tools.downloadVideo("${_.escAttr(data.sound.id, true)}")`,
     actionMods: '.prevent',
-    showIf: data => !data.sound.standaloneVideo && Player.tools._encoderAvailable(),
+    showIf: data => data.sound.image && !data.sound.standaloneVideo && Player.tools._encoderAvailable(),
     icon: Icons.fileEarmarkPlay,
     attrs: [ 'title="Download the image/video combined with the sound as an mp4"' ]
   },

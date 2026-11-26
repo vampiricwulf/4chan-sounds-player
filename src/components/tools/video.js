@@ -470,9 +470,8 @@ const videoTool = module.exports = {
 
   // Public entry point for all three UI surfaces.
   async downloadVideo(soundOrId) {
-    const sound = typeof soundOrId === 'object'
-      ? soundOrId
-      : Player.sounds.find(s => s.id === soundOrId);
+    // By id from the footer too, where the playing sound can be from a saved list.
+    const sound = typeof soundOrId === 'object' ? soundOrId : Player.findSound(soundOrId);
     if (!sound) {
       return;
     }

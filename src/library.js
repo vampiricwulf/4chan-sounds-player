@@ -43,14 +43,20 @@ function empty() {
 
 /** Whether a stored entry is well-formed and has a safe (http/https/protocol-relative) src. */
 function validEntry(e) {
-  return !!e && typeof e === 'object' && typeof e.key === 'string' && typeof e.src === 'string' && /^(https?:)?\/\//i.test(e.src);
+  return !!e && typeof e === 'object' && typeof e.src === 'string' && /^(https?:)?\/\//i.test(e.src);
 }
 
-/** Keeps only valid entries, deduped by key (first wins). */
+/**
+ * Keeps only valid entries, deduped by key (first wins). The key is always worked out from src
+ * (a stored one can be stale or hand-edited), and a protocol-relative src gets https.
+ */
 function cleanList(list) {
   const seen = new Set();
-  return (Array.isArray(list) ? list : []).filter(e => {
-    if (!validEntry(e) || seen.has(e.key)) return false;
+  return (Array.isArray(list) ? list : []).filter(validEntry).map(e => {
+    const src = e.src.replace(/^\/\//, 'https://');
+    return { ...e, src, key: keyOf(src) };
+  }).filter(e => {
+    if (seen.has(e.key)) return false;
     seen.add(e.key);
     return true;
   });

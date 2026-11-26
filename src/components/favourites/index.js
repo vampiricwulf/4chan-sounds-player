@@ -1,7 +1,23 @@
 const lib = require('../../library');
 
 // Library writes are also sent to the other open tabs, and plays and stars come in bursts.
-const saveLibrary = _.debounce(() => GM.setValue('library', JSON.stringify(Player.favourites.library)), 500);
+const saveLibrary = _.debounce(async () => {
+  if (Player.favourites._loadFailed) {
+    // The stored library couldn't be loaded: copy it aside before saving over it. It's read
+    // again here as a failed GM.getValue gave nothing to copy. Not saving when it still fails.
+    try {
+      const stored = await GM.getValue('library');
+      if (stored != null) {
+        await GM.setValue('library-backup', typeof stored === 'string' ? stored : JSON.stringify(stored));
+        console.warn('[4chan sounds player] Saving over a library that couldn\'t be loaded. It was copied to the "library-backup" storage value.');
+      }
+    } catch (err) {
+      return console.warn('[4chan sounds player] Not saving the library: it couldn\'t be read to back it up.', err);
+    }
+    Player.favourites._loadFailed = false;
+  }
+  GM.setValue('library', JSON.stringify(Player.favourites.library));
+}, 500);
 
 /** Parses a stored library value (a JSON string or an already-parsed object); throws on bad JSON. */
 function parse(value) {
@@ -46,7 +62,8 @@ module.exports = {
       const stored = await GM.getValue('library');
       Player.favourites.library = lib.validate(stored == null ? null : parse(stored));
     } catch (err) {
-      // Keep the empty library in memory and don't write it, so the stored value survives for recovery.
+      // Start with an empty library. The first save copies the stored value to "library-backup".
+      Player.favourites._loadFailed = true;
       console.warn('[4chan sounds player] Ignoring an unreadable library:', err);
     }
     Player.syncTab('library', value => {
@@ -113,14 +130,17 @@ module.exports = {
         library: { board: str(entry.board), thread: str(entry.thread), post: str(entry.post), site: str(entry.site) }
       };
       // Always check the host: a standalone video skips it because its link comes from the
-      // site's own media host, which a saved or imported entry can't promise.
-      sound.disallow = Player.disallowedSound({ ...sound, standaloneVideo: false });
+      // site's own media host, which a saved or imported entry can't promise. A standalone
+      // video plays its image, not src, so it's blocked unless the image is that same link.
+      sound.disallow = sound.standaloneVideo && lib.keyOf(image) !== lib.keyOf(entry.src)
+        ? { host: true }
+        : Player.disallowedSound({ ...sound, standaloneVideo: false });
       return sound;
     });
   },
 
   /**
-   * The rows of a tab: each entry with its built sound, whether it's playing, and dead when the
+   * The rows of a tab: each entry with its built sound, whether it's playing or starred, and dead when the
    * same link failed in the list being played.
    */
   rows(tab) {
@@ -129,9 +149,11 @@ module.exports = {
     const keyOf = sound => sound && lib.keyOf(sound._origSrc || sound.src);
     const dead = new Set((Player.queue && Player.queue.sounds || []).filter(s => s.error).map(keyOf));
     const playingKey = keyOf(Player.playing);
+    // One lookup for the whole list, not a scan of the favourites per row.
+    const starred = new Set(Player.favourites.library.favourites.map(e => e.key));
     return entries.map((entry, i) => {
       dead.has(entry.key) && (sounds[i].error = true);
-      return { entry, sound: sounds[i], playing: entry.key === playingKey };
+      return { entry, sound: sounds[i], playing: entry.key === playingKey, starred: starred.has(entry.key) };
     });
   },
 
@@ -161,7 +183,15 @@ module.exports = {
    * so plays reordering the recent list don't move the sounds being played.
    */
   playEntry(tab, index) {
-    const sounds = Player.favourites.buildSounds(Player.favourites.entries(tab));
+    const entries = Player.favourites.entries(tab);
+    const playing = Player.playing;
+    // The row of the sound this list is playing pauses or resumes it rather than restarting it.
+    // Matched by key: the recent list reorders on every play, so indexes move.
+    if (playing && entries[index] && Player.queue && Player.queue.name === tab && Player.queue.sounds.includes(playing)
+      && lib.keyOf(playing._origSrc || playing.src) === entries[index].key) {
+      return Player.togglePlay();
+    }
+    const sounds = Player.favourites.buildSounds(entries);
     const sound = sounds[index];
     // Blocked (Allowed Hosts or a filter) rows are greyed out and not played.
     if (!sound || sound.disallow) {
@@ -220,7 +250,13 @@ module.exports = {
     const fileInput = _.element('<input type="file" accept=".json,application/json">');
     const _import = async () => {
       fileInput.removeEventListener('change', _import);
-      fileInput.files[0] && await Player.favourites._importText(await fileInput.files[0].text());
+      let text;
+      try {
+        text = fileInput.files[0] && await fileInput.files[0].text();
+      } catch (err) {
+        return Player.logError('Could not read the library file.', err, 'warning');
+      }
+      text !== undefined && await Player.favourites._importText(text);
     };
     fileInput.addEventListener('change', _import);
     fileInput.click();
@@ -260,10 +296,7 @@ module.exports = {
 
   /** Stars or unstars a sound, given as a sound object or an id (player sounds, then the queue's). */
   toggle(soundOrId) {
-    const sound = typeof soundOrId === 'object'
-      ? soundOrId
-      : Player.sounds.find(s => s.id === soundOrId) ||
-        (Player.queue && Player.queue.sounds || []).find(s => s.id === soundOrId);
+    const sound = typeof soundOrId === 'object' ? soundOrId : Player.findSound(soundOrId);
     // The origin is only used when adding: built sounds carry their own, others come from the page.
     const entry = lib.entryFromSound(sound, (sound && sound.library) || pageOrigin(), Date.now());
     if (!entry) return;

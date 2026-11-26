@@ -149,6 +149,15 @@ const Player =
       },
 
       /**
+       * The sound with an id from a template: the thread's sounds first, then the saved list
+       * being played (its lib-N sounds are never in Player.sounds). Undefined when it's neither.
+       */
+      findSound(id) {
+        return Player.sounds.find(s => s.id === id)
+          || (Player.queue && Player.queue.sounds || []).find(s => s.id === id);
+      },
+
+      /**
        * Check whether a sound src and image are allowed and not filtered.
        * Filters are matched against BOTH the live src and the original pre-reroute src
        * (_origSrc), so a filter added while the rerouter was on stays effective when it's

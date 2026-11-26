@@ -176,7 +176,8 @@ module.exports = {
 	 */
   handle(e) {
     // Ignore events on inputs so you can still type.
-    if (Player.isHidden && (Player.config.hotkeys !== 'always' || !Player.sounds.length)) {
+    // A saved-list sound can be playing on a page without thread sounds.
+    if (Player.isHidden && (Player.config.hotkeys !== 'always' || (!Player.sounds.length && !Player.playing))) {
       return;
     }
     // Leave keys another handler already used (e.g. Space on a script's button-like

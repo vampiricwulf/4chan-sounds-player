@@ -53,7 +53,8 @@ module.exports = {
     // entries in findDependencies become dead code.
     // 'dead-change' fires when a sound is marked dead (failed to load) or recovers, so
     // sound-count templates refresh their playable total / "(+ N dead)" suffix.
-    [ 'add', 'remove', 'order', 'show', 'hide', 'stop', 'filters-applied', 'dead-change' ].forEach(evt => {
+    // 'library-change' fires when favourites change, for templates with the star button.
+    [ 'add', 'remove', 'order', 'show', 'hide', 'stop', 'filters-applied', 'dead-change', 'library-change' ].forEach(evt => {
       Player.on(evt, Player.userTemplate._handleEvent.bind(null, evt));
     });
   },
@@ -258,6 +259,8 @@ module.exports = {
       // Buttons for the selected sound appear, disappear and act on it, so follow it.
       // (The row template's rows are rebuilt by the playlist itself.)
       buttonConf.requireSound && property !== 'rowTemplate' && events.push('playsound', 'stop', 'filters-applied');
+      // The star fills in or empties when the sound is starred anywhere (rows too).
+      buttonConf.tplName === 'favourite' && events.push('library-change');
       // Even with user text the button's class (muted) and title follow the value, so
       // it still has to re-render when the value changes.
       if (buttonConf.property) {

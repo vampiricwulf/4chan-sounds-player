@@ -59,7 +59,12 @@ const v = L.validate({
   favourites: [ mk(1), mk(1), { key: 'k', src: 'javascript:alert(1)' }, { src: 'https://a/b' }, { key: 'p', src: '//a/b' }, null, 'x' ],
   recent: Array.from({ length: 300 }, (_, i) => mk(i))
 });
-assert.deepStrictEqual(v.favourites.map(x => x.key), [ 'h/1', 'p' ]);
+// The key is always worked out from src (a stored one is ignored), so '//a/b' is a duplicate of 'https://a/b'.
+assert.deepStrictEqual(v.favourites.map(x => x.key), [ 'h/1', 'a/b' ]);
+assert.strictEqual(v.favourites[1].src, 'https://a/b');
+const fixed = L.validate({ favourites: [ { key: 'stale', src: 'https://X.y/Z.mp3' }, { key: 'x.y/z.mp3', src: '//x.y/z.mp3' }, { key: 'n', src: '//n.y/a.mp3' } ] });
+assert.deepStrictEqual(fixed.favourites.map(x => x.key), [ 'x.y/z.mp3', 'n.y/a.mp3' ], 'stored keys ignored');
+assert.strictEqual(fixed.favourites[1].src, 'https://n.y/a.mp3', 'a protocol-relative src gets https');
 assert.strictEqual(v.recent.length, 200);
 assert.strictEqual(v.version, 1);
 

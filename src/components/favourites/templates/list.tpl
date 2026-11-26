@@ -1,8 +1,7 @@
-Player.favourites.rows(data.tab).map(({ entry, sound, playing }, i) => {
+Player.favourites.rows(data.tab).map(({ entry, sound, playing, starred }, i) => {
 	const tab = data.tab === 'recent' ? 'recent' : 'favourites';
 	const key = _.escAttr(entry.key, true);
 	const from = Player.favourites.fromLink(sound.library);
-	const starred = tab === 'favourites' || Player.favourites.isFavourite(sound);
 	return `
 	<tr
 		class="${ns}-favourites-row ${playing ? 'playing' : ''} ${sound.disallow ? `${ns}-disallowed` : ''} ${sound.error ? `${ns}-dead` : ''}"

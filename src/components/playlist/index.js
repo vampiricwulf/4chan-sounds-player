@@ -615,7 +615,8 @@ module.exports = {
    * Display an item menu.
    */
   handleItemMenu(e, id) {
-    const sound = Player.sounds.find((s) => s.id === id);
+    // A menu-button in the header or footer can be for a saved-list sound.
+    const sound = Player.findSound(id);
 
     // Add row item menus to the list container. Append to the container otherwise.
     const listContainer = e.currentTarget.closest(`.${ns}-list-container`);
@@ -1085,8 +1086,7 @@ module.exports = {
    */
   loadTags(id) {
     // A saved-list sound isn't in the thread's sounds.
-    const sound = Player.sounds.find((s) => s.id === id) ||
-      (Player.queue && Player.queue.sounds || []).find((s) => s.id === id);
+    const sound = Player.findSound(id);
     // Fall out if they've already been loaded, or the sound is gone.
     if (!sound || sound.tags) {
       return;
