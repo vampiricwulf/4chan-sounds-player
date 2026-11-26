@@ -1,5 +1,6 @@
 const cfg = require('./ffmpeg-config');
 const util = require('./video-util');
+const mirror = require('../../mirror');
 
 // The main-thread core loader eval()s the ffmpeg glue, which needs 'unsafe-eval'.
 // Some archives (e.g. desuarchive) ship a CSP without it, so the feature can't run there.
@@ -356,7 +357,8 @@ const videoTool = module.exports = {
     // Fetch both streams (remote via GM.xhr, local blob: via fetch).
     let audioBytes;
     try {
-      audioBytes = await track(fetchBytes(sound.src, r => report('Downloading the sound', W.load + r * W.fetch * 0.5)));
+      // Retry once on the fatbox mirror; tracked so cancel aborts whichever request is current.
+      audioBytes = await track(mirror.retryOnMirror(u => fetchBytes(u, r => report('Downloading the sound', W.load + r * W.fetch * 0.5)), sound.src, mirror.alternateSrc(sound.src, sound._origSrc, Player.config.fatboxRerouter)));
     } catch (err) {
       checkCanceled();
       let host = '';

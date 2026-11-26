@@ -1,5 +1,6 @@
 const progressBarsTemplate = require('./templates/download-progress.tpl');
 const videoUtil = require('./video-util');
+const mirror = require('../../mirror');
 // A file name that can't be saved as something that runs (see upload-util.js).
 const { safeFileName } = require('./upload-util');
 
@@ -130,7 +131,8 @@ const downloadTool = module.exports = {
       // middle, which is harmless once the real one follows it.
       const base = name.replace(videoUtil.MEDIA_EXTENSION_RE, '') || 'download';
       name = safeFileName(urlExt ? `${base}.${urlExt}` : name);
-      const blob = await get(src);
+      // A catbox link that fails is retried once on the fatbox mirror (no origin: URL-only caller).
+      const blob = await mirror.retryOnMirror(get, src, mirror.alternateSrc(src, undefined, Player.config.fatboxRerouter));
       // Nothing to go on from the link (a local file's blob: URL): name it by its type.
       const typeExt = !urlExt && !videoUtil.MEDIA_EXTENSION_RE.test(name) && MEDIA_EXTENSIONS[(blob.type || '').split(';')[0]];
       typeExt && (name = `${name}.${typeExt}`);
@@ -248,6 +250,17 @@ const downloadTool = module.exports = {
       }
     });
 
+    // Fetches a sound, retrying once on the fatbox mirror. The args' catch is applied after the
+    // retry (a catch inside get would resolve failures, so the retry would never run), and
+    // abort is re-attached so Skip and Cancel reach whichever request is current.
+    const getSound = (data, sound, src) => {
+      const { catch: onError, ...args } = getArgs(data, sound, 'sound');
+      const req = mirror.retryOnMirror(u => get(u, args), src, mirror.alternateSrc(src, sound._origSrc, Player.config.fatboxRerouter));
+      const p = req.catch(onError);
+      p.abort = req.abort;
+      return p;
+    };
+
     await Promise.all(elementsArr.map(async function downloadNext(data) {
       const sound = toDownload.shift();
       // Fall out if all downlads were canceled.
@@ -277,7 +290,7 @@ const downloadTool = module.exports = {
       // Download image and sound as selected.
       const [ imageRsp, soundRsp ] = await Promise.all([
         data.dlRef[0] = (combineVideo ? standalone : includeImages || (standalone && includeSounds)) && get(sound.image, getArgs(data, sound, 'image')),
-        data.dlRef[1] = !combineVideo && includeSounds && !standalone && get(soundSrc, getArgs(data, sound, 'sound'))
+        data.dlRef[1] = !combineVideo && includeSounds && !standalone && getSound(data, sound, soundSrc)
       ]);
 
       // No post-handling if the whole download was canceled.
