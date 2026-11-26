@@ -66,5 +66,18 @@ Player.container = { classList: { add() {}, remove() {} } };
   Player.queue = queue;
   await realPlay(t2.id, { paused: true });
   assert.strictEqual(Player.queue, null, 'so does a thread id');
+  // resuming with no argument keeps the queue while a queue sound is current
+  Player.queue = queue;
+  await realPlay(a, { paused: true });
+  await realPlay(undefined, { paused: true });
+  assert.strictEqual(Player.queue, queue, 'resuming a queue sound keeps the queue');
+  // stop() leaves the queue, so a later no-argument play starts the thread
+  Player.actions.stop();
+  assert.strictEqual(Player.queue, null, 'stop clears the queue');
+  Player.queue = queue;
+  Player.playing = null;
+  await realPlay(undefined, { paused: true });
+  assert.strictEqual(Player.playing, t1, 'no argument starts the first thread sound');
+  assert.strictEqual(Player.queue, null, 'and leaves the queue');
   console.log('queue tests passed');
 })().catch(e => { console.error(e); process.exit(1); });

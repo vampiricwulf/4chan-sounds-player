@@ -34,11 +34,6 @@ module.exports = {
           return;
         }
       }
-      // Playing a sound from the thread playlist leaves any saved-list queue; a queue's own
-      // sounds (never in Player.sounds) keep it. Resuming (no sound) leaves it alone too.
-      if (sound && Player.queue && Player.sounds.includes(sound)) {
-        Player.queue = null;
-      }
       // The play button (or a key) on a sound that failed to load: retry it, as clicking its
       // row does. play() on the errored element would only reject.
       if (!sound && Player.playing && Player.audio.error) {
@@ -47,6 +42,11 @@ module.exports = {
       // If nothing is currently selected to play start playing the first sound.
       if (!sound && !Player.playing && Player.sounds.length) {
         sound = Player.sounds[0];
+      }
+      // Playing a sound from the thread playlist (including the fallbacks above) leaves any
+      // saved-list queue; a queue's own sounds (never in Player.sounds) keep it, as does resuming.
+      if (sound && Player.queue && Player.sounds.includes(sound)) {
+        Player.queue = null;
       }
 
       // Whether this starts the sound from the beginning (a new sound, or a reload), rather
@@ -253,6 +253,8 @@ module.exports = {
     // Clear the row's playing flag too; the next play() can't, with nothing playing.
     Player.playing && (Player.playing.playing = false);
     Player.playing = null;
+    // Nothing is playing, so there is no saved list to follow either.
+    Player.queue = null;
     Player.isVideo = false;
     Player.isStandalone = false;
     // Unloading drops the queued pause event, which is what updates the buttons.
