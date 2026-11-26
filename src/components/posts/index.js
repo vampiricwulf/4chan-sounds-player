@@ -1,5 +1,6 @@
 const selectors = require('../../selectors');
 const hosts = require('../../hosts');
+const mirror = require('../../mirror');
 
 const protocolRE = /^(https?:)?\/\//;
 // A tag closes with the bracket it opened with, so "[sound=…song(1).mp3]" keeps the ")" in
@@ -15,25 +16,12 @@ const filenameRE = new RegExp('(.*?)(?:'
   + tagRE('(', ')', [ [ '[', ']' ], [ '{', '}' ] ]) + '|'
   + tagRE('{', '}', [ [ '[', ']' ], [ '(', ')' ] ]) + '|'
   + `[[({](${hostAlternatives})[ =:|$](.*?)[\\])}])`, 'gi');
-// Hostname-anchored: requires // (or userinfo@) immediately before the matched
-// catbox.moe, and a path/port/query/fragment/end immediately after. So substrings
-// in paths or query strings don't match, and `xcatbox.moe` doesn't either.
-const catboxHostReplaceRE = /(\/\/(?:[^/?#]*@)?(?:[^/?#]*\.)?)catbox\.moe(?=[:/?#]|$)/i;
-
 let localCounter = 0;
 
-// Returns the URL to actually use for `src`, given the user's stored original.
-// Hostname-anchored so non-canonical bytes (raw spaces, casing, encoding) elsewhere
-// in the URL are preserved verbatim — only the catbox.moe portion of the hostname
-// changes. This avoids the URL-roundtrip normalization that would otherwise leave
-// sound.src and sound._origSrc differing in more than just the host.
+// Returns the URL to actually use for `src`, given the user's stored original. The host
+// rewrite is hostname-anchored (see mirror.js) so the rest of the URL's bytes are preserved.
 function rerouteSrc(src) {
-  // Strict whitelist of "enabled" values. boolean true or the literal string "true" (from a
-  // settings import that stringified the boolean) enable; anything else — including string
-  // "false"/"False"/"0"/"no", or numeric coercions — leaves src untouched.
-  const enabled = Player.config.fatboxRerouter;
-  if (!src || (enabled !== true && enabled !== 'true')) return src;
-  return src.replace(catboxHostReplaceRE, '$1fatbox.moe');
+  return mirror.rerouteSrc(src, Player.config.fatboxRerouter);
 }
 
 module.exports = {
