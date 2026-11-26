@@ -111,7 +111,11 @@ module.exports = {
     }, 150));
     Player.syncTab('size', value => {
       const [ width, height ] = (value || '').split(':');
-      +width && +height && Player.position.resize(width, height, true);
+      if (+width && +height) {
+        Player.position.resize(width, height, true);
+        // That size may come from a larger window: keep it on screen (not saved), as above.
+        Player.position.keepOnScreen();
+      }
     });
 
     // Fit what's laid out around the player (see fitAround) when its size, place or styling
@@ -287,9 +291,15 @@ module.exports = {
 
     Player.position.resize(Player._startWidth + xDelta, Player._startHeight + yDelta, reposition || Player._resizeTarget.dataset.allowOffscreen);
 
-    // If the direction is north or east then the player will need moving first.
+    // If the direction is north or west then the player will need moving first. Keep the
+    // opposite edge fixed using the size it actually got: past its CSS min-width/height the
+    // requested size keeps shrinking, and adding the pointer delta slid the whole player.
     if (reposition) {
-      Player.position.move(Player._startLeft + (xDelta * Player._resizeMoveX), Player._startTop + (yDelta * Player._resizeMoveY));
+      const { width, height } = Player.container.getBoundingClientRect();
+      Player.position.move(
+        Player._resizeMoveX ? Player._startLeft + Player._startWidth - width : Player._startLeft,
+        Player._resizeMoveY ? Player._startTop + Player._startHeight - height : Player._startTop
+      );
     }
   },
 
@@ -343,6 +353,19 @@ module.exports = {
     Player.position._temporarySize = false;
     const [ width, height ] = (await GM.getValue('size') || '').split(':');
     +width && +height ? Player.position.resize(+width, +height, true) : Player.position.resize(360, 360, true);
+    // Resizing with allowOffscreen can leave its right or bottom edge past the window.
+    Player.position.keepOnScreen();
+  },
+
+  /**
+   * Clamp the player back inside the window where it is, without saving the position.
+   */
+  keepOnScreen() {
+    // Not while hidden (offsetLeft/Top read 0 then) or in fullscreen, where it isn't placed.
+    if (!Player.container || Player.isHidden || Player.config.viewStyle === 'fullscreen') {
+      return;
+    }
+    Player.position.move(Player.container.offsetLeft, Player.container.offsetTop);
   },
 
   /**

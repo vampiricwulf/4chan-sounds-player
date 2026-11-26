@@ -29,17 +29,17 @@
 	${!Player.threads.hasParser
 		? ''
 		: `<div class="${ns}-heading" style="text-align: center">
-			${Player.config.threadsViewStyle !== 'table'
-				? `<a class="${ns}-heading-action" @click.prevent='set("threadsViewStyle","table")' href="#">Table</a>`
+			${Player.threads.viewStyle() !== 'table'
+				? `<a class="${ns}-heading-action" @click.prevent='threads.setViewStyle("table")' href="#">Table</a>`
 				: `<span>Table</span>`}
 			|
-			${Player.config.threadsViewStyle !== 'board'
-				? `<a class="${ns}-heading-action" @click.prevent='set("threadsViewStyle","board")' href="#">Board</a>`
+			${Player.threads.viewStyle() !== 'board'
+				? `<a class="${ns}-heading-action" @click.prevent='threads.setViewStyle("board")' href="#">Board</a>`
 				: `<span>Board</span>`}
 		</div>`
 	}
 	${
-		!Player.threads.hasParser || Player.config.threadsViewStyle === 'table'
+		Player.threads.viewStyle() === 'table'
 		? `<table>
 				<tr>
 					<th>Thread</th>

@@ -58,11 +58,21 @@ module.exports = {
 	 * and re-seeked on metadata load so audio and video stay in sync across the reroute.
 	 */
   _reloadActiveAudio() {
+    // audio.src reads back the URL as the browser normalized it (percent-encoded), while
+    // sound.src can hold raw spaces or unicode: compare them in the same form, or an
+    // unchanged sound was reloaded.
+    const norm = s => {
+      try {
+        return new URL(s, location.href).href;
+      } catch (e) {
+        return s;
+      }
+    };
     Object.values(Player.inline.audio).forEach(audio => {
       const data = audio._inlinePlayer;
       if (!data) return;
       const currentSound = data.sounds[data.index];
-      if (!currentSound || !audio.src || audio.src === currentSound.src) return;
+      if (!currentSound || !audio.src || norm(audio.src) === norm(currentSound.src)) return;
       // If the current sound is now disallowed for ANY reason (host, sound URL
       // matches a user filter, image MD5 filter), don't swap to the disallowed URL.
       // Skip only on `.invalid` since that's a synthetic flag set by getSounds for
@@ -344,8 +354,17 @@ module.exports = {
 
         if (isVideo && showPlayerControls) {
           // Remove the default controls, and remove them again when 4chan X tries to add them.
+          // (What they were is kept to give them back if the player lets go of the video. 4chan X
+          // can add them after the video is in the page, so one it added counts as well.)
+          const data = node._inlinePlayer;
+          data.origControls = node.controls;
           node.controls = false;
-          node.controlsObserver = new MutationObserver(() => node.controls = false);
+          node.controlsObserver = new MutationObserver(records => {
+            if (records.some(r => r.attributeName === 'controls') && node.hasAttribute('controls')) {
+              data.origControls = true;
+            }
+            node.controls = false;
+          });
           node.controlsObserver.observe(node, { attributes: true });
           // Play/pause the audio instead when the video is clicked.
           node._inlinePlayer.clickToggle = () => Player.inline.playPause(aId);
@@ -526,9 +545,21 @@ module.exports = {
     return !!(node.closest('[hidden], .post-hidden') || hidden(node.closest('.postContainer')) || hidden(node.closest('.thread')));
   },
 
+  /**
+	 * Stop and tear down the inline player of an expanded/hover media node.
+	 *
+	 * @param {Element} node The media node with an inline player.
+	 */
   _removeForNode(node) {
     // Stop removing controls.
     node.controlsObserver && node.controlsObserver.disconnect();
+    delete node.controlsObserver;
+    // Give a video left on the page (the player turned off while it's expanded) its own
+    // controls back, or it played on with no way to pause or seek it. Not when 4chan X
+    // reuses it for a hover preview, which has none.
+    if ('origControls' in node._inlinePlayer && !node.matches(selectors.hoverImage)) {
+      node.controls = node._inlinePlayer.origControls;
+    }
     // Stop listening for media events.
     Player.inline.updateSyncListeners(node._inlinePlayer.master, 'remove');
     node._inlinePlayer.resync && node.removeEventListener('play', node._inlinePlayer.resync);
@@ -564,6 +595,9 @@ module.exports = {
     delete Player.inline.audio[audio.dataset.id];
     delete node._inlineAudio;
     delete node._linked;
+    // Leave the element clean: 4chan X reuses it for the next expand or a hover preview.
+    node.classList.remove(`${ns}-has-inline-audio`);
+    delete node._inlinePlayer;
     Player.inline.expandedNodes = Player.inline.expandedNodes.filter(n => n !== node);
   },
 
@@ -660,7 +694,22 @@ module.exports = {
     const count = data.sounds.length;
     const repeat = Player.config.expandedRepeat;
     if (repeat !== 'none' || data.index + dir >= 0 && data.index + dir < count) {
-      data.index = (data.index + dir + count) % count;
+      const index = (data.index + dir + count) % count;
+      // The same sound again (a post with one sound looping, or Repeat One): rewind it.
+      // Setting the src again reloaded the file, so a sound webm froze on every loop while
+      // the audio buffered again. (Not after it failed to load, where loading it again is a
+      // retry, or with a rerouter swap still pending.)
+      if (index === data.index && audio.src && !audio.error && !audio._pendingReroute) {
+        data.master.currentTime = 0;
+        // Line the video up now too when the sound leads (the sync would on 'play').
+        if (data.isVideo && data.master === audio && audio._linked === data.video) {
+          data.video.currentTime = 0;
+          data.video._syncSeekAt = performance.now();
+        }
+        data.master.play().catch(() => {});
+        return;
+      }
+      data.index = index;
       // Cancel any pending rerouter swap so its onLoad/onError listeners can't
       // fire against the navigated src and revert to the previous sound.
       audio._pendingReroute && audio._pendingReroute();

@@ -6,7 +6,8 @@ module.exports = {
   template: require('./templates/controls.tpl'),
 
   audioEvents: {
-    ended: () => Player.config.autoplayNext && Player.next(),
+    // Repeat one loops the sound even with autoplay next off (next() replays it then).
+    ended: () => (Player.config.autoplayNext || Player.config.repeat === 'one') && Player.next(),
     pause: 'controls.handleMediaEvent',
     play: 'controls.handleMediaEvent',
     // After a stall ('waiting'), so the linked video restarts in step with the audio.

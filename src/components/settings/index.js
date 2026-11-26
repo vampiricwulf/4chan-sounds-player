@@ -147,7 +147,8 @@ module.exports = {
       return false;
     }
     if (conf.options) {
-      return Object.prototype.hasOwnProperty.call(conf.options, value);
+      // hasOwnProperty coerces its key, so ['always'] would pass as 'always'.
+      return typeof value === 'string' && Object.prototype.hasOwnProperty.call(conf.options, value);
     }
     if (typeof conf.default === 'boolean') {
       return typeof value === 'boolean';
@@ -205,6 +206,13 @@ module.exports = {
 	 * Reset every setting (except the current view) to its default.
 	 */
   resetAll() {
+    // Nothing keeps the old settings, so a misclick on the small reset icon would lose
+    // saved themes, hosts, filters and templates for good. Ask first.
+    if (!confirm('Reset every 4chan Sounds Player setting to its default?\n\n'
+      + 'This removes your saved themes, upload hosts, filters, templates and keybinds, and can\'t be undone. '
+      + 'Use Export first if you want to keep a copy.')) {
+      return;
+    }
     Player.settings.load({}, { applyDefault: true, ignore: [ 'viewStyle' ], bypassSave: true, bypassRender: true });
     // Rebuild the saved themes order from the default themes before saving/rendering.
     Player.theme.validateOrder();
@@ -538,6 +546,14 @@ module.exports = {
         Player.logError(`Expected a JSON config file and got ${_.escHTML(fileInput.files[0].type)}.`, err, 'warning');
       }
       fileInput.removeEventListener('change', _import);
+      // Templates' @-handlers can run code and hosts decide where sounds are loaded from
+      // and uploads are sent, so a shared config file can't just be applied silently.
+      const risky = Player.settings._importRisks(config);
+      if (risky.length && !confirm('This file changes:\n\n- ' + risky.join('\n- ') + '\n\n'
+        + 'Imported templates and themes can run code in the player, and hosts control where sounds '
+        + 'are loaded from and uploads are sent. Only import files from people you trust.\n\nImport it?')) {
+        return;
+      }
       // Keep the current view (exports include viewStyle), merge themes and hosts into the
       // current ones, and only migrate what the file contains. Then reconcile the theme
       // order with the themes before saving and rendering.
@@ -554,6 +570,45 @@ module.exports = {
     };
     fileInput.addEventListener('change', _import);
     fileInput.click();
+  },
+
+  /**
+	 * Names of the settings in an import that can run code or send data elsewhere
+	 * (templates, custom CSS, themes and hosts) and differ from the current values.
+	 */
+  _importRisks(config) {
+    if (!config || typeof config !== 'object') {
+      return [];
+    }
+    const risky = [];
+    const labels = {
+      headerTemplate: 'Header template',
+      rowTemplate: 'Row template',
+      footerTemplate: 'Footer template',
+      chanXTemplate: '4chan X header template',
+      customCSS: 'Custom CSS',
+      uploadHosts: 'Upload hosts',
+      allow: 'Allowed hosts'
+    };
+    Object.keys(labels).forEach(prop => {
+      const value = _.get(config, prop);
+      if (value === undefined) {
+        return;
+      }
+      // Hosts are merged into the current ones, so only new or changed hosts matter.
+      const changed = prop === 'uploadHosts' && value && typeof value === 'object'
+        ? Object.keys(value).some(name => !_.isEqual(value[name], (Player.config.uploadHosts || {})[name]))
+        : !_.isEqual(value, _.get(Player.config, prop));
+      changed && risky.push(labels[prop]);
+    });
+    // Themes are merged too, and a theme carries its own templates and CSS.
+    const themes = _.get(config, 'savedThemes');
+    if (themes && typeof themes === 'object') {
+      const current = Player.config.savedThemes || {};
+      const changedThemes = Object.keys(themes).filter(name => themes[name] && !_.isEqual(themes[name], current[name]));
+      changedThemes.length && risky.push('Themes: ' + changedThemes.join(', '));
+    }
+    return risky;
   },
 
   async export(e) {

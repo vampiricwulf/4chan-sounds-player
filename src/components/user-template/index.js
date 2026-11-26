@@ -249,8 +249,9 @@ module.exports = {
       // Buttons for the selected sound appear, disappear and act on it, so follow it.
       // (The row template's rows are rebuilt by the playlist itself.)
       buttonConf.requireSound && property !== 'rowTemplate' && events.push('playsound', 'stop', 'filters-applied');
-      // If user text is given then the display doesn't change.
-      if (!match[2] && buttonConf.property) {
+      // Even with user text the button's class (muted) and title follow the value, so
+      // it still has to re-render when the value changes.
+      if (buttonConf.property) {
         config.push(buttonConf.property);
       }
     }

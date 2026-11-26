@@ -86,8 +86,18 @@ module.exports = {
       Player.playlist.render();
       // Reload the live audio element in place for non-standalone playback. Gate on the
       // playing sound still being in Player.sounds (applyFilters may have moved it).
+      // audio.src reads back the URL as the browser normalized it (percent-encoded), while
+      // sound.src can hold raw spaces or unicode: compare them in the same form, or a sound
+      // the rerouter didn't change was reloaded.
+      const norm = s => {
+        try {
+          return new URL(s, location.href).href;
+        } catch (e) {
+          return s;
+        }
+      };
       const playing = Player.playing;
-      if (playing && !playing.standaloneVideo && Player.sounds.indexOf(playing) !== -1 && Player.audio.src && Player.audio.src !== playing.src) {
+      if (playing && !playing.standaloneVideo && Player.sounds.indexOf(playing) !== -1 && Player.audio.src && norm(Player.audio.src) !== norm(playing.src)) {
         // Capture the audio element so the swap can't get redirected if Player.audio
         // is reassigned to a standalone video mid-load. getVideo() re-reads
         // Player.video at apply-time so display.render reassignments are honored.

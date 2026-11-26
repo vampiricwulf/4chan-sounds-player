@@ -84,7 +84,9 @@ module.exports = {
       return;
     }
     const tags = sound.tags || {};
-    navigator.mediaSession.playbackState = 'playing';
+    // From the element rather than assumed: the deferred img.onload below re-invokes this, and
+    // the user may have paused while the full image loaded (the OS widget flipped to playing).
+    navigator.mediaSession.playbackState = Player.audio.paused ? 'paused' : 'playing';
     const metadata = {
       title: tags.title || sound.name || sound.title,
       artist: tags.artist ||  `/${Board}/ - ${Thread || '4chan Sounds Player'}`,
@@ -105,11 +107,16 @@ module.exports = {
           src: Player.playing.image,
           sizes: sound._fullDimension
         });
-      } else {
+      } else if (sound._fullDimension !== false) {
         const img = new Image();
         img.onload = function () {
           sound._fullDimension = img.width + 'x' + img.height;
-          Player.hotkeys.setMediaMetadata();
+          // Only refresh the metadata for the sound it was loaded for.
+          sound === Player.playing && Player.hotkeys.setMediaMetadata();
+        };
+        // Don't fetch a failed image again on every play: the thumbnail does without it.
+        img.onerror = function () {
+          sound._fullDimension = false;
         };
         img.src = Player.playing.image;
       }

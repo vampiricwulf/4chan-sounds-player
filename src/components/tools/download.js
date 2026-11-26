@@ -1,22 +1,13 @@
 const progressBarsTemplate = require('./templates/download-progress.tpl');
 const videoUtil = require('./video-util');
-
-// File types that run or render as code when opened.
-const RISKY_EXTENSIONS = /\.(exe|com|bat|cmd|scr|pif|cpl|msi|msp|hta|html?|xhtml|mht|svg|js|jse|vbs|vbe|wsf|wsh|ps1|psm1|lnk|url|reg|jar|sh|app|dmg|pkg|deb|rpm|apk)$/i;
+// A file name that can't be saved as something that runs (see upload-util.js).
+const { safeFileName } = require('./upload-util');
 
 const MEDIA_EXTENSIONS = {
   'audio/mpeg': 'mp3', 'audio/mp3': 'mp3', 'audio/ogg': 'ogg', 'audio/opus': 'opus', 'audio/wav': 'wav',
   'audio/x-wav': 'wav', 'audio/flac': 'flac', 'audio/mp4': 'm4a', 'audio/aac': 'aac', 'audio/webm': 'weba',
   'video/webm': 'webm', 'video/mp4': 'mp4', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif'
 };
-
-// A file name that can't be saved as something that runs: posts choose both the name and
-// the link, so either can carry the extension. Windows drops trailing dots and spaces
-// ("invoice.exe." saves as invoice.exe), so those go first; a risky extension gets .bin.
-function safeFileName(name) {
-  name = String(name || '').replace(/[. ]+$/, '') || 'download';
-  return RISKY_EXTENSIONS.test(name) ? `${name}.bin` : name;
-}
 
 const get = (src, opts) => {
   let xhr;
@@ -134,11 +125,14 @@ const downloadTool = module.exports = {
       // script type.
       const urlExt = (String(src).split(/[?#]/)[0].match(/\.([a-z0-9]{1,5})$/i) || [])[1];
       name = String(name || 'download');
-      const base = name.replace(/\.[a-z0-9]{1,5}$/i, '') || 'download';
+      // Only drop a media extension: names are free text, and stripping any short suffix
+      // saved "Song v1.2" as "Song v1.mp3". Another extension ("setup.exe") stays in the
+      // middle, which is harmless once the real one follows it.
+      const base = name.replace(videoUtil.MEDIA_EXTENSION_RE, '') || 'download';
       name = safeFileName(urlExt ? `${base}.${urlExt}` : name);
       const blob = await get(src);
       // Nothing to go on from the link (a local file's blob: URL): name it by its type.
-      const typeExt = !urlExt && !/\.[a-z0-9]{1,5}$/i.test(name) && MEDIA_EXTENSIONS[(blob.type || '').split(';')[0]];
+      const typeExt = !urlExt && !videoUtil.MEDIA_EXTENSION_RE.test(name) && MEDIA_EXTENSIONS[(blob.type || '').split(';')[0]];
       typeExt && (name = `${name}.${typeExt}`);
       const a = _.element(`<a href="${URL.createObjectURL(blob)}" download="${_.escAttr(name)}" rel="noopener" target="_blank"></a>`);
       a.click();
@@ -208,7 +202,8 @@ const downloadTool = module.exports = {
         sound: el && el.querySelector(`.${ns}-sound-bar`)
       };
       // Allow each download to be canceled individually. In case there's a huge download you don't want to include.
-      // skipped also stops a combine job, which has no request here to abort.
+      // skipped also stops a combine job between steps; the request it has running (if
+      // any) is registered in dlRef so it's aborted too.
       el && (el.querySelector(`.${ns}-cancel-download`).onclick = () => {
         data.skipped = true;
         dlRef.forEach(dl => dl && dl.abort());
@@ -298,7 +293,12 @@ const downloadTool = module.exports = {
           try {
             const blob = await Player.tools.mux(sound, {
               onProgress: data.sound && (p => data.sound.style.width = (p * 100) + '%'),
-              isCanceled: () => Player.tools._downloadAllCanceled || data.skipped
+              isCanceled: () => Player.tools._downloadAllCanceled || data.skipped,
+              // The encoder and media downloads: put them where the cancel buttons abort.
+              // Skipping one sound leaves the encoder downloading for the next one; only
+              // canceling everything stops it.
+              onRequest: req => data.dlRef[1] = !req.encoder ? req
+                : { abort: () => Player.tools._downloadAllCanceled && req.abort() }
             });
             // Always folder combined videos per-post: muxFileName (from the title) is
             // NOT unique across posts, so a flat layout would silently overwrite

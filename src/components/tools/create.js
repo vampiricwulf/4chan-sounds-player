@@ -3,6 +3,10 @@ const maxFilenameLength = 218;
 
 const completeTemplate = require('./templates/create-complete.tpl');
 const hostsTemplate = require('./templates/hosts-select.tpl');
+const uploadUtil = require('./upload-util');
+
+// How long to wait for a media file to load before giving up on checking it for audio.
+const AUDIO_PROBE_TIMEOUT_MS = 10000;
 
 /**
  * This component is mixed into tools so these function are under `Player.tools`.
@@ -32,7 +36,7 @@ const createTool = module.exports = {
   },
 
   /**
-	 * Show/hide the "Use webm" checkbox when an image is selected.
+	 * Use the selected image's name as the name placeholder, and warn if a video image has audio.
 	 */
   async handleImageSelect(e) {
     const input = e && e.currentTarget || Player.tools.imgInput;
@@ -42,12 +46,18 @@ const createTool = module.exports = {
     }
     let placeholder = image.name.replace(/\.[^/.]+$/, '');
 
-    if (await Player.tools.hasAudio(image)) {
-      Player.logError('Audio not allowed for the image video.', null, 'warning');
-    }
-
-    // Show the image name as the placeholder for the name input since it's the default
+    // Show the image name as the placeholder for the name input since it's the default.
+    // Set before the audio check, which can fail for a file the browser can't play.
     Player.$(`.${ns}-create-sound-name`).setAttribute('placeholder', placeholder);
+
+    // This runs from a change listener, so a failed check has to be handled here.
+    try {
+      if (await Player.tools.hasAudio(image) === true) {
+        Player.logError('Audio not allowed for the image video.', null, 'warning');
+      }
+    } catch (err) {
+      Player.logError(err && err.reason || 'Couldn\'t read the selected image.', err, 'warning');
+    }
   },
 
   /**
@@ -83,15 +93,6 @@ const createTool = module.exports = {
     }
     input.files = dataTransfer.files;
     Player.tools.handleFileSelect(input);
-  },
-
-  /**
-	 * Show/hide the sound input when "Use webm" is changed.
-	 */
-  handleWebmSoundChange(e) {
-    const sound = Player.tools.sndInput;
-    const image = Player.tools.imgInput;
-    Player.tools.handleFileSelect(sound, e.currentTarget.checked && [image.files[0]]);
   },
 
   toggleSoundInput(type) {
@@ -152,9 +153,7 @@ const createTool = module.exports = {
     const useSoundURL = Player.tools.useSoundURL;
     let image = Player.tools.imgInput.files[0];
     let soundURLs = useSoundURL && Player.$(`.${ns}-create-sound-snd-url`).value.split(',').map(v => v.trim()).filter(v => v);
-    let sounds = !(Player.$(`.${ns}-use-video`) || {}).checked || !image || !image.type.startsWith('video')
-      ? [...Player.tools.sndInput.files]
-      : image && [image];
+    let sounds = [...Player.tools.sndInput.files];
     const customName = Player.$(`.${ns}-create-sound-name`).value;
     // Only split a given name if there's multiple sounds.
     const names = customName
@@ -166,8 +165,8 @@ const createTool = module.exports = {
         throw new PlayerError('Select an image or video.', 'warning');
       }
 
-      // No audio allowed for the "image" webm.
-      if (image.type.startsWith('video') && await Player.tools.hasAudio(image)) {
+      // No audio allowed for the "image" webm. (When it can't be told, let it through.)
+      if (image.type.startsWith('video') && await Player.tools.hasAudio(image) === true) {
         createTool.status.innerHTML += '<br>Audio not allowed for the image video.'
 					+ '<br>Remove the audio from the video and try again.';
         throw new PlayerError('Audio not allowed for the image video.', 'warning');
@@ -178,12 +177,10 @@ const createTool = module.exports = {
         try {
           // Strip the protocol, then make sure what's left is a valid URL. Scheme-less
           // URLs (files.catbox.moe/x.mp3) are the format sound filenames use, so accept them.
+          // (See bareSoundURL for what's accepted.)
           soundURLs = soundURLs.map(url => {
-            const bare = url.replace(/^(https?:)?\/\//, '');
-            // Browsers accept a lot as a URL ("not a url at all" included): require a host
-            // with a dot and no spaces (spaces in the path are fine).
-            const host = bare.split(/[/?#]/)[0];
-            if (/\s/.test(host) || !host.includes('.') || !new URL('https://' + bare).hostname) {
+            const bare = uploadUtil.bareSoundURL(url);
+            if (!bare) {
               throw new Error('Invalid URL');
             }
             return bare;
@@ -274,6 +271,11 @@ const createTool = module.exports = {
     Player.$(`.${ns}-create-button`).disabled = false;
   },
 
+  /**
+	 * Check whether a media file has audio. Resolves true or false, or 'unknown' if the file
+	 * doesn't load in time or the browser can't tell; rejects with a PlayerError if the
+	 * browser can't read it.
+	 */
   hasAudio(file) {
     if (!file.type.startsWith('audio') && !file.type.startsWith('video')) {
       return false;
@@ -281,15 +283,40 @@ const createTool = module.exports = {
     return new Promise((resolve, reject) => {
       const url = URL.createObjectURL(file);
       const video = document.createElement('video');
+      let timer;
+      let settled = false;
+      // Settle once, and let go of the file (the object URL and the element's hold on it).
+      const done = (settle, value) => {
+        if (settled) {
+          return;
+        }
+        settled = true;
+        clearTimeout(timer);
+        URL.revokeObjectURL(url);
+        video.removeAttribute('src');
+        video.load();
+        settle(value);
+      };
       video.addEventListener('loadeddata', () => {
-        URL.revokeObjectURL(url);
-        resolve(video.mozHasAudio || !!video.webkitAudioDecodedByteCount);
-      });
+        // Use whichever detector the browser has; with none, the answer is unknown.
+        if ('mozHasAudio' in video) {
+          done(resolve, !!video.mozHasAudio);
+        } else if (video.audioTracks) {
+          done(resolve, video.audioTracks.length > 0);
+        } else if ('webkitAudioDecodedByteCount' in video) {
+          done(resolve, !!video.webkitAudioDecodedByteCount);
+        } else {
+          done(resolve, 'unknown');
+        }
+      }, { once: true });
       video.addEventListener('error', e => {
-        // Revoke on the error path too so a probe failure doesn't leak the object URL.
-        URL.revokeObjectURL(url);
-        reject(e);
-      });
+        // A DOM event says nothing to the user: name the file instead.
+        done(reject, new PlayerError(`Couldn't read ${file.name}.`, 'warning', e));
+      }, { once: true });
+      // A browser that doesn't load media until it's played never answers: don't leave
+      // Create disabled, let the file through.
+      timer = setTimeout(() => done(resolve, 'unknown'), AUDIO_PROBE_TIMEOUT_MS);
+      video.preload = 'auto';
       video.src = url;
     });
   },
@@ -344,26 +371,18 @@ const createTool = module.exports = {
           // Anything thrown here has to reject the upload: the create flow awaits this
           // promise, and an uncaught throw left it pending with the Create button disabled.
           try {
-            const responseVal = host.responsePath
-              ? _.get(response.response, host.responsePath)
-              : responseRE
-                ? (response.responseText.match(responseRE) || [])[1]
-                : response.responseText;
-            // A host that answers 200 with an error body has no link at the expected place.
-            // (A number is fine, e.g. a file id used with the file URL format.)
-            if (responseVal == null || typeof responseVal === 'object' || !String(responseVal).trim()) {
+            // (See upload-util.js for how the response is read and what gets linked.)
+            const responseVal = uploadUtil.uploadResponseValue(response, host, responseRE);
+            if (responseVal == null) {
               throw new PlayerError(`The upload host's response didn't include a link for ${file.name}.`, 'error');
             }
-            // A function replacement, so '$&' and the like in the response aren't patterns.
-            const uploadedUrl = (host.soundUrl ? host.soundUrl.replace('%s', () => String(responseVal)) : String(responseVal)).trim();
+            const uploadedUrl = uploadUtil.uploadedSoundURL(host, responseVal);
             // uploadedUrl comes from the upload host's response — escape so a host
             // that returns HTML can't inject scripts into the status panel.
             // escAttr is used for the href attribute; escHTML for the visible text.
-            // Only link http(s) addresses (a hostile host could answer with a javascript:
-            // URL); scheme-less ones, like the file URL formats produce, get https.
-            const href = /^https?:\/\//i.test(uploadedUrl) ? uploadedUrl
-              : /^[a-z][a-z0-9+.-]*:/i.test(uploadedUrl) ? null
-                : 'https://' + uploadedUrl.replace(/^\/\//, '');
+            // Only http(s) addresses are linked (a hostile host could answer with a
+            // javascript: URL).
+            const href = uploadUtil.uploadedHref(uploadedUrl);
             const shown = href ? `<a href="${_.escAttr(href)}" target="_blank">${_.escHTML(uploadedUrl)}</a>` : _.escHTML(uploadedUrl);
             const statusEl = Player.$(`.${ns}-upload-status-${idx}`);
             statusEl && (statusEl.innerHTML = `Uploaded ${_.escHTML(file.name)} to ${shown}`);
@@ -434,9 +453,17 @@ const createTool = module.exports = {
       qrLink.click();
       fileInput = document.querySelector('#qrFile');
     } else {
-      document.querySelector('#togglePostFormLink a').click();
+      // An archived or closed thread has no post form (and 4chan X without its QR falls
+      // through to here too).
+      const toggleLink = document.querySelector('#togglePostFormLink a');
+      toggleLink && toggleLink.click();
       fileInput = document.querySelector('#postFile');
-      document.querySelector('.postForm').scrollIntoView();
+      const postForm = document.querySelector('.postForm');
+      fileInput && postForm && postForm.scrollIntoView();
+    }
+    if (!fileInput) {
+      Player.logError('No post form on this page. Use Download instead.', null, 'warning');
+      return;
     }
     fileInput.files = dataTransfer.files;
     // Let scripts with their own file box (StyleChan) see the file. Deliberately not

@@ -24,6 +24,9 @@ module.exports = {
   displayThreads: {},
   selectedBoards: Board ? [ Board ] : [ 'a' ],
   showAllBoards: false,
+  // Set when the board view fails to build, to show the table for the rest of the
+  // session without changing the user's saved threadsViewStyle.
+  _boardBroken: false,
 
   async initialize() {
     Player.threads.hasParser = is4chan && typeof Parser !== 'undefined';
@@ -36,7 +39,11 @@ module.exports = {
     Player.on('show', Player.threads._initialFetch);
     Player.on('view', Player.threads._initialFetch);
     Player.on('rendered', Player.threads.afterRender);
-    Player.on('config:threadsViewStyle', Player.threads.render);
+    // Any change of the setting, including from the settings panel, retries the board view.
+    Player.on('config:threadsViewStyle', () => {
+      Player.threads._boardBroken = false;
+      Player.threads.render();
+    });
     try {
       const savedBoards = await GM.getValue('threads_board_selection');
       savedBoards && (Player.threads.selectedBoards = savedBoards.split(','));
@@ -79,10 +86,31 @@ module.exports = {
   },
 
   /**
+	 * The threads view style to show: the setting, or the table if the board view broke.
+	 */
+  viewStyle() {
+    return !Player.threads.hasParser || Player.threads._boardBroken ? 'table' : Player.config.threadsViewStyle;
+  },
+
+  /**
+	 * Pick the threads view style. Choosing it clears a board view fallback, so picking
+	 * Board again retries it even though the saved setting didn't change.
+	 */
+  setViewStyle(style) {
+    const wasBroken = Player.threads._boardBroken;
+    Player.threads._boardBroken = false;
+    if (Player.config.threadsViewStyle !== style) {
+      Player.set('threadsViewStyle', style);
+    } else if (wasBroken) {
+      Player.threads.render();
+    }
+  },
+
+  /**
 	 * Render just the threads.
 	 */
   renderThreads() {
-    if (!Player.threads.hasParser || Player.config.threadsViewStyle === 'table') {
+    if (Player.threads.viewStyle() === 'table') {
       _.elementHTML(Player.$(`.${ns}-threads-body`), Player.threads.listsTemplate());
     } else {
       try {
@@ -107,11 +135,11 @@ module.exports = {
         }
       } catch (err) {
         Player.logError('Unable to display the threads board view.', err, 'warning');
-        // If there was an error fall back to the table view. Previous code called
-        // `Player.renderThreads()` which doesn't exist (not exported at root) —
-        // crashing the fallback too.
-        Player.set('threadsViewStyle', 'table');
-        Player.threads.renderThreads();
+        // If there was an error fall back to the table view for this session only. Saving
+        // threadsViewStyle here would turn a one-off rendering problem into a permanent
+        // change of the user's setting. The table needs the full template, not just the body.
+        Player.threads._boardBroken = true;
+        Player.threads.render();
       }
     }
   },

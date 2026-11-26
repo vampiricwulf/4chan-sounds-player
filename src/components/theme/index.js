@@ -259,7 +259,7 @@ module.exports = {
     const name = row.dataset.theme;
     // Can't delete the default. It's not actually a stored theme.
     if (name === 'Default') {
-      return Player.logError('Cannot delete the default theme. You can instead overwrite it.', null, 'warning');
+      return Player.logError('Cannot delete the default theme.', null, 'warning');
     }
     // Switch away first, while its settings are still known, so they're put back.
     const wasSelected = Player.config.selectedTheme === name;

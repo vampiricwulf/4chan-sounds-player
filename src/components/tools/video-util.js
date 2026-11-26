@@ -20,13 +20,17 @@ function classifyVisual(image, type) {
   return 'still';
 }
 
+// A media file extension at the end of a name. Titles are free text, so only these are
+// stripped: stripping any ".xyz" suffix turned "Mr. Blue Sky" into "Mr" and
+// "Song v1.5 remix" into "Song v1".
+const MEDIA_EXTENSION_RE = /\.(webm|weba|mp4|m4a|mp3|ogg|oga|opus|flac|wav|aac|png|jpe?g|gif|webp)$/i;
+
 // Build a filesystem-safe output name ending in .mp4. Preserves spaces; replaces
 // only characters that are actually illegal in filenames (and control chars).
 function muxFileName(title, fallback) {
   let base = (title || fallback || 'sound').toString();
-  // Drop a media extension only. Titles are free text, so stripping any ".xyz" suffix
-  // turned "Mr. Blue Sky" into "Mr" and "Song v1.5 remix" into "Song v1".
-  base = base.replace(/\.(webm|mp4|m4a|mp3|ogg|oga|opus|flac|wav|aac|png|jpe?g|gif|webp)$/i, '');
+  // Drop a media extension only (see MEDIA_EXTENSION_RE).
+  base = base.replace(MEDIA_EXTENSION_RE, '');
   // eslint-disable-next-line no-control-regex
   base = base.replace(/[\\/:*?"<>|\x00-\x1f]/g, '_');    // FS-illegal -> _
   base = base.replace(/\s+/g, ' ').trim().slice(0, 200);
@@ -118,6 +122,7 @@ function loopMuxArgs({ loop, audio, out, dur, audioBitrate }) {
 
 module.exports = {
   EVEN_SCALE,
+  MEDIA_EXTENSION_RE,
   classifyVisual,
   muxFileName,
   singleFrameRate,

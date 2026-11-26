@@ -33,21 +33,34 @@ const httpError = r => Object.assign(new Error(`Request failed with status ${r.s
 // Fetch a URL as raw bytes. Remote -> GM.xmlHttpRequest (avoids CORS); local blob: -> fetch.
 // Always resolves a Uint8Array (never a GM Blob — cross-realm .arrayBuffer() can be undefined).
 // onProgress (if given) receives a 0-1 ratio while downloading.
+// The promise has an abort() that stops the transfer and rejects with `aborted` set.
 function fetchBytes(url, onProgress) {
+  let abort;
+  let p;
   if (/^blob:/.test(url)) {
-    return fetch(url).then(r => r.arrayBuffer()).then(b => new Uint8Array(b));
-  }
-  return new Promise((resolve, reject) => {
-    GM.xmlHttpRequest({
-      method: 'GET',
-      url,
-      responseType: 'arraybuffer',
-      onprogress: onProgress && (r => r.total > 0 && onProgress(r.loaded / r.total)),
-      onload: r => r.status >= 400 ? reject(httpError(r)) : resolve(new Uint8Array(r.response)),
-      onerror: reject,
-      onabort: () => reject(Object.assign(new Error('aborted'), { aborted: true }))
+    const controller = new AbortController();
+    abort = () => controller.abort();
+    p = fetch(url, { signal: controller.signal }).then(r => r.arrayBuffer()).then(b => new Uint8Array(b), err => {
+      err && err.name === 'AbortError' && (err.aborted = true);
+      throw err;
     });
-  });
+  } else {
+    p = new Promise((resolve, reject) => {
+      const xhr = GM.xmlHttpRequest({
+        method: 'GET',
+        url,
+        responseType: 'arraybuffer',
+        onprogress: onProgress && (r => r.total > 0 && onProgress(r.loaded / r.total)),
+        onload: r => r.status >= 400 ? reject(httpError(r)) : resolve(new Uint8Array(r.response)),
+        onerror: reject,
+        onabort: () => reject(Object.assign(new Error('aborted'), { aborted: true }))
+      });
+      // Bound, as some managers' abort uses `this`.
+      abort = () => xhr && xhr.abort && xhr.abort();
+    });
+  }
+  p.abort = () => abort && abort();
+  return p;
 }
 
 // Refuse a download that isn't byte-for-byte the pinned file: it's about to be run.
@@ -159,7 +172,8 @@ const videoTool = module.exports = {
   // 4chan's CSP blocks blob:/cross-origin workers (worker-src falls back to
   // script-src, which lacks blob:), but allows 'unsafe-eval' — so we eval the core
   // glue and run the wasm inline. The single-thread core spawns no workers itself.
-  async loadFFmpeg(onProgress) {
+  // onRequest (if given) receives a handle whose abort() stops the core download.
+  async loadFFmpeg(onProgress, onRequest) {
     // Bail before the ~31MB download if this site's CSP won't let us run the core.
     videoTool._assertEncoderAvailable();
     if (videoTool._loaded) {
@@ -171,10 +185,13 @@ const videoTool = module.exports = {
     videoTool._loadingPromise = (async () => {
       if (!videoTool._createCore) {
         // The wasm is ~31MB and dominates the wait, so it drives the progress ratio.
-        const [ coreBytes, wasmBytes ] = await Promise.all([
+        const requests = [
           fetchBytes(`${cfg.FFMPEG_CORE_BASE}/ffmpeg-core.js`),
           fetchBytes(`${cfg.FFMPEG_CORE_BASE}/ffmpeg-core.wasm`, onProgress)
-        ]);
+        ];
+        // Marked, as it isn't one sound's: a caller may want to keep it for the next.
+        onRequest && onRequest({ encoder: true, abort: () => requests.forEach(req => req.abort()) });
+        const [ coreBytes, wasmBytes ] = await Promise.all(requests);
         await verifySha256(coreBytes, cfg.FFMPEG_CORE_JS_SHA256);
         await verifySha256(wasmBytes, cfg.FFMPEG_CORE_WASM_SHA256);
         const coreText = new TextDecoder().decode(coreBytes);
@@ -195,8 +212,9 @@ const videoTool = module.exports = {
         videoTool._createCore = create;
         videoTool._wasmBinary = wasmBytes.buffer;
         // A fallback wasm URL for the core's own loader; wasmBinary above means it
-        // usually never needs to fetch this.
-        videoTool._wasmURL = URL.createObjectURL(new Blob([ wasmBytes ], { type: 'application/wasm' }));
+        // usually never needs to fetch this. The pinned URL rather than a Blob of the
+        // same bytes, which kept a second ~31MB copy for the rest of the session.
+        videoTool._wasmURL = `${cfg.FFMPEG_CORE_BASE}/ffmpeg-core.wasm`;
       }
       const core = await videoTool._createCore({
         wasmBinary: videoTool._wasmBinary,
@@ -272,8 +290,11 @@ const videoTool = module.exports = {
   // (e.g. two download surfaces clicked in quick succession) would clash in MEMFS.
   mux(sound, opts) {
     const run = () => videoTool._muxJob(sound, opts);
-    videoTool._muxChain = (videoTool._muxChain || Promise.resolve()).then(run, run);
-    return videoTool._muxChain;
+    const job = (videoTool._muxChain || Promise.resolve()).then(run, run);
+    // Chain on a tail that settles to nothing: the job's own promise keeps its result,
+    // so storing it kept the last mp4 Blob in memory until the next mux.
+    videoTool._muxChain = job.then(() => {}, () => {});
+    return job;
   },
 
   // Wrap a job with the busy-spinner state (set before the async work so it paints
@@ -313,8 +334,21 @@ const videoTool = module.exports = {
       }
     };
 
+    // Hand each download to the caller so its cancel can abort it (checkCanceled alone
+    // waited for a transfer, the ~31MB encoder included, to finish).
+    const track = req => {
+      opts.onRequest && opts.onRequest(req);
+      return req;
+    };
+
     report('Loading the video encoder', needsLoad ? 0 : W.load);
-    await videoTool.loadFFmpeg(r => report('Loading the video encoder', r * W.load));
+    try {
+      await videoTool.loadFFmpeg(r => report('Loading the video encoder', r * W.load), opts.onRequest);
+    } catch (err) {
+      // An aborted load is a cancel, not an encoder that can't load.
+      checkCanceled();
+      throw err;
+    }
     checkCanceled();
     const core = videoTool._ffmpeg;
     const kind = util.classifyVisual(sound.image, sound.type);
@@ -322,8 +356,9 @@ const videoTool = module.exports = {
     // Fetch both streams (remote via GM.xhr, local blob: via fetch).
     let audioBytes;
     try {
-      audioBytes = await fetchBytes(sound.src, r => report('Downloading the sound', W.load + r * W.fetch * 0.5));
+      audioBytes = await track(fetchBytes(sound.src, r => report('Downloading the sound', W.load + r * W.fetch * 0.5)));
     } catch (err) {
+      checkCanceled();
       let host = '';
       try {
         host = ' from ' + new URL(sound.src).host;
@@ -331,7 +366,13 @@ const videoTool = module.exports = {
       throw new PlayerError(`Couldn't fetch the sound${host}.`, 'warning', err);
     }
     checkCanceled();
-    const visualBytes = await fetchBytes(sound.image, r => report('Downloading the image', W.load + W.fetch * 0.5 + r * W.fetch * 0.5));
+    let visualBytes;
+    try {
+      visualBytes = await track(fetchBytes(sound.image, r => report('Downloading the image', W.load + W.fetch * 0.5 + r * W.fetch * 0.5)));
+    } catch (err) {
+      checkCanceled();
+      throw err;
+    }
     checkCanceled();
     const encBase = W.load + W.fetch;
 

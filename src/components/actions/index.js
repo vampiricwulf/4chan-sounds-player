@@ -44,15 +44,21 @@ module.exports = {
         sound = Player.sounds[0];
       }
 
+      // Whether this starts the sound from the beginning (a new sound, or a reload), rather
+      // than resuming it where it is.
+      let fromStart = false;
+
       // Retrying the selected sound after it failed to load: play() on an errored element
       // only rejects, so reload it, and cancel the pending auto-advance.
       if (sound && sound === Player.playing && Player.audio.error) {
         clearTimeout(Player._errorAdvanceTO);
         Player.audio.load();
+        fromStart = true;
       }
 
       // If a new sound is being played update the display.
       if (sound && sound !== Player.playing) {
+        fromStart = true;
         if (Player.playing) {
           Player.playing.playing = false;
         }
@@ -82,6 +88,9 @@ module.exports = {
         Player.isVideo = sound.image.match(/\.(webm|mp4)$/i) || sound.type === 'video/webm' || sound.type === 'video/mp4';
         Player.isStandalone = sound.standaloneVideo;
         Player.video.loop = !Player.isStandalone;
+        // A sound webm's own audio track played over the sound, and the volume controls
+        // (which only change Player.audio) didn't reach it. Standalone videos are the sound.
+        Player.video.muted = !Player.isStandalone;
         // Standalone videos play through the video element, everything else through the
         // audio element. Pick the element before setting src: setting it on the outgoing
         // element left the audio element with the previous sound after a standalone video.
@@ -119,6 +128,9 @@ module.exports = {
           Player.video.addEventListener('canplaythrough', Player.actions.playOnceLoaded);
           Player.audio.addEventListener('canplaythrough', Player.actions.playOnceLoaded);
           // Remember the play is pending so pause() can cancel it, and show it as playing.
+          // Also whether playOnceLoaded may rewind while it waits (still so when a play from
+          // the start is already pending).
+          Player.actions._pendingFromStart = fromStart || (Player.actions._pendingPlay && Player.actions._pendingFromStart);
           Player.actions._pendingPlay = true;
           Player.controls.setPlayButtons(Player.audio, false);
         } else {
@@ -156,8 +168,14 @@ module.exports = {
     } else {
       !e.currentTarget.paused && e.currentTarget.pause();
       !e.currentTarget._linked.paused && e.currentTarget._linked.pause();
-      e.currentTarget.currentTime !== 0 && (e.currentTarget.currentTime = 0);
-      e.currentTarget._linked.currentTime !== 0 && (e.currentTarget._linked.currentTime = 0);
+      // Rewind only a sound starting from the beginning: resuming the main player after a
+      // seek (both elements buffering again) went back to the start. Inline players rewind
+      // as before.
+      const main = e.currentTarget === Player.audio || e.currentTarget === Player.video;
+      if (!main || Player.actions._pendingFromStart) {
+        e.currentTarget.currentTime !== 0 && (e.currentTarget.currentTime = 0);
+        e.currentTarget._linked.currentTime !== 0 && (e.currentTarget._linked.currentTime = 0);
+      }
     }
   },
 

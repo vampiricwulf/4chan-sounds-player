@@ -55,6 +55,13 @@ module.exports = {
       Player.$all(
         `.${ns}-list-item.playing, .${ns}-list-item[data-id="${Player.playing.id}"]`,
       ).forEach((el) => {
+        // Don't replace the row being dragged: the drag handlers hold that element, and a
+        // detached one broke the drag. Mark it in place and rebuild it when the drag ends.
+        if (el === Player.playlist._dragging) {
+          el.classList[el.dataset.id === Player.playing.id ? 'add' : 'remove']('playing');
+          Player.playlist._dragRowStale = true;
+          return;
+        }
         const rowSound = Player.sounds.find((s) => s.id === el.dataset.id);
         const newItem = rowSound && Player.playlist.listTemplate({ sounds: [ rowSound ] });
         // Empty when the previous sound no longer matches an active search (only the
@@ -66,9 +73,11 @@ module.exports = {
       Player.config.viewStyle !== 'fullscreen' &&
         Player.playlist.scrollToPlaying('nearest');
       // Scroll the thread to the playing post.
+      // replace, not assigning location.href: that added a history entry for every track, so
+      // Back stepped through each played post before leaving the thread.
       Player.config.autoScrollThread &&
         sound.post &&
-        (location.href =
+        location.replace(
           location.href.split('#')[0] + '#' + postIdPrefix + sound.post);
       // Load tags from the audio file.
       Player.playlist.loadTags(Player.playing.id);
@@ -158,15 +167,22 @@ module.exports = {
     Player.playlist.afterRender();
   },
 
+  /**
+   * Keep references to the rendered image elements and watch the image's size.
+   */
   afterRender() {
-    Player.playlist.image = Player.$(`.${ns}-image`);
-    Player.playlist.transparentImageBG = Player.$(
+    // document, not Player.$: the picture-in-picture thumbnail moves the image to <body>, and
+    // a render then (a setting changed in another tab) found nothing and threw.
+    Player.playlist.image = document.querySelector(`.${ns}-image`);
+    Player.playlist.transparentImageBG = document.querySelector(
       `.${ns}-image-transparent-bg`,
     );
     Player.playlist.hoverImage = Player.$(`.${ns}-hover-image`);
     Player.playlist.imageResizeObserver.disconnect();
-    Player.playlist.imageResizeObserver.observe(Player.playlist.image);
-    Player.playlist.image.onload = Player.playlist.resizeTransBG;
+    if (Player.playlist.image) {
+      Player.playlist.imageResizeObserver.observe(Player.playlist.image);
+      Player.playlist.image.onload = Player.playlist.resizeTransBG;
+    }
   },
 
   /**
@@ -198,6 +214,9 @@ module.exports = {
    * Resize the background element that prevents transparent images display over themself.
    */
   resizeTransBG() {
+    if (!Player.playlist.image || !Player.playlist.transparentImageBG) {
+      return;
+    }
     const contentBoxRatio =
       Player.playlist.image.width / Player.playlist.image.height;
     const imageSizeRatio =
@@ -440,6 +459,11 @@ module.exports = {
     if (typeof sound !== 'object') {
       sound = Player.sounds.find((s) => s.id === '' + sound);
     }
+    // An id that no longer resolves (removed or filtered meanwhile): nothing to remove, and
+    // going on compared it with Player.playing, starting playback before anything had played.
+    if (!sound) {
+      return;
+    }
     const index = Player.sounds.indexOf(sound);
     // Remember what the user removed so parsing the posts again (a setting change, a
     // thread update, a re-inserted post) doesn't bring it back, and so it can be restored.
@@ -665,6 +689,12 @@ module.exports = {
       return;
     }
     const moving = Player.playlist._dragging;
+    // Its row was replaced meanwhile (a full render): the drag can't go on, and the browser
+    // won't send dragend for a removed element, so end it here.
+    if (!moving.isConnected) {
+      Player.playlist.handleDragEnd({ currentTarget: moving });
+      return;
+    }
     const id = moving.getAttribute('data-id');
     let before = e.target.closest && e.target.closest(`.${ns}-list-item`);
     if (!before || moving === before) {
@@ -710,6 +740,12 @@ module.exports = {
     delete Player.playlist._dragging;
     e.currentTarget.classList.remove(`${ns}-dragging`);
     Player.playlist.setHoverImageVisibility();
+    // A row change that was held back while this row was dragged.
+    if (Player.playlist._dragRowStale) {
+      Player.playlist._dragRowStale = false;
+      const sound = Player.sounds.find((s) => s.id === e.currentTarget.dataset.id);
+      sound && Player.playlist.refreshRow(sound);
+    }
     if (Player.playlist._dragMoved) {
       Player.playlist._dragMoved = false;
       Player.trigger('order');
@@ -852,6 +888,11 @@ module.exports = {
       return;
     }
     const el = Player.$(`.${ns}-list-item[data-id="${sound.id}"]`);
+    // The row being dragged is rebuilt when the drag ends (replacing it now broke the drag).
+    if (el && el === Player.playlist._dragging) {
+      Player.playlist._dragRowStale = true;
+      return;
+    }
     const newItem = el && Player.playlist.listTemplate({ sounds: [ sound ] });
     if (el && newItem && newItem.trim()) {
       _.element(newItem, el, 'beforebegin');

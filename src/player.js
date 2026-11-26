@@ -32,6 +32,8 @@ const Player =
 
       audio: new Audio(),
       sounds: [],
+      // null, not undefined: a lookup that finds no sound mustn't match "nothing playing".
+      playing: null,
       filteredSounds: [],
       isHidden: true,
       container: null,

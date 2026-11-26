@@ -67,12 +67,19 @@ module.exports = {
     if (Site === 'FoolFuuka') {
       // Add a sounds link in the nav for archives
       const nav = document.querySelector('.navbar-inner .nav:nth-child(2)');
+      // Without the nav the link was built detached and never shown: use the fixed button.
+      if (!nav) {
+        Player.display._createLauncher();
+        return;
+      }
       const li = _.element('<li><a href="javascript:;">Sounds</a></li>', nav);
       li.children[0].addEventListener('click', Player.display.toggle);
     } else if (Site === 'Fuuka') {
       const br = document.querySelector('div:has(#simple-search-form) + hr');
-      // Not every warosu page has the search form; don't abort initialising over a button.
+      // Not every warosu page has the search form; don't abort initialising over a button,
+      // but still give a way to open the player.
       if (!br) {
+        Player.display._createLauncher();
         return;
       }
       br.parentNode.insertBefore(document.createTextNode('['), br);
@@ -96,6 +103,9 @@ module.exports = {
 					</a>
 				</span>`;
         _.element(html, ref || parent, ref ? 'beforebegin' : 'beforeend');
+      } else {
+        // The shortcuts bar never appeared: fall back to the fixed button.
+        Player.display._createLauncher();
       }
     } else {
       // Add a [Sounds] link in the top and bottom nav for native 4chan.
@@ -112,7 +122,7 @@ module.exports = {
       const checkLinks = () => {
         const hidden = !links.some(link => link.getClientRects().length);
         if (hidden && !launcher) {
-          launcher = _.element(`<a href="#" class="${ns}-launcher" title="4chan Sounds" @click.prevent="display.toggle">${Icons.playFill}</a>`, document.body);
+          launcher = Player.display._createLauncher();
         }
         launcher && (launcher.style.display = hidden ? '' : 'none');
       };
@@ -125,6 +135,13 @@ module.exports = {
         });
       });
     }
+  },
+
+  /**
+   * Add the small fixed open button, for pages where no [Sounds] link could be put in place.
+   */
+  _createLauncher() {
+    return _.element(`<a href="#" class="${ns}-launcher" title="4chan Sounds" @click.prevent="display.toggle">${Icons.playFill}</a>`, document.body);
   },
 
   /**
@@ -406,12 +423,12 @@ module.exports = {
 
   async runTitleMarquee() {
     Player.display._marqueeTO = setTimeout(Player.display.runTitleMarquee, 1000);
-    // Skip the per-tick layout reads while the player is hidden — the marquee has
-    // nothing visible to scroll. The timer stays alive so it resumes when shown.
-    if (Player.isHidden) {
-      return;
-    }
-    document.querySelectorAll(`.${ns}-title-marquee`).forEach(title => {
+    // Skip the per-tick layout reads for the player's own marquees while it's hidden — they
+    // have nothing visible to scroll. Not the ones outside it: the 4chan X controls show
+    // exactly then (by default). The timer stays alive so it resumes when shown.
+    const titles = [ ...document.querySelectorAll(`.${ns}-title-marquee`) ]
+      .filter(title => !(Player.isHidden && Player.container && Player.container.contains(title)));
+    titles.forEach(title => {
       const offset = title.parentNode.getBoundingClientRect().width - (title.scrollWidth + 1);
       const location = title.getAttribute('data-location');
       // Fall out if the title is fully visible.
