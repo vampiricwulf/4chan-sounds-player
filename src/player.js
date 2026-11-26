@@ -35,6 +35,8 @@ const Player =
       sounds: [],
       // null, not undefined: a lookup that finds no sound mustn't match "nothing playing".
       playing: null,
+      // The saved list (favourites or recent) next/previous follow, or null for the thread.
+      queue: null,
       filteredSounds: [],
       isHidden: true,
       container: null,

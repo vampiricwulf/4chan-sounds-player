@@ -34,6 +34,11 @@ module.exports = {
           return;
         }
       }
+      // Playing a sound from the thread playlist leaves any saved-list queue; a queue's own
+      // sounds (never in Player.sounds) keep it. Resuming (no sound) leaves it alone too.
+      if (sound && Player.queue && Player.sounds.includes(sound)) {
+        Player.queue = null;
+      }
       // The play button (or a key) on a sound that failed to load: retry it, as clicking its
       // row does. play() on the errored element would only reject.
       if (!sound && Player.playing && Player.audio.error) {
@@ -146,6 +151,14 @@ module.exports = {
     } catch (err) {
       Player.logError('There was an error playing the sound. Please check the console for details.', err);
     }
+  },
+
+  /**
+	 * Play a sound from a saved list (favourites or recent), so next and previous follow that list.
+	 */
+  playFromQueue(queue, sound, opts) {
+    Player.queue = queue;
+    return Player.play(sound, opts);
   },
 
   /**
@@ -267,20 +280,27 @@ module.exports = {
     }
   },
 
+  /**
+	 * Play the sound after or before the playing one, in the active queue if there is one (a saved
+	 * list playback started from) and otherwise in the thread playlist.
+	 */
   _movePlaying(direction, { force, group, paused } = {}) {
+    const list = Player.queue ? Player.queue.sounds : Player.sounds;
+    // Saved-list sounds have no post, so there are no groups to skip through.
+    group = group && !Player.queue;
     // If there's no sound fall out.
-    if (!Player.sounds.length) {
+    if (!list.length) {
       return;
     }
     // If there's no sound currently playing or it's not in the list then just play the first sound.
-    const currentIndex = Player.sounds.indexOf(Player.playing);
+    const currentIndex = list.indexOf(Player.playing);
     if (currentIndex === -1) {
-      return Player.play(Player.sounds[0]);
+      return Player.play(list[0]);
     }
     // Get the next index, either repeating the same, wrapping round to repeat all or just moving the index.
     let nextSound;
     if (!force && Player.config.repeat === 'one') {
-      nextSound = Player.sounds[currentIndex];
+      nextSound = list[currentIndex];
     } else {
       let newIndex = currentIndex;
       // Advance to the next index (wrapping when repeat-all). Keep skipping while either:
@@ -291,28 +311,28 @@ module.exports = {
       //    play guard below refuses to replay it (no infinite 3s error loop).
       do {
         newIndex = Player.config.repeat === 'all'
-          ? ((newIndex + direction) + Player.sounds.length) % Player.sounds.length
+          ? ((newIndex + direction) + list.length) % list.length
           : newIndex + direction;
-        nextSound = Player.sounds[newIndex];
+        nextSound = list[newIndex];
       } while (
         nextSound && newIndex !== currentIndex
         // Also skip sounds being removed along with the playing one (playlist.removeAll).
-        && ((group && (!nextSound.post || nextSound.post === Player.playing.post)) || nextSound.error || nextSound._removing)
+        && ((group && (!nextSound.post || nextSound.post === Player.playing.post)) || nextSound.error || nextSound._removing || nextSound.disallow)
       );
       // A group move back lands on the first sound of the previous post, as one forward
       // lands on the first of the next. (It landed on the previous post's last sound.)
       if (group && direction < 0 && nextSound && nextSound.post && newIndex !== currentIndex) {
         let first = newIndex;
-        for (let i = newIndex - 1; i >= 0 && Player.sounds[i].post === nextSound.post; i--) {
-          !Player.sounds[i].error && (first = i);
+        for (let i = newIndex - 1; i >= 0 && list[i].post === nextSound.post; i--) {
+          !list[i].error && (first = i);
         }
-        nextSound = Player.sounds[first];
+        nextSound = list[first];
       }
     }
     // Don't auto-play a dead sound: when the skip loop wrapped back to a dead current
     // (every other sound is dead too) stop rather than looping on the error. Manual
     // selection (handleSelect) bypasses this and still retries a dead link.
-    nextSound && !nextSound.error && !nextSound._removing && Player.play(nextSound, { paused });
+    nextSound && !nextSound.error && !nextSound._removing && !nextSound.disallow && Player.play(nextSound, { paused });
   },
 
   /**

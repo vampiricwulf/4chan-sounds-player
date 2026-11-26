@@ -10,7 +10,7 @@
     "build-dev": "node build.js --mode development --env gitcdn --env build-number",
     "lint": "eslint .",
     "test:util": "node test/video-util.test.js",
-    "test": "node test/video-util.test.js && node test/parse-action.test.js && node test/docs-coverage.test.js && node test/user-template.test.js && node test/posts-filename.test.js && node test/doc-comments.test.js && node test/upload-util.test.js && node test/hotkeys.test.js && node test/helpers.test.js && node test/security.test.js && node test/settings.test.js && node test/playback-order.test.js && node test/inline.test.js && node test/mirror.test.js && node test/mirror-setting.test.js && node test/mirror-player.test.js && node test/library.test.js && node test/favourites.test.js",
+    "test": "node test/video-util.test.js && node test/parse-action.test.js && node test/docs-coverage.test.js && node test/user-template.test.js && node test/posts-filename.test.js && node test/doc-comments.test.js && node test/upload-util.test.js && node test/hotkeys.test.js && node test/helpers.test.js && node test/security.test.js && node test/settings.test.js && node test/playback-order.test.js && node test/inline.test.js && node test/mirror.test.js && node test/mirror-setting.test.js && node test/mirror-player.test.js && node test/library.test.js && node test/favourites.test.js && node test/queue.test.js",
     "docs": "node scripts/build-docs.js"
   },
   "author": "rcc11",
