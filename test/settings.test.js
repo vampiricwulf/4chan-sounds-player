@@ -238,6 +238,59 @@ console.log('settings (compareVersions, _coerce): all assertions passed');
   });
 
   console.log('settings (upload hosts): all assertions passed');
+
+  // --- import: the risk check sees the same config that is loaded ---
+  const realElement = _.element;
+  const realLoad = settings.load;
+  const realConfirm = global.confirm;
+  const realValidateOrder = Player.theme.validateOrder;
+  const loaded = [];
+  const confirms = [];
+  let confirmAnswer = false;
+  settings.load = async config => loaded.push(config);
+  Player.theme.validateOrder = () => {};
+  global.confirm = message => confirms.push(message) && confirmAnswer;
+  /**
+   * Run settings.import with a file containing the given text, and wait for it to finish.
+   */
+  const importText = async text => {
+    let handler;
+    _.element = () => ({
+      files: [ { type: 'application/json', text: async () => text } ],
+      addEventListener: (type, fn) => (handler = fn),
+      removeEventListener() {},
+      click() {}
+    });
+    loaded.length = confirms.length = errors.length = 0;
+    await settings.import();
+    await handler();
+  };
+  try {
+    const risky = JSON.stringify({ rowTemplate: 'evil' });
+    await importText(JSON.stringify(risky));
+    assert.strictEqual(confirms.length, 1, 'a double-encoded config still asks before applying risky settings');
+    assert.strictEqual(loaded.length, 0, 'and isn\'t applied when declined');
+    confirmAnswer = true;
+    await importText(JSON.stringify(risky));
+    assert.deepStrictEqual(loaded, [ { rowTemplate: 'evil' } ], 'accepted: the parsed object is loaded');
+    for (const text of [ '[1,2]', '5', 'null', '"not json"', '{bad', JSON.stringify(JSON.stringify(risky)) ]) {
+      await importText(text);
+      assert.strictEqual(loaded.length, 0, `not a config object: ${text}`);
+      assert.strictEqual(confirms.length, 0);
+      assert.strictEqual(errors.length, 1, `one warning: ${text}`);
+      assert.strictEqual(errors[0][1], 'warning');
+    }
+    await importText(JSON.stringify({ shuffle: true }));
+    assert.deepStrictEqual(loaded, [ { shuffle: true } ], 'a harmless config loads without asking');
+    assert.strictEqual(confirms.length, 0);
+  } finally {
+    _.element = realElement;
+    settings.load = realLoad;
+    global.confirm = realConfirm;
+    Player.theme.validateOrder = realValidateOrder;
+  }
+
+  console.log('settings (import): all assertions passed');
 })().catch(err => {
   console.error(err);
   process.exit(1);

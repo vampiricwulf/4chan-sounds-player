@@ -87,10 +87,16 @@ module.exports = {
     // From the element rather than assumed: the deferred img.onload below re-invokes this, and
     // the user may have paused while the full image loaded (the OS widget flipped to playing).
     navigator.mediaSession.playbackState = Player.audio.paused ? 'paused' : 'playing';
+    // A saved sound (Favourites/Recently played) carries where it was posted: the page's
+    // Board/Thread and title belong to wherever it happens to be played from.
+    const saved = sound.library;
+    const fallbackArtist = saved
+      ? (saved.board ? `/${saved.board}/ - ${saved.thread || 'Favourites'}` : 'Favourites')
+      : `/${Board}/ - ${Thread || '4chan Sounds Player'}`;
     const metadata = {
       title: tags.title || sound.name || sound.title,
-      artist: tags.artist ||  `/${Board}/ - ${Thread || '4chan Sounds Player'}`,
-      album: tags.album || document.title,
+      artist: tags.artist || fallbackArtist,
+      album: tags.album || (saved ? '4chan Sounds Player' : document.title),
       artwork: [
         {
           src: Player.playing.thumb,

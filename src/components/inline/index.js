@@ -681,7 +681,8 @@ module.exports = {
       return false;
     }
     const sound = data.sounds[data.index];
-    const alt = sound && Player.posts.mirrorAlternate(sound);
+    // A filtered sound playing here under Expanded Allow Filtered only needs an allowed host.
+    const alt = sound && Player.posts.mirrorAlternate(sound, { hostOnly: !!sound.disallow });
     if (alt) {
       // Only resume what was playing: an expanded image found by Expand All Images isn't
       // started, and a video waiting for both to load resumes from its canplaythrough
@@ -689,21 +690,20 @@ module.exports = {
       const wasPlaying = !data.master.paused;
       // Drop a pending rerouter swap so it can't overwrite the mirror, then retry once.
       audio._pendingReroute && audio._pendingReroute();
-      sound._mirrorTried = true;
-      sound.src = alt;
+      // The sound is also the playlist's: its row links use the new src too.
+      Player.posts.useMirror(sound, alt);
       audio.src = alt;
-      // The sound is also the playlist's: its row links should use the new src.
-      Player.playlist.refreshRow(sound);
-      wasPlaying && data.master.play().catch(() => {});
+      if (wasPlaying) {
+        data.master.play().catch(() => {});
+        // A playing video master fires no event that would start the reloaded audio (its
+        // sync listeners are on the video): line the audio up with it once it can play.
+        data.master !== audio && audio.addEventListener('canplay', () => Player.controls.sync(data.master), { once: true });
+      }
       return true;
     }
     // The mirror failed too: go back to the sound's own link for the next try. The element
     // is left alone: loading it again would only fail into a new retry.
-    if (sound && sound._mirrorTried) {
-      delete sound._mirrorTried;
-      typeof sound._origSrc === 'string' && (sound.src = Player.posts.rerouteSrc(sound._origSrc));
-      Player.playlist.refreshRow(sound);
-    }
+    sound && Player.posts.resetMirror(sound) && Player.playlist.refreshRow(sound);
     if (data.sounds.length < 2 || ++data.failed >= data.sounds.length
       // With Repeat off there's nothing after the last one.
       || (Player.config.expandedRepeat === 'none' && data.index + 1 >= data.sounds.length)) {

@@ -29,6 +29,8 @@ function entryFromSound(sound, origin, now) {
     thread: origin.thread,
     post: sound.post || origin.post,
     site: origin.site,
+    // The site's post anchor prefix ('p' on 4chan, none on FoolFuuka archives) for the "from" link.
+    postPrefix: origin.postPrefix,
     at: now
   };
   // Drop undefined fields so stored JSON stays compact.

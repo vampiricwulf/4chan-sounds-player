@@ -140,4 +140,37 @@ global.document.documentElement.classList.contains = c => c === 'gallery-open';
 press(' ');
 assert.deepStrictEqual(calls, [], 'gallery-open class');
 
+// --- setMediaMetadata: a saved sound names where it came from, not the page ---
+// Newer Node has a read-only global navigator, so it's redefined rather than assigned.
+Object.defineProperty(global, 'navigator', { value: { mediaSession: {} }, configurable: true, writable: true });
+global.MediaMetadata = function (data) { Object.assign(this, data); };
+const realAudio = Player.audio;
+const realSetPosition = hotkeys.setMediaPosition;
+Player.audio = { paused: false };
+hotkeys.setMediaPosition = () => {};
+global.document.title = 'Page title';
+Player.isVideo = true;
+Player.playing = { id: 's1', title: 'Thread sound', thumb: 't' };
+hotkeys.setMediaMetadata();
+assert.strictEqual(navigator.mediaSession.metadata.artist, '/a/ - 1', 'a thread sound names the page');
+assert.strictEqual(navigator.mediaSession.metadata.album, 'Page title');
+Player.playing = { id: 'lib-0', title: 'Saved', thumb: 't', library: { board: 'wsg', thread: '42', post: '43', site: '' } };
+hotkeys.setMediaMetadata();
+assert.strictEqual(navigator.mediaSession.metadata.artist, '/wsg/ - 42', 'a saved sound names its own board and thread');
+assert.notStrictEqual(navigator.mediaSession.metadata.album, 'Page title', 'not the page it is played on');
+Player.playing = { id: 'lib-1', title: 'Saved', thumb: 't', library: { board: 'wsg', thread: '', post: '', site: '' } };
+hotkeys.setMediaMetadata();
+assert.strictEqual(navigator.mediaSession.metadata.artist, '/wsg/ - Favourites', 'no thread saved');
+Player.playing = { id: 'lib-2', title: 'Saved', thumb: 't', library: { board: '', thread: '', post: '', site: '' } };
+hotkeys.setMediaMetadata();
+assert.strictEqual(navigator.mediaSession.metadata.artist, 'Favourites', 'no board saved');
+Player.playing = { id: 'lib-3', title: 'Saved', thumb: 't', tags: { artist: 'Tagged', album: 'Album' }, library: { board: 'wsg', thread: '42' } };
+hotkeys.setMediaMetadata();
+assert.strictEqual(navigator.mediaSession.metadata.artist, 'Tagged', 'tags still win');
+assert.strictEqual(navigator.mediaSession.metadata.album, 'Album');
+Player.playing = null;
+Player.audio = realAudio;
+hotkeys.setMediaPosition = realSetPosition;
+Player.isVideo = false;
+
 console.log('hotkeys: all assertions passed');

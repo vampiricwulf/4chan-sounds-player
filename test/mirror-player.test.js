@@ -154,4 +154,29 @@ const s2 = { src: fat, _origSrc: cat };
 Player.posts.keepMirror(s2, cat, fat);
 assert.strictEqual(s2._mirrorTried, undefined, 'link changed mid-download');
 
+// Host only (an inline sound Expanded Allow Filtered plays though it's filtered): a filter
+// on the sound's image or own link doesn't block the retry, a host left out of Allowed Hosts still does.
+Player.config.fatboxRerouter = 'error';
+Player.config.allow = [ 'catbox.moe', 'fatbox.moe' ];
+Player.config.filters = [ 'md5', cat ];
+const filtered = { src: cat, _origSrc: cat, imageMD5: 'md5' };
+assert.strictEqual(alt(filtered), null, 'filtered: no retry by default');
+assert.strictEqual(alt(filtered, { hostOnly: true }), fat, 'host only: the filters are ignored');
+Player.config.allow = [ 'catbox.moe' ];
+assert.strictEqual(alt(filtered, { hostOnly: true }), null, 'host only: the host is still checked');
+Player.config.filters = [];
+
+// useMirror switches a sound to its mirror and refreshes its row; resetMirror puts it back.
+const refreshed = [];
+Player.playlist.refreshRow = s => refreshed.push(s);
+const s3 = { src: cat, _origSrc: cat };
+Player.posts.useMirror(s3, fat);
+assert.deepStrictEqual([ s3.src, s3._mirrorTried, refreshed.length ], [ fat, true, 1 ]);
+assert.strictEqual(Player.posts.resetMirror(s3), true);
+assert.deepStrictEqual([ s3.src, s3._mirrorTried ], [ cat, undefined ], 'reset: back on its own link');
+assert.strictEqual(Player.posts.resetMirror(s3), false, 'nothing to reset');
+const s4 = { src: fat, _mirrorTried: true };
+assert.strictEqual(Player.posts.resetMirror(s4), true);
+assert.deepStrictEqual([ s4.src, s4._mirrorTried ], [ fat, undefined ], 'no stored original: the link stays');
+
 console.log('mirror-player tests passed');

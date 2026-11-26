@@ -584,6 +584,9 @@ module.exports = {
     Player.set('shuffle', !Player.config.shuffle);
   },
 
+  /**
+   * Shuffle toggled: reorder the thread playlist, and a saved list being played (its queue).
+   */
   _handleShuffle() {
     // Update the play order.
     if (!Player.config.shuffle) {
@@ -595,7 +598,26 @@ module.exports = {
         [sounds[i], sounds[j]] = [sounds[j], sounds[i]];
       }
     }
+    // next() and preloading follow the queue while one plays. Its list order is kept on it to
+    // go back to; the playing sound leads a shuffled queue so the rest all play after it.
+    const queue = Player.queue;
+    if (queue) {
+      queue.ordered = queue.ordered || queue.sounds.slice();
+      queue.sounds = Player.config.shuffle ? Player.playlist._shuffled(queue.ordered, Player.playing) : queue.ordered.slice();
+    }
     Player.trigger('order');
+  },
+
+  /**
+   * A shuffled copy of sounds, starting with `first` when it's one of them.
+   */
+  _shuffled(sounds, first) {
+    const rest = sounds.filter(sound => sound !== first);
+    for (let i = rest.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [rest[i], rest[j]] = [rest[j], rest[i]];
+    }
+    return sounds.includes(first) ? [first, ...rest] : rest;
   },
 
   /**

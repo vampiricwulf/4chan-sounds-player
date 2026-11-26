@@ -119,10 +119,7 @@ module.exports = {
       // The mirror failed too: go back to the sound's own link, so trying it again (a click,
       // which loads sound.src) retries that first, then the mirror. Only the sound changes:
       // reloading the element now would fail into a fresh retry, over and over.
-      if (Player.playing._mirrorTried) {
-        delete Player.playing._mirrorTried;
-        typeof Player.playing._origSrc === 'string' && (Player.playing.src = Player.posts.rerouteSrc(Player.playing._origSrc));
-      }
+      Player.posts.resetMirror(Player.playing);
       // Mark the row dead so it's visible and skipped during playlist traversal, and
       // refresh count templates (sound-count drops it; dead-count / d:{ } surface it).
       Player.playlist.refreshRow(Player.playing);
@@ -169,11 +166,9 @@ module.exports = {
     }
     // Captured before anything pauses the element, the same way the dead path does.
     const wasPlaying = !!Player.actions._pendingPlay || (!!Player.audio && !Player.audio.paused);
-    sound._mirrorTried = true;
-    sound.src = alt;
+    // Row links use the new src too.
+    Player.posts.useMirror(sound, alt);
     Player.audio.src = alt;
-    // Row links should use the new src.
-    Player.playlist.refreshRow(sound);
     Player.play(sound, { paused: !wasPlaying });
     return true;
   },

@@ -92,6 +92,18 @@ module.exports = [
     }
   },
   {
+    property: 'viewStyle',
+    tplName: 'favourites',
+    action: 'favourites.toggleView',
+    actionMods: '.prevent',
+    icon: Icons.star,
+    attrs: [ 'title="Favourites"' ],
+    values: {
+      default: { class: 'muted' },
+      favourites: { }
+    }
+  },
+  {
     // Written in templates as favourite-button (the -button suffix is added by the matcher).
     tplName: 'favourite',
     requireSound: true,

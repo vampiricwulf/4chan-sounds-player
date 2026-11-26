@@ -90,5 +90,30 @@ Player.container = { classList: { add() {}, remove() {} } };
   await realPlay(undefined, { paused: true });
   assert.strictEqual(Player.playing, t1, 'no argument starts the first thread sound');
   assert.strictEqual(Player.queue, null, 'and leaves the queue');
+  // a thread sound in the queue (a saved list adopted around it) keeps it, passed in or retried after an error
+  const adopted = { name: 'recent', sounds: [ a, t1, c ] };
+  Player.queue = adopted;
+  await realPlay(t1, { paused: true });
+  assert.strictEqual(Player.queue, adopted, 'a thread sound in the queue keeps it');
+  Player.audio.error = {};
+  await realPlay(undefined, { paused: true });
+  assert.strictEqual(Player.queue, adopted, 'retrying it after an error keeps it too');
+  delete Player.audio.error;
+  Player.queue = null;
+
+  // shuffle toggled while a saved list plays reorders the queue, playing sound first, and back
+  const listQueue = { name: 'favourites', sounds: [ a, b, c ] };
+  Player.queue = listQueue;
+  Player.playing = b;
+  Player.config.shuffle = true;
+  for (let n = 0; n < 10; n++) {
+    Player.playlist._handleShuffle();
+    assert.strictEqual(listQueue.sounds[0], b, 'the playing sound leads the shuffled queue');
+    assert.deepStrictEqual(listQueue.sounds.map(s => s.id).sort(), [ a, b, c ].map(s => s.id));
+  }
+  Player.config.shuffle = false;
+  Player.playlist._handleShuffle();
+  assert.deepStrictEqual(listQueue.sounds, [ a, b, c ], 'unshuffling restores the list order');
+  Player.queue = null;
   console.log('queue tests passed');
 })().catch(e => { console.error(e); process.exit(1); });

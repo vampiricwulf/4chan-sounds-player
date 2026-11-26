@@ -30,6 +30,18 @@ assert(off.includes('Add to favourites'));
 assert.strictEqual(render(local), '', 'local sounds get no star');
 assert.strictEqual(render(undefined), '', 'nothing playing, nothing to star');
 
+// --- the Favourites view button ---
+const viewButton = () => Player.userTemplate.build({ template: 'favourites-button' });
+Player.config.viewStyle = 'playlist';
+assert(viewButton().includes('favourites.toggleView'), 'favourites-button toggles the view');
+assert(viewButton().includes('muted'), 'muted while the view is closed');
+assert(viewButton().includes('title="Favourites"'));
+Player.config.viewStyle = 'favourites';
+assert(!viewButton().includes('muted'), 'not muted while the view is open');
+// The favourite- prefix doesn't swallow it, and favourite-button still works next to it.
+assert(!Player.userTemplate.build({ template: 'favourites-button favourite-button', sound: plain }).includes('favourites-button'));
+Player.config.viewStyle = 'playlist';
+
 // --- footer buttons on a saved sound (lib-N, only in the queue) ---
 const saved = { id: 'lib-0', src: 'https://i.4cdn.org/wsg/1.webm', image: 'https://i.4cdn.org/wsg/1.webm', standaloneVideo: true, title: 'V' };
 Player.queue = { name: 'favourites', sounds: [ saved ] };

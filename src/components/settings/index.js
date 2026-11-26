@@ -541,12 +541,21 @@ module.exports = {
     const fileInput = _.element('<input type="file">');
     const _import = async () => {
       let config;
+      fileInput.removeEventListener('change', _import);
       try {
         config = JSON.parse(await fileInput.files[0].text());
+        // load() parses a string again, so a double-encoded file must be parsed here too
+        // or the risk check below would see a string and wave it through.
+        typeof config === 'string' && (config = JSON.parse(config));
       } catch (err) {
         Player.logError(`Expected a JSON config file and got ${_.escHTML(fileInput.files[0].type)}.`, err, 'warning');
+        return;
       }
-      fileInput.removeEventListener('change', _import);
+      // Only a plain object is a config; anything else would skip the risk check.
+      if (!config || typeof config !== 'object' || Array.isArray(config)) {
+        Player.logError('The config file does not contain a settings object.', null, 'warning');
+        return;
+      }
       // Templates' @-handlers can run code and hosts decide where sounds are loaded from
       // and uploads are sent, so a shared config file can't just be applied silently.
       const risky = Player.settings._importRisks(config);

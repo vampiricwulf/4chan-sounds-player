@@ -18,6 +18,7 @@ assert.strictEqual(e.key, L.keyOf(cat));
 assert.deepStrictEqual([ e.site, e.board, e.thread, e.post, e.at ], [ 'boards.4chan.org', 'a', '1', '5', 42 ]);
 assert.deepStrictEqual([ e.title, e.name, e.image, e.thumb, e.filename, e.imageMD5, e.standaloneVideo ], [ 'T', 'N', 'i', 'th', 'f', 'md5', true ]);
 assert.strictEqual(L.entryFromSound({ src: cat }, { site: 's', post: '9' }, 1).post, '9', 'post falls back to origin');
+assert.strictEqual(L.entryFromSound({ src: cat }, { site: 's', postPrefix: '' }, 1).postPrefix, '', 'the post anchor prefix is kept');
 
 const mk = n => ({ key: 'h/' + n, src: 'https://h/' + n, title: 't' + n, image: '', thumb: '', site: 's', at: n });
 

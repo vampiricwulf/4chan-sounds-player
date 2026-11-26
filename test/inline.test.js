@@ -216,6 +216,38 @@ assert.strictEqual(inline._tryNextAfterError(media()), false, 'no inline player'
   assert.strictEqual(data.index, 1, 'the next error moves on');
 }
 {
+  // Master Source: Video, already playing: the swap leaves the audio paused and playing the
+  // video again does nothing, so the audio is brought in line with the video once it can play.
+  const video = media({ paused: false });
+  const { audio, data } = setup(1, 0, 'all');
+  Object.assign(data, { master: video, video, isVideo: true });
+  audio._linked = video;
+  video._linked = audio;
+  const handlers = {};
+  audio.addEventListener = (evt, fn, opts) => (handlers[evt] = [ fn, opts ]);
+  const synced = [];
+  const realSync = Player.controls.sync;
+  Player.controls.sync = from => synced.push(from);
+  try {
+    assert.strictEqual(inline._tryNextAfterError(audio), true);
+    assert.strictEqual(audio.src, 'https://files.fatbox.moe/0.mp3');
+    assert.ok(handlers.canplay && handlers.canplay[1].once, 'waits for the mirror once');
+    handlers.canplay[0]();
+    assert.deepStrictEqual(synced, [ video ], 'video master: the audio is synced to it');
+  } finally {
+    Player.controls.sync = realSync;
+  }
+}
+{
+  // A filtered sound that Expanded Allow Filtered plays inline still gets its mirror retry.
+  Player.config.filters = [ 'https://files.catbox.moe/0.mp3' ];
+  const { audio, data } = setup(1, 0, 'all', { paused: false });
+  data.sounds[0].disallow = { sound: 'files.catbox.moe/0.mp3' };
+  assert.strictEqual(inline._tryNextAfterError(audio), true);
+  assert.strictEqual(audio.src, 'https://files.fatbox.moe/0.mp3', 'filtered: retried on the mirror');
+  Player.config.filters = [];
+}
+{
   Player.config.fatboxRerouter = 'off';
   const { audio, data } = setup(3, 0, 'all');
   assert.strictEqual(inline._tryNextAfterError(audio), true);

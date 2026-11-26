@@ -139,3 +139,57 @@ assert.strictEqual(_.escAttr('a&b;c', true), 'a&amp;b&#59;c');
 assert.strictEqual(_.escAttr('</script><img onerror="x">'), '&lt;/script&gt;&lt;img onerror=&#34;x&#34;&gt;');
 
 console.log('security (escaping): all assertions passed');
+
+// --- findSoundBy / single downloads: a saved-list sound keeps its original link ---
+(async () => {
+  const saved = { id: 'lib-0', src: 'https://fatbox.moe/a.mp3', _origSrc: 'https://files.catbox.moe/a.mp3' };
+  const queue = Player.queue;
+  const mirrorAlternate = Player.posts.mirrorAlternate;
+  const logError = Player.logError;
+  try {
+    Player.queue = { sounds: [ saved ] };
+    assert.strictEqual(Player.findSoundBy(s => s.src === saved.src), saved, 'the queue is searched');
+    assert.strictEqual(Player.findSound('lib-0'), saved, 'findSound still finds queue sounds');
+    // The download's mirror fallback is worked out from the sound behind the link.
+    let given;
+    Player.posts.mirrorAlternate = sound => {
+      given = sound;
+      throw new Error('stop');
+    };
+    Player.logError = () => {};
+    await Player.tools.download(saved.src, 'a');
+    assert.strictEqual(given, saved, 'a saved-list sound\'s download uses the sound (and its _origSrc)');
+  } finally {
+    Player.queue = queue;
+    Player.posts.mirrorAlternate = mirrorAlternate;
+    Player.logError = logError;
+  }
+  console.log('security (findSoundBy): all assertions passed');
+})().catch(err => {
+  console.error(err);
+  process.exit(1);
+});
+
+// --- loadFFmpeg: one encoder fetch failing stops the other ---
+(async () => {
+  const video = require('../src/components/tools/video');
+  const gm = global.GM;
+  const aborted = [];
+  try {
+    global.GM = {
+      xmlHttpRequest(opts) {
+        // The small core.js answers 404; the wasm never finishes on its own.
+        /\.js$/.test(opts.url) && setTimeout(() => opts.onload({ status: 404 }));
+        return { abort: () => aborted.push(opts.url) };
+      }
+    };
+    await assert.rejects(video.loadFFmpeg(), err => err.encoderLoad === true);
+    assert.ok(aborted.some(url => /\.wasm$/.test(url)), 'the wasm download is stopped');
+  } finally {
+    global.GM = gm;
+  }
+  console.log('security (encoder load): all assertions passed');
+})().catch(err => {
+  console.error(err);
+  process.exit(1);
+});

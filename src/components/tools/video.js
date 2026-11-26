@@ -192,7 +192,14 @@ const videoTool = module.exports = {
         ];
         // Marked, as it isn't one sound's: a caller may want to keep it for the next.
         onRequest && onRequest({ encoder: true, abort: () => requests.forEach(req => req.abort()) });
-        const [ coreBytes, wasmBytes ] = await Promise.all(requests);
+        let coreBytes, wasmBytes;
+        try {
+          [ coreBytes, wasmBytes ] = await Promise.all(requests);
+        } catch (err) {
+          // Stop the other one: left running, a retry would download a second copy beside it.
+          requests.forEach(req => req.abort());
+          throw err;
+        }
         await verifySha256(coreBytes, cfg.FFMPEG_CORE_JS_SHA256);
         await verifySha256(wasmBytes, cfg.FFMPEG_CORE_WASM_SHA256);
         const coreText = new TextDecoder().decode(coreBytes);

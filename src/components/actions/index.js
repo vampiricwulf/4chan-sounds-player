@@ -44,8 +44,9 @@ module.exports = {
         sound = Player.sounds[0];
       }
       // Playing a sound from the thread playlist (including the fallbacks above) leaves any
-      // saved-list queue; a queue's own sounds (never in Player.sounds) keep it, as does resuming.
-      if (sound && Player.queue && Player.sounds.includes(sound)) {
+      // saved-list queue; a queue's own sounds keep it (a thread sound too, when a list was
+      // adopted around it), as does resuming.
+      if (sound && Player.queue && Player.sounds.includes(sound) && !Player.queue.sounds.includes(sound)) {
         Player.queue = null;
       }
 

@@ -150,11 +150,22 @@ const Player =
 
       /**
        * The sound with an id from a template: the thread's sounds first, then the saved list
-       * being played (its lib-N sounds are never in Player.sounds). Undefined when it's neither.
+       * being played (its lib-<tab>-N sounds are never in Player.sounds). Undefined when it's neither.
        */
       findSound(id) {
-        return Player.sounds.find(s => s.id === id)
-          || (Player.queue && Player.queue.sounds || []).find(s => s.id === id);
+        return Player.findSoundBy(s => s.id === id);
+      },
+
+      /**
+       * The first sound matching a predicate, from everywhere a sound can be listed: the
+       * thread's sounds, the filtered ones, the ones removed from the playlist, then the saved
+       * list being played. Undefined when none matches.
+       */
+      findSoundBy(pred) {
+        return Player.sounds.find(pred)
+          || Player.filteredSounds.find(pred)
+          || [ ...(Player.playlist && Player.playlist._removed || new Map()).values() ].find(pred)
+          || (Player.queue && Player.queue.sounds || []).find(pred);
       },
 
       /**

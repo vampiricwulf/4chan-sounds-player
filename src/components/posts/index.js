@@ -31,11 +31,37 @@ module.exports = {
    * The other catbox/fatbox host to retry a failed sound on, or null: none for the mode,
    * already tried for this sound, or a host the user removed from Allowed Hosts or filtered.
    * `sound` can be a plain { src, _origSrc } for a URL with no sound behind it.
+   * With `hostOnly` only Allowed Hosts is checked, not the filters: for a filtered sound that
+   * Expanded Allow Filtered plays inline anyway.
    */
-  mirrorAlternate(sound) {
+  mirrorAlternate(sound, { hostOnly = false } = {}) {
     const alt = !sound._mirrorTried && mirror.alternateSrc(sound.src, sound._origSrc, Player.config.fatboxRerouter);
     // The retry goes to another host than the one checked when the post was parsed: check it too.
-    return alt && !Player.disallowedSound({ ...sound, src: alt }) ? alt : null;
+    const disallow = alt && Player.disallowedSound({ ...sound, src: alt });
+    return alt && !(hostOnly ? disallow && (disallow.host || disallow.invalid) : disallow) ? alt : null;
+  },
+
+  /**
+   * Switch `sound` to its mirror `alt` (counting as its one retry) and refresh its row.
+   * Loading the new link into a media element is left to the caller.
+   */
+  useMirror(sound, alt) {
+    sound._mirrorTried = true;
+    sound.src = alt;
+    Player.playlist.refreshRow(sound);
+  },
+
+  /**
+   * The mirror failed too: put `sound` back on its own link, so the next try starts there.
+   * Returns whether it was on its mirror retry. The row isn't refreshed.
+   */
+  resetMirror(sound) {
+    if (!sound._mirrorTried) {
+      return false;
+    }
+    delete sound._mirrorTried;
+    typeof sound._origSrc === 'string' && (sound.src = rerouteSrc(sound._origSrc));
+    return true;
   },
 
   /**
@@ -43,12 +69,7 @@ module.exports = {
    * link changed from `src` meanwhile (the Fatbox Rerouter setting changed mid-download).
    */
   keepMirror(sound, src, alt) {
-    if (sound.src !== src) {
-      return;
-    }
-    sound._mirrorTried = true;
-    sound.src = alt;
-    Player.playlist.refreshRow(sound);
+    sound.src === src && Player.posts.useMirror(sound, alt);
   },
 
   initialize() {
