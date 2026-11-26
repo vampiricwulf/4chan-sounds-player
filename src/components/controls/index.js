@@ -1,3 +1,5 @@
+const { alternateSrc, normalizeMode } = require('../../mirror');
+
 // Volume changes fire many times a second while dragging the bar or holding the key, and
 // every storage write is also sent to the other open tabs.
 const saveVolume = _.debounce(vol => GM.setValue('volume', vol), 300);
@@ -105,6 +107,10 @@ module.exports = {
     if (Player.audio && Player.audio._rerouteInProgress) {
       return;
     }
+    // A catbox link that fails gets one retry on the fatbox mirror (or back) before it counts as dead.
+    if (Player.playing && Player.controls._tryMirror(Player.playing)) {
+      return;
+    }
     if (Player.playing) {
       // Notifications are rendered as HTML and the title comes from the post filename.
       Player.logError(`Failed to play ${_.escHTML(Player.playing.title)}. Please check the console for details.`, err, 'warning');
@@ -131,7 +137,7 @@ module.exports = {
       if (navigator.onLine === false || Player._failStreak >= 3) {
         Player.logError(navigator.onLine === false
           ? 'You seem to be offline, so the player stopped. Click a sound to try again once you\'re connected.'
-          : 'Several sounds in a row failed to load, so the player stopped. They may have been deleted, or there may be a connection problem (the Fatbox Rerouter can help with catbox). Click a sound to try again.', null, 'warning');
+          : `Several sounds in a row failed to load, so the player stopped. They may have been deleted, or there may be a connection problem${normalizeMode(Player.config.fatboxRerouter) === 'off' ? ' (the Fatbox Rerouter can help with catbox)' : ''}. Click a sound to try again.`, null, 'warning');
         return;
       }
       // Read when the timer fires: pausing in the meantime (pause() clears it) means the
@@ -139,6 +145,30 @@ module.exports = {
       Player._errorAdvanceWasPlaying = wasPlaying;
       Player._errorAdvanceTO = setTimeout(() => Player.playing && Player.next({ paused: !Player._errorAdvanceWasPlaying }), 3000);
     }
+  },
+
+  /**
+	 * Retry a failed sound once on the other catbox/fatbox host. Swaps the sound's and the
+	 * audio element's src, then resumes with the play state the failure interrupted.
+	 * Returns whether a retry was started.
+	 */
+  _tryMirror(sound) {
+    if (!sound || sound.standaloneVideo || sound.local || sound._mirrorTried) {
+      return false;
+    }
+    const alt = alternateSrc(sound.src, sound._origSrc, Player.config.fatboxRerouter);
+    if (!alt) {
+      return false;
+    }
+    // Captured before anything pauses the element, the same way the dead path does.
+    const wasPlaying = !!Player.actions._pendingPlay || (!!Player.audio && !Player.audio.paused);
+    sound._mirrorTried = true;
+    sound.src = alt;
+    Player.audio.src = alt;
+    // Row links should use the new src.
+    Player.playlist.refreshRow(sound);
+    Player.play(sound, { paused: !wasPlaying });
+    return true;
   },
 
   /**
