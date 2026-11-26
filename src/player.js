@@ -6,6 +6,7 @@ const components = {
   colorpicker: require('./components/settings/colorpicker'),
   controls: require('./components/controls'),
   display: require('./components/display'),
+  favourites: require('./components/favourites'),
   footer: require('./components/footer'),
   header: require('./components/header'),
   hotkeys: require('./components/hotkeys'),
