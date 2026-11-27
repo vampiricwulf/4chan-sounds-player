@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         4chan sounds player
-// @version      3.7.3.632
+// @version      3.7.3.650
 // @namespace    rccom
 // @description  A player designed for 4chan sounds threads.
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzLjIgMy4yKSBzY2FsZSgyLjQpIiBmaWxsPSIjNzg5OTIyIiBkPSJNMTEuMDcgOC44MlM5LjgwMyAxLjA3OSA1LjE0NSAxLjA5N0MyLjAwNiAxLjEwOS43OCA0LjEyNCAzLjA1NSA0LjgwMmMwIDAtMi42OTguOTczLTIuNjk4IDIuNjk3IDAgMS43MjUgNC4yNzQgMy41NCAxMC43MTMgMS4zMnptMS45MzEgNS45MjRzLjkwNCA3Ljc5MSA1LjU1OCA3Ljk5MWMzLjEzNi4xMzUgNC41MDMtMi44MiAyLjI2Mi0zLjYwNCAwIDAgMi43NC0uODQ1IDIuODItMi41NjcuMDgtMS43MjMtNC4xMDUtMy43MzctMTAuNjQtMS44MnptLTMuNjcyLTEuNTVzLTcuNTMyIDIuMTktNi45NTIgNi44MTNjLjM5IDMuMTE0IDMuNTMgMy45NjkgMy45MyAxLjYzIDAgMCAxLjI5IDIuNTU5IDMuMDAyIDIuMzUxIDEuNzEyLS4yMDggMy00LjY3LjAyLTEwLjc5NHptNS42MjMtMi40NjdzNy43MjctMS4zNSA3LjY2LTYuMDA4Yy0uMDQ2LTMuMTM4LTMuMDc0LTQuMzMzLTMuNzI4LTIuMDUxIDAgMC0xLTIuNjg2LTIuNzI2LTIuNjY4LTEuNzI0LjAxOC0zLjQ5NCA0LjMxMi0xLjIwNiAxMC43Mjd6Ii8+PGcgZmlsbD0iI2NjMmIyYiI+PHBhdGggZD0iTTEyLDIzIGg4IGwxMywtMTAgdjM4IGwtMTMsLTEwIGgtOCB6Ii8+PHBhdGggZD0iTTM3LDE2IGExNywxNyAwIDAgMSAwLDMyIiBmaWxsPSJub25lIiBzdHJva2U9IiNjYzJiMmIiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMzcsMjQgYTguNSw4LjUgMCAwIDEgMCwxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjY2MyYjJiIiBzdHJva2Utd2lkdGg9IjMuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjwvc3ZnPg==
@@ -670,6 +670,36 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
+/***/ "./node_modules/bootstrap-icons/icons/star-fill.svg"
+/*!**********************************************************!*\
+  !*** ./node_modules/bootstrap-icons/icons/star-fill.svg ***!
+  \**********************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-star-fill\" viewBox=\"0 0 16 16\">\n  <path d=\"M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.283.95l-3.523 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z\"/>\n</svg>");
+
+/***/ },
+
+/***/ "./node_modules/bootstrap-icons/icons/star.svg"
+/*!*****************************************************!*\
+  !*** ./node_modules/bootstrap-icons/icons/star.svg ***!
+  \*****************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-star\" viewBox=\"0 0 16 16\">\n  <path d=\"M2.866 14.85c-.078.444.36.791.746.593l4.39-2.256 4.389 2.256c.386.198.824-.149.746-.592l-.83-4.73 3.523-3.356c.329-.314.158-.888-.283-.95l-4.898-.696L8.465.792a.513.513 0 0 0-.927 0L5.354 5.12l-4.898.696c-.441.062-.612.636-.283.95l3.523 3.356-.83 4.73zm4.905-2.767l-3.686 1.894.694-3.957a.565.565 0 0 0-.163-.505L1.71 6.745l4.052-.576a.525.525 0 0 0 .393-.288l1.847-3.658 1.846 3.658a.525.525 0 0 0 .393.288l4.052.575-2.906 2.77a.564.564 0 0 0-.163.506l.694 3.957-3.686-1.894a.503.503 0 0 0-.461 0z\"/>\n</svg>");
+
+/***/ },
+
 /***/ "./node_modules/bootstrap-icons/icons/tools.svg"
 /*!******************************************************!*\
   !*** ./node_modules/bootstrap-icons/icons/tools.svg ***!
@@ -1245,16 +1275,29 @@ module.exports = {
       if (!sound && !Player.playing && Player.sounds.length) {
         sound = Player.sounds[0];
       }
+      // Playing a sound from the thread playlist (including the fallbacks above) leaves any
+      // saved-list queue; a queue's own sounds keep it (a thread sound too, when a list was
+      // adopted around it), as does resuming.
+      if (sound && Player.queue && Player.sounds.includes(sound) && !Player.queue.sounds.includes(sound)) {
+        Player.queue = null;
+      }
+
+      // Whether this starts the sound from the beginning (a new sound, or a reload), rather
+      // than resuming it where it is.
+      let fromStart = false;
 
       // Retrying the selected sound after it failed to load: play() on an errored element
-      // only rejects, so reload it, and cancel the pending auto-advance.
+      // only rejects, so reload it, and cancel the pending auto-advance. From sound.src: after
+      // a failed mirror retry the element still has the mirror, and the sound its own link.
       if (sound && sound === Player.playing && Player.audio.error) {
         clearTimeout(Player._errorAdvanceTO);
-        Player.audio.load();
+        sound.standaloneVideo ? Player.audio.load() : (Player.audio.src = sound.src);
+        fromStart = true;
       }
 
       // If a new sound is being played update the display.
       if (sound && sound !== Player.playing) {
+        fromStart = true;
         if (Player.playing) {
           Player.playing.playing = false;
         }
@@ -1284,6 +1327,9 @@ module.exports = {
         Player.isVideo = sound.image.match(/\.(webm|mp4)$/i) || sound.type === 'video/webm' || sound.type === 'video/mp4';
         Player.isStandalone = sound.standaloneVideo;
         Player.video.loop = !Player.isStandalone;
+        // A sound webm's own audio track played over the sound, and the volume controls
+        // (which only change Player.audio) didn't reach it. Standalone videos are the sound.
+        Player.video.muted = !Player.isStandalone;
         // Standalone videos play through the video element, everything else through the
         // audio element. Pick the element before setting src: setting it on the outgoing
         // element left the audio element with the previous sound after a standalone video.
@@ -1321,6 +1367,9 @@ module.exports = {
           Player.video.addEventListener('canplaythrough', Player.actions.playOnceLoaded);
           Player.audio.addEventListener('canplaythrough', Player.actions.playOnceLoaded);
           // Remember the play is pending so pause() can cancel it, and show it as playing.
+          // Also whether playOnceLoaded may rewind while it waits (still so when a play from
+          // the start is already pending).
+          Player.actions._pendingFromStart = fromStart || (Player.actions._pendingPlay && Player.actions._pendingFromStart);
           Player.actions._pendingPlay = true;
           Player.controls.setPlayButtons(Player.audio, false);
         } else {
@@ -1335,6 +1384,14 @@ module.exports = {
     } catch (err) {
       Player.logError('There was an error playing the sound. Please check the console for details.', err);
     }
+  },
+
+  /**
+	 * Play a sound from a saved list (favourites or recent), so next and previous follow that list.
+	 */
+  playFromQueue(queue, sound, opts) {
+    Player.queue = queue;
+    return Player.play(sound, opts);
   },
 
   /**
@@ -1358,8 +1415,14 @@ module.exports = {
     } else {
       !e.currentTarget.paused && e.currentTarget.pause();
       !e.currentTarget._linked.paused && e.currentTarget._linked.pause();
-      e.currentTarget.currentTime !== 0 && (e.currentTarget.currentTime = 0);
-      e.currentTarget._linked.currentTime !== 0 && (e.currentTarget._linked.currentTime = 0);
+      // Rewind only a sound starting from the beginning: resuming the main player after a
+      // seek (both elements buffering again) went back to the start. Inline players rewind
+      // as before.
+      const main = e.currentTarget === Player.audio || e.currentTarget === Player.video;
+      if (!main || Player.actions._pendingFromStart) {
+        e.currentTarget.currentTime !== 0 && (e.currentTarget.currentTime = 0);
+        e.currentTarget._linked.currentTime !== 0 && (e.currentTarget._linked.currentTime = 0);
+      }
     }
   },
 
@@ -1423,6 +1486,8 @@ module.exports = {
     // Clear the row's playing flag too; the next play() can't, with nothing playing.
     Player.playing && (Player.playing.playing = false);
     Player.playing = null;
+    // Nothing is playing, so there is no saved list to follow either.
+    Player.queue = null;
     Player.isVideo = false;
     Player.isStandalone = false;
     // Unloading drops the queued pause event, which is what updates the buttons.
@@ -1450,20 +1515,27 @@ module.exports = {
     }
   },
 
+  /**
+	 * Play the sound after or before the playing one, in the active queue if there is one (a saved
+	 * list playback started from) and otherwise in the thread playlist.
+	 */
   _movePlaying(direction, { force, group, paused } = {}) {
+    const list = Player.queue ? Player.queue.sounds : Player.sounds;
+    // Saved-list sounds have no post, so there are no groups to skip through.
+    group = group && !Player.queue;
     // If there's no sound fall out.
-    if (!Player.sounds.length) {
+    if (!list.length) {
       return;
     }
     // If there's no sound currently playing or it's not in the list then just play the first sound.
-    const currentIndex = Player.sounds.indexOf(Player.playing);
+    const currentIndex = list.indexOf(Player.playing);
     if (currentIndex === -1) {
-      return Player.play(Player.sounds[0]);
+      return Player.play(list[0]);
     }
     // Get the next index, either repeating the same, wrapping round to repeat all or just moving the index.
     let nextSound;
     if (!force && Player.config.repeat === 'one') {
-      nextSound = Player.sounds[currentIndex];
+      nextSound = list[currentIndex];
     } else {
       let newIndex = currentIndex;
       // Advance to the next index (wrapping when repeat-all). Keep skipping while either:
@@ -1474,28 +1546,28 @@ module.exports = {
       //    play guard below refuses to replay it (no infinite 3s error loop).
       do {
         newIndex = Player.config.repeat === 'all'
-          ? ((newIndex + direction) + Player.sounds.length) % Player.sounds.length
+          ? ((newIndex + direction) + list.length) % list.length
           : newIndex + direction;
-        nextSound = Player.sounds[newIndex];
+        nextSound = list[newIndex];
       } while (
         nextSound && newIndex !== currentIndex
         // Also skip sounds being removed along with the playing one (playlist.removeAll).
-        && ((group && (!nextSound.post || nextSound.post === Player.playing.post)) || nextSound.error || nextSound._removing)
+        && ((group && (!nextSound.post || nextSound.post === Player.playing.post)) || nextSound.error || nextSound._removing || nextSound.disallow)
       );
       // A group move back lands on the first sound of the previous post, as one forward
       // lands on the first of the next. (It landed on the previous post's last sound.)
       if (group && direction < 0 && nextSound && nextSound.post && newIndex !== currentIndex) {
         let first = newIndex;
-        for (let i = newIndex - 1; i >= 0 && Player.sounds[i].post === nextSound.post; i--) {
-          !Player.sounds[i].error && (first = i);
+        for (let i = newIndex - 1; i >= 0 && list[i].post === nextSound.post; i--) {
+          !list[i].error && (first = i);
         }
-        nextSound = Player.sounds[first];
+        nextSound = list[first];
       }
     }
     // Don't auto-play a dead sound: when the skip loop wrapped back to a dead current
     // (every other sound is dead too) stop rather than looping on the error. Manual
     // selection (handleSelect) bypasses this and still retries a dead link.
-    nextSound && !nextSound.error && !nextSound._removing && Player.play(nextSound, { paused });
+    nextSound && !nextSound.error && !nextSound._removing && !nextSound.disallow && Player.play(nextSound, { paused });
   },
 
   /**
@@ -1530,6 +1602,8 @@ module.exports = {
 (module, __unused_webpack_exports, __webpack_require__) {
 
 /* provided dependency */ var _ = __webpack_require__(/*! ./src/_ */ "./src/_.js");
+const { normalizeMode } = __webpack_require__(/*! ../../mirror */ "./src/mirror.js");
+
 // Volume changes fire many times a second while dragging the bar or holding the key, and
 // every storage write is also sent to the other open tabs.
 const saveVolume = _.debounce(vol => GM.setValue('volume', vol), 300);
@@ -1538,7 +1612,8 @@ module.exports = {
   template: __webpack_require__(/*! ./templates/controls.tpl */ "./src/components/controls/templates/controls.tpl"),
 
   audioEvents: {
-    ended: () => Player.config.autoplayNext && Player.next(),
+    // Repeat one loops the sound even with autoplay next off (next() replays it then).
+    ended: () => (Player.config.autoplayNext || Player.config.repeat === 'one') && Player.next(),
     pause: 'controls.handleMediaEvent',
     play: 'controls.handleMediaEvent',
     // After a stall ('waiting'), so the linked video restarts in step with the audio.
@@ -1636,11 +1711,19 @@ module.exports = {
     if (Player.audio && Player.audio._rerouteInProgress) {
       return;
     }
+    // A catbox link that fails gets one retry on the fatbox mirror (or back) before it counts as dead.
+    if (Player.playing && Player.controls._tryMirror(Player.playing)) {
+      return;
+    }
     if (Player.playing) {
       // Notifications are rendered as HTML and the title comes from the post filename.
       Player.logError(`Failed to play ${_.escHTML(Player.playing.title)}. Please check the console for details.`, err, 'warning');
       Player.playing.error = err;
       Player.playing.errorAt = Date.now();
+      // The mirror failed too: go back to the sound's own link, so trying it again (a click,
+      // which loads sound.src) retries that first, then the mirror. Only the sound changes:
+      // reloading the element now would fail into a fresh retry, over and over.
+      Player.posts.resetMirror(Player.playing);
       // Mark the row dead so it's visible and skipped during playlist traversal, and
       // refresh count templates (sound-count drops it; dead-count / d:{ } surface it).
       Player.playlist.refreshRow(Player.playing);
@@ -1662,7 +1745,7 @@ module.exports = {
       if (navigator.onLine === false || Player._failStreak >= 3) {
         Player.logError(navigator.onLine === false
           ? 'You seem to be offline, so the player stopped. Click a sound to try again once you\'re connected.'
-          : 'Several sounds in a row failed to load, so the player stopped. They may have been deleted, or there may be a connection problem (the Fatbox Rerouter can help with catbox). Click a sound to try again.', null, 'warning');
+          : `Several sounds in a row failed to load, so the player stopped. They may have been deleted, or there may be a connection problem${normalizeMode(Player.config.fatboxRerouter) === 'off' ? ' (the Fatbox Rerouter can help with catbox)' : ''}. Click a sound to try again.`, null, 'warning');
         return;
       }
       // Read when the timer fires: pausing in the meantime (pause() clears it) means the
@@ -1670,6 +1753,28 @@ module.exports = {
       Player._errorAdvanceWasPlaying = wasPlaying;
       Player._errorAdvanceTO = setTimeout(() => Player.playing && Player.next({ paused: !Player._errorAdvanceWasPlaying }), 3000);
     }
+  },
+
+  /**
+	 * Retry a failed sound once on the other catbox/fatbox host. Swaps the sound's and the
+	 * audio element's src, then resumes with the play state the failure interrupted.
+	 * Returns whether a retry was started.
+	 */
+  _tryMirror(sound) {
+    if (!sound || sound.standaloneVideo || sound.local) {
+      return false;
+    }
+    const alt = Player.posts.mirrorAlternate(sound);
+    if (!alt) {
+      return false;
+    }
+    // Captured before anything pauses the element, the same way the dead path does.
+    const wasPlaying = !!Player.actions._pendingPlay || (!!Player.audio && !Player.audio.paused);
+    // Row links use the new src too.
+    Player.posts.useMirror(sound, alt);
+    Player.audio.src = alt;
+    Player.play(sound, { paused: !wasPlaying });
+    return true;
   },
 
   /**
@@ -2118,12 +2223,19 @@ module.exports = {
     if (Site === 'FoolFuuka') {
       // Add a sounds link in the nav for archives
       const nav = document.querySelector('.navbar-inner .nav:nth-child(2)');
+      // Without the nav the link was built detached and never shown: use the fixed button.
+      if (!nav) {
+        Player.display._createLauncher();
+        return;
+      }
       const li = _.element('<li><a href="javascript:;">Sounds</a></li>', nav);
       li.children[0].addEventListener('click', Player.display.toggle);
     } else if (Site === 'Fuuka') {
       const br = document.querySelector('div:has(#simple-search-form) + hr');
-      // Not every warosu page has the search form; don't abort initialising over a button.
+      // Not every warosu page has the search form; don't abort initialising over a button,
+      // but still give a way to open the player.
       if (!br) {
+        Player.display._createLauncher();
         return;
       }
       br.parentNode.insertBefore(document.createTextNode('['), br);
@@ -2147,6 +2259,9 @@ module.exports = {
 					</a>
 				</span>`;
         _.element(html, ref || parent, ref ? 'beforebegin' : 'beforeend');
+      } else {
+        // The shortcuts bar never appeared: fall back to the fixed button.
+        Player.display._createLauncher();
       }
     } else {
       // Add a [Sounds] link in the top and bottom nav for native 4chan.
@@ -2163,7 +2278,7 @@ module.exports = {
       const checkLinks = () => {
         const hidden = !links.some(link => link.getClientRects().length);
         if (hidden && !launcher) {
-          launcher = _.element(`<a href="#" class="${ns}-launcher" title="4chan Sounds" @click.prevent="display.toggle">${Icons.playFill}</a>`, document.body);
+          launcher = Player.display._createLauncher();
         }
         launcher && (launcher.style.display = hidden ? '' : 'none');
       };
@@ -2176,6 +2291,13 @@ module.exports = {
         });
       });
     }
+  },
+
+  /**
+   * Add the small fixed open button, for pages where no [Sounds] link could be put in place.
+   */
+  _createLauncher() {
+    return _.element(`<a href="#" class="${ns}-launcher" title="4chan Sounds" @click.prevent="display.toggle">${Icons.playFill}</a>`, document.body);
   },
 
   /**
@@ -2457,12 +2579,12 @@ module.exports = {
 
   async runTitleMarquee() {
     Player.display._marqueeTO = setTimeout(Player.display.runTitleMarquee, 1000);
-    // Skip the per-tick layout reads while the player is hidden — the marquee has
-    // nothing visible to scroll. The timer stays alive so it resumes when shown.
-    if (Player.isHidden) {
-      return;
-    }
-    document.querySelectorAll(`.${ns}-title-marquee`).forEach(title => {
+    // Skip the per-tick layout reads for the player's own marquees while it's hidden — they
+    // have nothing visible to scroll. Not the ones outside it: the 4chan X controls show
+    // exactly then (by default). The timer stays alive so it resumes when shown.
+    const titles = [ ...document.querySelectorAll(`.${ns}-title-marquee`) ]
+      .filter(title => !(Player.isHidden && Player.container && Player.container.contains(title)));
+    titles.forEach(title => {
       const offset = title.parentNode.getBoundingClientRect().width - (title.scrollWidth + 1);
       const location = title.getAttribute('data-location');
       // Fall out if the title is fully visible.
@@ -2615,6 +2737,9 @@ module.exports = (data = {}) => `<div id="${ns}-container" data-view-style="${Pl
 	<div class="${ns}-threads ${ns}-panel">
 		${Player.threads.template(data)}
 	</div>
+	<div class="${ns}-favourites ${ns}-panel">
+		${Player.favourites.template(data)}
+	</div>
 	<div class="${ns}-tools ${ns}-panel">
 		${Player.tools.template(data)}
 	</div>
@@ -2660,6 +2785,8 @@ module.exports = (data = {}) => `<div class="${ns}-menu ${ns}-dialog dialog" id=
 		: `<a class="${ns}-row nowrap ${ns}-align-center entry" href="#" @click.prevent="settings.toggle()"><div class="${ns}-col">Settings</div><div class="${ns}-col-auto">${Icons.gear}</div></a>`}
 	${Player.config.viewStyle === 'threads' ? ''
 		: `<a class="${ns}-row nowrap ${ns}-align-center entry" href="#" @click.prevent="threads.toggle"><div class="${ns}-col">Threads</div><div class="${ns}-col-auto">${Icons.search}</div></a>`}
+	${Player.config.viewStyle === 'favourites' ? ''
+		: `<a class="${ns}-row nowrap ${ns}-align-center entry" href="#" @click.prevent="favourites.toggleView"><div class="${ns}-col">Favourites</div><div class="${ns}-col-auto">${Icons.star}</div></a>`}
 	${Player.config.viewStyle === 'tools' ? ''
 		: `<a class="${ns}-row nowrap ${ns}-align-center entry" href="#" @click.prevent="tools.toggle"><div class="${ns}-col">Tools</div><div class="${ns}-col-auto">${Icons.tools}</div></a>`}
 </div>`
@@ -3179,6 +3306,524 @@ module.exports = { compileAction, splitArgs, splitStatements, parseString, parse
 
 /***/ },
 
+/***/ "./src/components/favourites/index.js"
+/*!********************************************!*\
+  !*** ./src/components/favourites/index.js ***!
+  \********************************************/
+(module, __unused_webpack_exports, __webpack_require__) {
+
+/* provided dependency */ var _ = __webpack_require__(/*! ./src/_ */ "./src/_.js");
+/* provided dependency */ var Icons = __webpack_require__(/*! ./src/icons */ "./src/icons.js");
+const lib = __webpack_require__(/*! ../../library */ "./src/library.js");
+const { postIdPrefix } = __webpack_require__(/*! ../../selectors */ "./src/selectors.js");
+
+// The save running now, if any. Saves run one at a time: two overlapping ones would read the same
+// stored library, and the later write would drop the changes the earlier one saved.
+let saving = Promise.resolve();
+
+// Library writes are also sent to the other open tabs, and plays and stars come in bursts.
+const saveLibrary = _.debounce(() => {
+  saving = saving.then(writeLibrary).catch(err => console.warn('[4chan sounds player] Could not save the library:', err));
+  return saving;
+}, 500);
+
+/** Applies this tab's pending changes to the stored library and writes it. */
+async function writeLibrary() {
+  const fav = Player.favourites;
+  // The stored library is read again and this tab's changes since the last save applied to it:
+  // another tab may have saved meanwhile (unseen without a change listener), and writing the
+  // whole in-memory library would undo its changes.
+  let stored;
+  try {
+    stored = await GM.getValue('library');
+  } catch (err) {
+    // A library that couldn't be loaded isn't saved over before it's backed up.
+    if (fav._loadFailed) {
+      return console.warn('[4chan sounds player] Not saving the library: it couldn\'t be read to back it up.', err);
+    }
+  }
+  let base = null;
+  try {
+    base = stored == null ? null : lib.validate(parse(stored));
+  } catch (err) { /* unreadable: backed up below and saved over */ }
+  // Copy an unreadable stored library aside before saving over it. Also one this tab failed to
+  // load but now reads, unless there's a backup already (it's built on below, so nothing is lost).
+  if (stored != null && (!base || fav._loadFailed)) {
+    try {
+      if (!base || !await GM.getValue('library-backup')) {
+        await GM.setValue('library-backup', typeof stored === 'string' ? stored : JSON.stringify(stored));
+        console.warn('[4chan sounds player] Saving over a library that couldn\'t be loaded. It was copied to the "library-backup" storage value.');
+      }
+    } catch (err) {
+      return console.warn('[4chan sounds player] Not saving the library: it couldn\'t be read to back it up.', err);
+    }
+  }
+  fav._loadFailed = false;
+  // Taken after the reads, so changes made while they waited are in this save. Without a
+  // readable stored library, the in-memory one (which has them all) is written as it is.
+  const ops = fav._pending.splice(0);
+  const library = base ? ops.reduce((l, op) => op(l), base) : fav.library;
+  const changed = JSON.stringify(library) !== JSON.stringify(fav.library);
+  fav.library = library;
+  // Another tab's changes came in with it.
+  changed && Player.trigger('library-change');
+  // Kept until written, so a library from another tab meanwhile keeps them (see initialize).
+  fav._inflight = ops;
+  try {
+    // Waited for, so the next save reads this one's library.
+    await GM.setValue('library', JSON.stringify(library));
+  } catch (err) {
+    // Not saved: they're saved with the next change.
+    fav._pending.unshift(...fav._inflight);
+    throw err;
+  } finally {
+    fav._inflight = [];
+  }
+}
+
+/** Parses a stored library value (a JSON string or an already-parsed object); throws on bad JSON. */
+function parse(value) {
+  return typeof value === 'string' ? JSON.parse(value) : value;
+}
+
+/** Where the page is: the board and thread id taken from the URL path, either undefined when absent. */
+function pageOrigin() {
+  const path = location.pathname || '';
+  const board = path.split('/').filter(Boolean)[0];
+  const thread = (path.match(/\/thread\/(\d+)/) || [])[1];
+  // The post anchor prefix differs per site (none on FoolFuuka archives), so it's kept for links.
+  return { site: location.hostname, board, thread, postPrefix: postIdPrefix };
+}
+
+/** A stored value as a string: entries can be hand-edited or imported, so anything else becomes ''. */
+function str(value) {
+  return typeof value === 'string' ? value : '';
+}
+
+/** A stored image link, only when it's http(s) or protocol-relative (it's used as a src and a link). */
+function safeImage(value) {
+  return /^(https?:)?\/\//i.test(str(value)) ? value : '';
+}
+
+/** The placeholder shown when there's no image, or it failed to load. */
+function placeholder() {
+  return `data:image/svg+xml;base64,${btoa(Icons.fcSounds)}`;
+}
+
+module.exports = {
+  template: __webpack_require__(/*! ./templates/favourites.tpl */ "./src/components/favourites/templates/favourites.tpl"),
+  listTemplate: __webpack_require__(/*! ./templates/list.tpl */ "./src/components/favourites/templates/list.tpl"),
+
+  // In-memory source of truth: { version, favourites, recent }.
+  library: lib.empty(),
+  // The list shown in the view (for this session only).
+  tab: 'favourites',
+  // This tab's changes not saved yet, as functions of the library (applied again on saving).
+  _pending: [],
+  // The changes being written now.
+  _inflight: [],
+  // The sound started last, until it plays and is recorded.
+  _unrecorded: null,
+
+  /** Loads the stored library, keeps it in sync with other tabs and records plays. */
+  async initialize() {
+    try {
+      const stored = await GM.getValue('library');
+      Player.favourites.library = lib.validate(stored == null ? null : parse(stored));
+    } catch (err) {
+      // Start with an empty library. The first save copies the stored value to "library-backup".
+      Player.favourites._loadFailed = true;
+      console.warn('[4chan sounds player] Ignoring an unreadable library:', err);
+    }
+    Player.syncTab('library', value => {
+      const fav = Player.favourites;
+      let library;
+      try {
+        library = lib.validate(parse(value));
+      } catch (err) {
+        return console.warn('[4chan sounds player] Ignoring an unreadable library from another tab:', err);
+      }
+      // Changes being written may land before this library, which lacks them: they're saved
+      // again, onto it (applying one twice changes nothing).
+      const rewrite = fav._inflight.length > 0;
+      fav._pending.unshift(...fav._inflight.splice(0));
+      // This tab's unsaved changes stay (and are saved onto the stored library later).
+      fav.library = fav._pending.reduce((l, op) => op(l), library);
+      rewrite && fav.save();
+      // The stored library is readable again, so there's nothing left to back up.
+      Player.favourites._loadFailed = false;
+      Player.trigger('library-change');
+    });
+    // A sound is recorded once it plays: not one only landed on paused, or that fails to load.
+    Player.on('playsound', sound => (Player.favourites._unrecorded = sound));
+    Player.on('rendered', () => [ Player.controls._audio || Player.audio, Player.$(`.${ns}-video`) ]
+      .forEach(media => media && media.addEventListener('playing', Player.favourites._recordOnPlaying)));
+    // Keep the view current while it's shown: the lists, the playing row and dead sounds.
+    Player.on([ 'library-change', 'config:viewStyle', 'playsound', 'stop', 'dead-change' ], Player.favourites.render);
+  },
+
+  /** Re-renders the view, only while it's the one shown. */
+  render() {
+    if (Player.container && Player.config.viewStyle === 'favourites') {
+      _.elementHTML(Player.$(`.${ns}-favourites`), Player.favourites.template());
+    }
+  },
+
+  /** Opens the Favourites view, or goes back to the player if it's open. */
+  toggleView() {
+    if (Player.config.viewStyle === 'favourites') {
+      Player.playlist.restore();
+    } else {
+      Player.display.setViewStyle('favourites');
+    }
+  },
+
+  /** Shows the favourites or the recently played list. */
+  setTab(tab) {
+    Player.favourites.tab = tab === 'recent' ? 'recent' : 'favourites';
+    Player.favourites.render();
+  },
+
+  /** The entries of a tab's list. */
+  entries(tab) {
+    return Player.favourites.library[tab === 'recent' ? 'recent' : 'favourites'];
+  },
+
+  /**
+   * Player sounds built from a tab's library entries, ids `lib-<tab>-<index>` (unique across the
+   * lists). Every field is coerced: a hand-edited or imported library can hold anything, and
+   * play()/showImage use these directly.
+   */
+  buildSounds(entries, tab) {
+    return entries.map((entry, i) => {
+      const image = safeImage(entry.image);
+      const thumb = safeImage(entry.thumb);
+      const sound = {
+        id: `lib-${tab}-${i}`,
+        src: Player.posts.rerouteSrc(entry.src),
+        _origSrc: entry.src,
+        title: str(entry.title),
+        name: str(entry.name),
+        image,
+        // As for thread sounds: a video can't be shown as an image, so its thumbnail is.
+        imageOrThumb: image && !/(webm|mp4)$/i.test(image) ? image : thumb,
+        thumb,
+        filename: str(entry.filename),
+        imageMD5: str(entry.imageMD5),
+        standaloneVideo: entry.standaloneVideo === true,
+        library: { board: str(entry.board), thread: str(entry.thread), post: str(entry.post), site: str(entry.site),
+          // '' is a prefix (FoolFuuka's), so only a missing one is left out (fromLink falls back then).
+          ...typeof entry.postPrefix === 'string' && { postPrefix: entry.postPrefix } }
+      };
+      // Always check the host: a standalone video skips it because its link comes from the
+      // site's own media host, which a saved or imported entry can't promise. A standalone
+      // video plays its image, not src, so it's blocked unless the image is that same link.
+      sound.disallow = sound.standaloneVideo && lib.keyOf(image) !== lib.keyOf(entry.src)
+        ? { host: true }
+        : Player.disallowedSound({ ...sound, standaloneVideo: false });
+      return sound;
+    });
+  },
+
+  /**
+   * The rows of a tab: each entry with its built sound, whether it's playing or starred, and dead when the
+   * same link failed in the list being played.
+   */
+  rows(tab) {
+    const entries = Player.favourites.entries(tab);
+    const sounds = Player.favourites.buildSounds(entries, tab);
+    const keyOf = sound => sound && lib.keyOf(sound._origSrc || sound.src);
+    const dead = new Set((Player.queue && Player.queue.sounds || []).filter(s => s.error).map(keyOf));
+    const playingKey = keyOf(Player.playing);
+    // One lookup for the whole list, not a scan of the favourites per row.
+    const starred = new Set(Player.favourites.library.favourites.map(e => e.key));
+    return entries.map((entry, i) => {
+      dead.has(entry.key) && (sounds[i].error = true);
+      return { entry, sound: sounds[i], playing: entry.key === playingKey, starred: starred.has(entry.key) };
+    });
+  },
+
+  /** The link to the post a sound came from, or '' unless the origin is plain and well-formed. */
+  fromLink(origin) {
+    const { site, board, thread, post, postPrefix } = origin || {};
+    const ok = (value, re) => typeof value === 'string' && re.test(value);
+    if (!ok(site, /^[a-z0-9-]+(\.[a-z0-9-]+)*$/i) || !ok(board, /^[a-z0-9]+$/i) || !ok(thread, /^\d+$/)) {
+      return '';
+    }
+    // Entries saved before the prefix was kept are 4chan's (or warosu's) 'p'.
+    const prefix = ok(postPrefix, /^[a-z]*$/i) ? postPrefix : 'p';
+    return `https://${site}/${board}/thread/${thread}` + (ok(post, /^\d+$/) ? `#${prefix}${post}` : '');
+  },
+
+  /** The image shown for a row: its thumbnail or image when there's a safe one, else the placeholder. */
+  rowImage(entry) {
+    return safeImage(entry.thumb) || safeImage(entry.image) || placeholder();
+  },
+
+  /** A row thumbnail failed to load: show the placeholder instead (once, so it can't loop). */
+  thumbError(e) {
+    const img = e.currentTarget;
+    img.getAttribute('src') !== placeholder() && (img.src = placeholder());
+  },
+
+  /**
+   * Plays an entry of a tab, so next and previous follow that list. The queue is a snapshot,
+   * so plays reordering the recent list don't move the sounds being played.
+   */
+  playEntry(tab, index) {
+    const entries = Player.favourites.entries(tab);
+    const playing = Player.playing;
+    const sounds = Player.favourites.buildSounds(entries, tab);
+    // The row of the playing sound (shown as playing) pauses or resumes it rather than restarting
+    // it, whichever list or the thread it was started from. Matched by key: the recent list
+    // reorders on every play, so indexes move.
+    if (playing && entries[index] && lib.keyOf(playing._origSrc || playing.src) === entries[index].key) {
+      // Started elsewhere: this list becomes the queue, with the playing sound at its row, so
+      // next and previous follow the list the row is in.
+      if (!(Player.queue && Player.queue.name === tab && Player.queue.sounds.includes(playing))) {
+        // The playing sound keeps its id, built for an earlier snapshot of this list (the recent
+        // list reorders): a sound now built with it takes the id of the one it replaces.
+        const clash = sounds.find(s => s.id === playing.id);
+        clash && (clash.id = sounds[index].id);
+        sounds[index] = playing;
+        const queue = Player.favourites._queue(tab, sounds, playing);
+        // One that failed to load is retried, from this list.
+        if (Player.audio.error) {
+          return Player.actions.playFromQueue(queue, playing);
+        }
+        Player.queue = queue;
+      }
+      return Player.togglePlay();
+    }
+    const sound = sounds[index];
+    // Blocked (Allowed Hosts or a filter) rows are greyed out and not played.
+    if (!sound || sound.disallow) {
+      return;
+    }
+    return Player.actions.playFromQueue(Player.favourites._queue(tab, sounds, sound), sound);
+  },
+
+  /**
+   * The queue for a list's sounds played from `first`. With Shuffle on they're shuffled with
+   * `first` leading, so Repeat None still plays them all. The list order is kept to unshuffle.
+   */
+  _queue(name, sounds, first) {
+    return { name, sounds: Player.config.shuffle ? Player.playlist._shuffled(sounds, first) : sounds.slice(), ordered: sounds };
+  },
+
+  /** The row star: on the recent list stars or unstars the entry, on the favourites list unstars it. */
+  toggleEntry(tab, key) {
+    const current = Player.favourites.library;
+    const entry = current.recent.find(e => e.key === key);
+    if (tab === 'recent' && entry && !lib.isFavourite(current, key)) {
+      const added = { ...entry, at: Date.now() };
+      Player.favourites._change(l => lib.addFavourite(l, added));
+    } else {
+      Player.favourites._change(l => lib.removeFavourite(l, key));
+    }
+  },
+
+  /** Removes an entry from a tab's list. */
+  remove(tab, key) {
+    Player.favourites._change(l => tab === 'recent' ? lib.removeRecent(l, key) : lib.removeFavourite(l, key));
+  },
+
+  /** Empties the recently played list, after asking. */
+  clearHistory() {
+    if (!confirm('Clear the recently played list?')) {
+      return;
+    }
+    Player.favourites._change(lib.clearRecent);
+  },
+
+  /** Downloads the library as a JSON file. */
+  export() {
+    const blob = new Blob([ JSON.stringify(Player.favourites.library, null, 2) ], { type: 'application/json' });
+    const a = _.element(`<a href="${URL.createObjectURL(blob)}" download="4chan-sounds-library.json" rel="noopener" target="_blank"></a>`);
+    a.click();
+    URL.revokeObjectURL(a.href);
+  },
+
+  /** Asks for a library file and merges it into the library. */
+  import() {
+    const fileInput = _.element('<input type="file" accept=".json,application/json">');
+    const _import = async () => {
+      fileInput.removeEventListener('change', _import);
+      let text;
+      try {
+        text = fileInput.files[0] && await fileInput.files[0].text();
+      } catch (err) {
+        return Player.logError('Could not read the library file.', err, 'warning');
+      }
+      text !== undefined && await Player.favourites._importText(text);
+    };
+    fileInput.addEventListener('change', _import);
+    fileInput.click();
+  },
+
+  /**
+   * Merges an exported library (JSON text) into the library and says how much it added; bad JSON,
+   * or a file that isn't a library export, leaves it unchanged.
+   */
+  async _importText(text) {
+    let incoming;
+    try {
+      incoming = JSON.parse(text);
+    } catch (err) {
+      return Player.logError('Expected a JSON library file.', err, 'warning');
+    }
+    // An export has a favourites or recent list. Other JSON (a settings export, {}) would merge as nothing.
+    if (!incoming || typeof incoming !== 'object' || (!Array.isArray(incoming.favourites) && !Array.isArray(incoming.recent))) {
+      return Player.alert('No sounds found in this file (is it a library export?).', 'warning');
+    }
+    // merge validates the file, dropping anything malformed. A file with only malformed entries has no sounds.
+    const valid = lib.validate(incoming);
+    if (!valid.favourites.length && !valid.recent.length) {
+      return Player.alert('No sounds found in this file (is it a library export?).', 'warning');
+    }
+    const before = Player.favourites.library;
+    const merged = lib.merge(before, incoming);
+    // Counted by key: the recent list is capped, so its length alone can hide what was added.
+    const isNew = list => {
+      const had = new Set(before[list].map(e => e.key));
+      return e => !had.has(e.key);
+    };
+    const favourites = merged.favourites.filter(isNew('favourites')).length;
+    const recent = merged.recent.filter(isNew('recent')).length;
+    // New recent entries cut by the cap: the file's come after the library's.
+    const full = valid.recent.filter(isNew('recent')).length - recent;
+    const fullNote = full ? `${full} recently played not added: the list is full.` : '';
+    if (!favourites && !recent) {
+      return Player.alert(full
+        ? `Nothing imported: ${fullNote}`
+        : 'Nothing imported: every sound in this file is already in the library.');
+    }
+    Player.favourites._change(l => lib.merge(l, incoming));
+    Player.alert(`Imported ${favourites} favourite${favourites === 1 ? '' : 's'} and ${recent} recently played.${fullNote && ' ' + fullNote}`);
+  },
+
+  /** Adds a played sound to the front of the recently played list. */
+  recordPlay(sound) {
+    if (!sound || sound.local) return;
+    // A sound built from the library keeps where it originally came from.
+    const origin = sound.library || pageOrigin();
+    const entry = lib.entryFromSound(sound, origin, Date.now());
+    if (!entry) return;
+    Player.favourites._change(l => lib.recordRecent(l, entry));
+  },
+
+  /** The playing sound's element started playing: records the sound, the first time since it was started. */
+  _recordOnPlaying(e) {
+    const sound = Player.favourites._unrecorded;
+    // Only the element playing the sound: a sound webm's video plays alongside its audio.
+    if (sound && sound === Player.playing && e.currentTarget === Player.audio) {
+      Player.favourites._unrecorded = null;
+      Player.favourites.recordPlay(sound);
+    }
+  },
+
+  /** Whether the sound (or its entry) is starred. */
+  isFavourite(sound) {
+    const entry = lib.entryFromSound(sound, {}, 0);
+    return !!entry && lib.isFavourite(Player.favourites.library, entry.key);
+  },
+
+  /** Stars or unstars a sound, given as a sound object or an id (player sounds, then the queue's). */
+  toggle(soundOrId) {
+    const sound = typeof soundOrId === 'object' ? soundOrId : Player.findSound(soundOrId);
+    // The origin is only used when adding: built sounds carry their own, others come from the page.
+    const entry = lib.entryFromSound(sound, (sound && sound.library) || pageOrigin(), Date.now());
+    if (!entry) return;
+    // Saved as the add or remove decided here: a toggle applied again on saving could undo it.
+    Player.favourites._change(lib.isFavourite(Player.favourites.library, entry.key)
+      ? l => lib.removeFavourite(l, entry.key)
+      : l => lib.addFavourite(l, entry));
+  },
+
+  /** Changes the library (op: library => library) and saves the change, applied again to the stored library then. */
+  _change(op) {
+    Player.favourites.library = op(Player.favourites.library);
+    Player.favourites._pending.push(op);
+    Player.favourites.save();
+    Player.trigger('library-change');
+  },
+
+  /** Writes the library to storage (debounced). */
+  save() {
+    saveLibrary();
+  }
+};
+
+
+/***/ },
+
+/***/ "./src/components/favourites/templates/favourites.tpl"
+/*!************************************************************!*\
+  !*** ./src/components/favourites/templates/favourites.tpl ***!
+  \************************************************************/
+(module) {
+
+module.exports = (data = {}) => `<div class="${ns}-heading lined">
+	${Player.favourites.tab !== 'favourites'
+		? `<a class="${ns}-heading-action" @click.prevent='favourites.setTab("favourites")' href="#">Favourites (${Player.favourites.library.favourites.length})</a>`
+		: `<span>Favourites (${Player.favourites.library.favourites.length})</span>`}
+	|
+	${Player.favourites.tab !== 'recent'
+		? `<a class="${ns}-heading-action" @click.prevent='favourites.setTab("recent")' href="#">Recently played (${Player.favourites.library.recent.length})</a>`
+		: `<span>Recently played (${Player.favourites.library.recent.length})</span>`}
+</div>
+<div class="${ns}-favourites-actions">
+	<a class="${ns}-heading-action" @click.prevent="favourites.export" href="#">Export</a>
+	-
+	<a class="${ns}-heading-action" @click.prevent="favourites.import" href="#">Import</a>
+	${Player.favourites.tab === 'recent'
+		? `- <a class="${ns}-heading-action" @click.prevent="favourites.clearHistory" href="#">Clear history</a>`
+		: ''}
+</div>
+${Player.favourites.entries(Player.favourites.tab).length
+	? `<table><tbody class="${ns}-favourites-body">${Player.favourites.listTemplate({ tab: Player.favourites.tab })}</tbody></table>`
+	: `<div class="${ns}-favourites-empty">${Player.favourites.tab === 'recent'
+		? 'Sounds you play show up here.'
+		: 'Star a sound from its menu or the ★ button to keep it here.'}</div>`}`
+
+
+/***/ },
+
+/***/ "./src/components/favourites/templates/list.tpl"
+/*!******************************************************!*\
+  !*** ./src/components/favourites/templates/list.tpl ***!
+  \******************************************************/
+(module, __unused_webpack_exports, __webpack_require__) {
+
+/* provided dependency */ var _ = __webpack_require__(/*! ./src/_ */ "./src/_.js");
+/* provided dependency */ var Icons = __webpack_require__(/*! ./src/icons */ "./src/icons.js");
+module.exports = (data = {}) => Player.favourites.rows(data.tab).map(({ entry, sound, playing, starred }, i) => {
+	const tab = data.tab === 'recent' ? 'recent' : 'favourites';
+	const key = _.escAttr(entry.key, true);
+	const from = Player.favourites.fromLink(sound.library);
+	return `
+	<tr
+		class="${ns}-favourites-row ${playing ? 'playing' : ''} ${sound.disallow ? `${ns}-disallowed` : ''} ${sound.error ? `${ns}-dead` : ''}"
+		${sound.disallow ? 'title="Blocked by Allowed Hosts or a filter."' : sound.error ? 'title="This sound failed to load."' : ''}
+		@click='favourites.playEntry("${tab}", ${i})'
+	>
+		<td class="${ns}-favourites-thumb">
+			<img src="${_.escAttr(Player.favourites.rowImage(entry))}" @error="favourites.thumbError" loading="lazy">
+		</td>
+		<td class="${ns}-favourites-title">
+			<div class="${ns}-truncate-text" title="${_.escAttr(sound.title || sound.name)}">${_.escHTML(sound.title || sound.name || sound.filename || entry.key)}</div>
+			${from ? `<a class="${ns}-favourites-from" href="${_.escAttr(from)}" target="_blank" rel="noopener" @click.stop="">/${_.escHTML(sound.library.board)}/${_.escHTML(sound.library.thread)}</a>` : ''}
+		</td>
+		<td class="${ns}-favourites-actions-cell">
+			<a href="#" title="${starred ? 'Unfavourite' : 'Favourite'}" @click.stop.prevent='favourites.toggleEntry("${tab}", "${key}")'>${starred ? Icons.starFill : Icons.star}</a>
+			<a href="#" title="Remove" @click.stop.prevent='favourites.remove("${tab}", "${key}")'>${Icons.trash}</a>
+		</td>
+	</tr>`;
+}).join('')
+
+
+/***/ },
+
 /***/ "./src/components/footer/index.js"
 /*!****************************************!*\
   !*** ./src/components/footer/index.js ***!
@@ -3329,11 +3974,19 @@ module.exports = {
       return;
     }
     const tags = sound.tags || {};
-    navigator.mediaSession.playbackState = 'playing';
+    // From the element rather than assumed: the deferred img.onload below re-invokes this, and
+    // the user may have paused while the full image loaded (the OS widget flipped to playing).
+    navigator.mediaSession.playbackState = Player.audio.paused ? 'paused' : 'playing';
+    // A saved sound (Favourites/Recently played) carries where it was posted: the page's
+    // Board/Thread and title belong to wherever it happens to be played from.
+    const saved = sound.library;
+    const fallbackArtist = saved
+      ? (saved.board ? `/${saved.board}/ - ${saved.thread || 'Favourites'}` : 'Favourites')
+      : `/${Board}/ - ${Thread || '4chan Sounds Player'}`;
     const metadata = {
       title: tags.title || sound.name || sound.title,
-      artist: tags.artist ||  `/${Board}/ - ${Thread || '4chan Sounds Player'}`,
-      album: tags.album || document.title,
+      artist: tags.artist || fallbackArtist,
+      album: tags.album || (saved ? '4chan Sounds Player' : document.title),
       artwork: [
         {
           src: Player.playing.thumb,
@@ -3350,11 +4003,16 @@ module.exports = {
           src: Player.playing.image,
           sizes: sound._fullDimension
         });
-      } else {
+      } else if (sound._fullDimension !== false) {
         const img = new Image();
         img.onload = function () {
           sound._fullDimension = img.width + 'x' + img.height;
-          Player.hotkeys.setMediaMetadata();
+          // Only refresh the metadata for the sound it was loaded for.
+          sound === Player.playing && Player.hotkeys.setMediaMetadata();
+        };
+        // Don't fetch a failed image again on every play: the thumbnail does without it.
+        img.onerror = function () {
+          sound._fullDimension = false;
         };
         img.src = Player.playing.image;
       }
@@ -3414,7 +4072,8 @@ module.exports = {
 	 */
   handle(e) {
     // Ignore events on inputs so you can still type.
-    if (Player.isHidden && (Player.config.hotkeys !== 'always' || !Player.sounds.length)) {
+    // A saved-list sound can be playing on a page without thread sounds.
+    if (Player.isHidden && (Player.config.hotkeys !== 'always' || (!Player.sounds.length && !Player.playing))) {
       return;
     }
     // Leave keys another handler already used (e.g. Space on a script's button-like
@@ -3558,11 +4217,21 @@ module.exports = {
 	 * and re-seeked on metadata load so audio and video stay in sync across the reroute.
 	 */
   _reloadActiveAudio() {
+    // audio.src reads back the URL as the browser normalized it (percent-encoded), while
+    // sound.src can hold raw spaces or unicode: compare them in the same form, or an
+    // unchanged sound was reloaded.
+    const norm = s => {
+      try {
+        return new URL(s, location.href).href;
+      } catch (e) {
+        return s;
+      }
+    };
     Object.values(Player.inline.audio).forEach(audio => {
       const data = audio._inlinePlayer;
       if (!data) return;
       const currentSound = data.sounds[data.index];
-      if (!currentSound || !audio.src || audio.src === currentSound.src) return;
+      if (!currentSound || !audio.src || norm(audio.src) === norm(currentSound.src)) return;
       // If the current sound is now disallowed for ANY reason (host, sound URL
       // matches a user filter, image MD5 filter), don't swap to the disallowed URL.
       // Skip only on `.invalid` since that's a synthetic flag set by getSounds for
@@ -3844,8 +4513,17 @@ module.exports = {
 
         if (isVideo && showPlayerControls) {
           // Remove the default controls, and remove them again when 4chan X tries to add them.
+          // (What they were is kept to give them back if the player lets go of the video. 4chan X
+          // can add them after the video is in the page, so one it added counts as well.)
+          const data = node._inlinePlayer;
+          data.origControls = node.controls;
           node.controls = false;
-          node.controlsObserver = new MutationObserver(() => node.controls = false);
+          node.controlsObserver = new MutationObserver(records => {
+            if (records.some(r => r.attributeName === 'controls') && node.hasAttribute('controls')) {
+              data.origControls = true;
+            }
+            node.controls = false;
+          });
           node.controlsObserver.observe(node, { attributes: true });
           // Play/pause the audio instead when the video is clicked.
           node._inlinePlayer.clickToggle = () => Player.inline.playPause(aId);
@@ -4026,9 +4704,21 @@ module.exports = {
     return !!(node.closest('[hidden], .post-hidden') || hidden(node.closest('.postContainer')) || hidden(node.closest('.thread')));
   },
 
+  /**
+	 * Stop and tear down the inline player of an expanded/hover media node.
+	 *
+	 * @param {Element} node The media node with an inline player.
+	 */
   _removeForNode(node) {
     // Stop removing controls.
     node.controlsObserver && node.controlsObserver.disconnect();
+    delete node.controlsObserver;
+    // Give a video left on the page (the player turned off while it's expanded) its own
+    // controls back, or it played on with no way to pause or seek it. Not when 4chan X
+    // reuses it for a hover preview, which has none.
+    if ('origControls' in node._inlinePlayer && !node.matches(selectors.hoverImage)) {
+      node.controls = node._inlinePlayer.origControls;
+    }
     // Stop listening for media events.
     Player.inline.updateSyncListeners(node._inlinePlayer.master, 'remove');
     node._inlinePlayer.resync && node.removeEventListener('play', node._inlinePlayer.resync);
@@ -4064,6 +4754,9 @@ module.exports = {
     delete Player.inline.audio[audio.dataset.id];
     delete node._inlineAudio;
     delete node._linked;
+    // Leave the element clean: 4chan X reuses it for the next expand or a hover preview.
+    node.classList.remove(`${ns}-has-inline-audio`);
+    delete node._inlinePlayer;
     Player.inline.expandedNodes = Player.inline.expandedNodes.filter(n => n !== node);
   },
 
@@ -4138,11 +4831,39 @@ module.exports = {
 
   /**
 	 * After a sound fails, play the post's next sound if there is one it hasn't tried since
-	 * one last played. Returns whether it did.
+	 * one last played. Returns whether it did. A catbox sound is first retried once on its
+	 * fatbox mirror (per the Fatbox Rerouter setting); that also counts as handled.
 	 */
   _tryNextAfterError(audio) {
     const data = audio._inlinePlayer;
-    if (!data || data.sounds.length < 2 || ++data.failed >= data.sounds.length
+    if (!data) {
+      return false;
+    }
+    const sound = data.sounds[data.index];
+    // A filtered sound playing here under Expanded Allow Filtered only needs an allowed host.
+    const alt = sound && Player.posts.mirrorAlternate(sound, { hostOnly: !!sound.disallow });
+    if (alt) {
+      // Only resume what was playing: an expanded image found by Expand All Images isn't
+      // started, and a video waiting for both to load resumes from its canplaythrough
+      // listeners. Read before the src change, which leaves the element paused.
+      const wasPlaying = !data.master.paused;
+      // Drop a pending rerouter swap so it can't overwrite the mirror, then retry once.
+      audio._pendingReroute && audio._pendingReroute();
+      // The sound is also the playlist's: its row links use the new src too.
+      Player.posts.useMirror(sound, alt);
+      audio.src = alt;
+      if (wasPlaying) {
+        data.master.play().catch(() => {});
+        // A playing video master fires no event that would start the reloaded audio (its
+        // sync listeners are on the video): line the audio up with it once it can play.
+        data.master !== audio && audio.addEventListener('canplay', () => Player.controls.sync(data.master), { once: true });
+      }
+      return true;
+    }
+    // The mirror failed too: go back to the sound's own link for the next try. The element
+    // is left alone: loading it again would only fail into a new retry.
+    sound && Player.posts.resetMirror(sound) && Player.playlist.refreshRow(sound);
+    if (data.sounds.length < 2 || ++data.failed >= data.sounds.length
       // With Repeat off there's nothing after the last one.
       || (Player.config.expandedRepeat === 'none' && data.index + 1 >= data.sounds.length)) {
       return false;
@@ -4160,7 +4881,22 @@ module.exports = {
     const count = data.sounds.length;
     const repeat = Player.config.expandedRepeat;
     if (repeat !== 'none' || data.index + dir >= 0 && data.index + dir < count) {
-      data.index = (data.index + dir + count) % count;
+      const index = (data.index + dir + count) % count;
+      // The same sound again (a post with one sound looping, or Repeat One): rewind it.
+      // Setting the src again reloaded the file, so a sound webm froze on every loop while
+      // the audio buffered again. (Not after it failed to load, where loading it again is a
+      // retry, or with a rerouter swap still pending.)
+      if (index === data.index && audio.src && !audio.error && !audio._pendingReroute) {
+        data.master.currentTime = 0;
+        // Line the video up now too when the sound leads (the sync would on 'play').
+        if (data.isVideo && data.master === audio && audio._linked === data.video) {
+          data.video.currentTime = 0;
+          data.video._syncSeekAt = performance.now();
+        }
+        data.master.play().catch(() => {});
+        return;
+      }
+      data.index = index;
       // Cancel any pending rerouter swap so its onLoad/onError listeners can't
       // fire against the navigated src and revert to the previous sound.
       audio._pendingReroute && audio._pendingReroute();
@@ -4381,6 +5117,13 @@ module.exports = {
       Player.$all(
         `.${ns}-list-item.playing, .${ns}-list-item[data-id="${Player.playing.id}"]`,
       ).forEach((el) => {
+        // Don't replace the row being dragged: the drag handlers hold that element, and a
+        // detached one broke the drag. Mark it in place and rebuild it when the drag ends.
+        if (el === Player.playlist._dragging) {
+          el.classList[el.dataset.id === Player.playing.id ? 'add' : 'remove']('playing');
+          Player.playlist._dragRowStale = true;
+          return;
+        }
         const rowSound = Player.sounds.find((s) => s.id === el.dataset.id);
         const newItem = rowSound && Player.playlist.listTemplate({ sounds: [ rowSound ] });
         // Empty when the previous sound no longer matches an active search (only the
@@ -4392,9 +5135,11 @@ module.exports = {
       Player.config.viewStyle !== 'fullscreen' &&
         Player.playlist.scrollToPlaying('nearest');
       // Scroll the thread to the playing post.
+      // replace, not assigning location.href: that added a history entry for every track, so
+      // Back stepped through each played post before leaving the thread.
       Player.config.autoScrollThread &&
         sound.post &&
-        (location.href =
+        location.replace(
           location.href.split('#')[0] + '#' + postIdPrefix + sound.post);
       // Load tags from the audio file.
       Player.playlist.loadTags(Player.playing.id);
@@ -4453,12 +5198,8 @@ module.exports = {
 
     // Preload the next audio.
     Player.on(['playsound', 'order'], () => {
-      const next =
-        Player.sounds[
-          (Player.sounds.indexOf(Player.playing) + 1) % Player.sounds.length
-        ];
-      // With a single sound the next one is the playing one, already loading.
-      next && next !== Player.playing && Player.playlist.preload(next);
+      const next = Player.playlist._nextToPreload();
+      next && Player.playlist.preload(next);
     });
 
     // Maintain changes to the user templates it's dependent values
@@ -4468,6 +5209,17 @@ module.exports = {
     Player.playlist.imageResizeObserver = new ResizeObserver(
       Player.playlist.resizeTransBG,
     );
+  },
+
+  /**
+   * The sound after the playing one, in the saved list being played or else the thread, to
+   * preload. Null when there's none, or it's blocked and won't be played.
+   */
+  _nextToPreload() {
+    const list = Player.queue ? Player.queue.sounds : Player.sounds;
+    const next = list[(list.indexOf(Player.playing) + 1) % list.length];
+    // With a single sound the next one is the playing one, already loading.
+    return next && next !== Player.playing && !next.disallow ? next : null;
   },
 
   /**
@@ -4484,15 +5236,28 @@ module.exports = {
     Player.playlist.afterRender();
   },
 
+  /**
+   * Keep references to the rendered image elements and watch the image's size.
+   */
   afterRender() {
-    Player.playlist.image = Player.$(`.${ns}-image`);
-    Player.playlist.transparentImageBG = Player.$(
+    // document, not Player.$: the picture-in-picture thumbnail moves the image to <body>, and
+    // a render then (a setting changed in another tab) found nothing and threw.
+    Player.playlist.image = document.querySelector(`.${ns}-image`);
+    Player.playlist.transparentImageBG = document.querySelector(
       `.${ns}-image-transparent-bg`,
     );
     Player.playlist.hoverImage = Player.$(`.${ns}-hover-image`);
     Player.playlist.imageResizeObserver.disconnect();
-    Player.playlist.imageResizeObserver.observe(Player.playlist.image);
-    Player.playlist.image.onload = Player.playlist.resizeTransBG;
+    if (Player.playlist.image) {
+      Player.playlist.imageResizeObserver.observe(Player.playlist.image);
+      Player.playlist.image.onload = Player.playlist.resizeTransBG;
+    }
+    // A deleted image (a purged thread, or a saved sound's) shows the placeholder rather than a
+    // broken image. Once per element: renders can keep the same elements.
+    [ Player.playlist.image, document.querySelector(`.${ns}-background-image`) ].forEach(el => {
+      el && !el._imageErrorHandled && el.addEventListener('error', Player.playlist._handleImageError);
+      el && (el._imageErrorHandled = true);
+    });
   },
 
   /**
@@ -4521,9 +5286,27 @@ module.exports = {
   },
 
   /**
+   * The player's image or background failed to load: the image shows the placeholder, the
+   * background nothing.
+   */
+  _handleImageError(e) {
+    const el = e.currentTarget;
+    const src = el.getAttribute('src');
+    // showImage and stop clear src first, which can fire error too; and the placeholder
+    // itself must not be replaced again.
+    if (!src || src.startsWith('data:')) {
+      return;
+    }
+    el.src = el.classList.contains(`${ns}-background-image`) ? '' : `data:image/svg+xml;base64,${btoa(Icons.fcSounds)}`;
+  },
+
+  /**
    * Resize the background element that prevents transparent images display over themself.
    */
   resizeTransBG() {
+    if (!Player.playlist.image || !Player.playlist.transparentImageBG) {
+      return;
+    }
     const contentBoxRatio =
       Player.playlist.image.width / Player.playlist.image.height;
     const imageSizeRatio =
@@ -4766,6 +5549,11 @@ module.exports = {
     if (typeof sound !== 'object') {
       sound = Player.sounds.find((s) => s.id === '' + sound);
     }
+    // An id that no longer resolves (removed or filtered meanwhile): nothing to remove, and
+    // going on compared it with Player.playing, starting playback before anything had played.
+    if (!sound) {
+      return;
+    }
     const index = Player.sounds.indexOf(sound);
     // Remember what the user removed so parsing the posts again (a setting change, a
     // thread update, a re-inserted post) doesn't bring it back, and so it can be restored.
@@ -4817,6 +5605,7 @@ module.exports = {
       typeof sound._origSrc === 'string' && (sound.src = Player.posts.rerouteSrc(sound._origSrc));
       // Coming back is a fresh try.
       delete sound.error;
+      delete sound._mirrorTried;
       // Filters or allowed hosts changed since then apply as they would to a new post.
       sound.disallow = Player.disallowedSound(sound);
       if (!sound.disallow) {
@@ -4857,6 +5646,9 @@ module.exports = {
     Player.set('shuffle', !Player.config.shuffle);
   },
 
+  /**
+   * Shuffle toggled: reorder the thread playlist, and a saved list being played (its queue).
+   */
   _handleShuffle() {
     // Update the play order.
     if (!Player.config.shuffle) {
@@ -4868,7 +5660,26 @@ module.exports = {
         [sounds[i], sounds[j]] = [sounds[j], sounds[i]];
       }
     }
+    // next() and preloading follow the queue while one plays. Its list order is kept on it to
+    // go back to; the playing sound leads a shuffled queue so the rest all play after it.
+    const queue = Player.queue;
+    if (queue) {
+      queue.ordered = queue.ordered || queue.sounds.slice();
+      queue.sounds = Player.config.shuffle ? Player.playlist._shuffled(queue.ordered, Player.playing) : queue.ordered.slice();
+    }
     Player.trigger('order');
+  },
+
+  /**
+   * A shuffled copy of sounds, starting with `first` when it's one of them.
+   */
+  _shuffled(sounds, first) {
+    const rest = sounds.filter(sound => sound !== first);
+    for (let i = rest.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [rest[i], rest[j]] = [rest[j], rest[i]];
+    }
+    return sounds.includes(first) ? [first, ...rest] : rest;
   },
 
   /**
@@ -4888,7 +5699,8 @@ module.exports = {
    * Display an item menu.
    */
   handleItemMenu(e, id) {
-    const sound = Player.sounds.find((s) => s.id === id);
+    // A menu-button in the header or footer can be for a saved-list sound.
+    const sound = Player.findSound(id);
 
     // Add row item menus to the list container. Append to the container otherwise.
     const listContainer = e.currentTarget.closest(`.${ns}-list-container`);
@@ -4991,6 +5803,12 @@ module.exports = {
       return;
     }
     const moving = Player.playlist._dragging;
+    // Its row was replaced meanwhile (a full render): the drag can't go on, and the browser
+    // won't send dragend for a removed element, so end it here.
+    if (!moving.isConnected) {
+      Player.playlist.handleDragEnd({ currentTarget: moving });
+      return;
+    }
     const id = moving.getAttribute('data-id');
     let before = e.target.closest && e.target.closest(`.${ns}-list-item`);
     if (!before || moving === before) {
@@ -5036,6 +5854,12 @@ module.exports = {
     delete Player.playlist._dragging;
     e.currentTarget.classList.remove(`${ns}-dragging`);
     Player.playlist.setHoverImageVisibility();
+    // A row change that was held back while this row was dragged.
+    if (Player.playlist._dragRowStale) {
+      Player.playlist._dragRowStale = false;
+      const sound = Player.sounds.find((s) => s.id === e.currentTarget.dataset.id);
+      sound && Player.playlist.refreshRow(sound);
+    }
     if (Player.playlist._dragMoved) {
       Player.playlist._dragMoved = false;
       Player.trigger('order');
@@ -5178,6 +6002,11 @@ module.exports = {
       return;
     }
     const el = Player.$(`.${ns}-list-item[data-id="${sound.id}"]`);
+    // The row being dragged is rebuilt when the drag ends (replacing it now broke the drag).
+    if (el && el === Player.playlist._dragging) {
+      Player.playlist._dragRowStale = true;
+      return;
+    }
     const newItem = el && Player.playlist.listTemplate({ sounds: [ sound ] });
     if (el && newItem && newItem.trim()) {
       _.element(newItem, el, 'beforebegin');
@@ -5340,9 +6169,10 @@ module.exports = {
    * @param {String} id The sound id
    */
   loadTags(id) {
-    const sound = Player.sounds.find((s) => s.id === id);
-    // Fall out if they've already been loaded.
-    if (sound.tags) {
+    // A saved-list sound isn't in the thread's sounds.
+    const sound = Player.findSound(id);
+    // Fall out if they've already been loaded, or the sound is gone.
+    if (!sound || sound.tags) {
       return;
     }
     // Wait a bit before fetching to ignore the mouse going across. Clear any pending
@@ -5505,6 +6335,7 @@ module.exports = (data = {}) => `<div class="${ns}-menu dialog ${ns}-dialog" id=
 			<a class="entry" href="#" @click.prevent='playlist.addFilter("${_.escAttr(data.sound._origSrc || data.sound.src, true).replace(/^(https?\:)?\/\//, '')}")'>Sound</a>
 		</div>
 	</div>
+	${data.sound.local ? '' : `<a class="entry" href="#" @click.prevent='favourites.toggle("${_.escAttr(data.sound.id, true)}")'>${Player.favourites.isFavourite(data.sound) ? 'Unfavourite' : 'Favourite'}</a>`}
 	<a class="entry" href="#" @click.prevent='remove("${_.escAttr(data.sound.id, true)}")'>Remove</a>
 </div>`
 
@@ -5740,7 +6571,11 @@ module.exports = {
     }, 150));
     Player.syncTab('size', value => {
       const [ width, height ] = (value || '').split(':');
-      +width && +height && Player.position.resize(width, height, true);
+      if (+width && +height) {
+        Player.position.resize(width, height, true);
+        // That size may come from a larger window: keep it on screen (not saved), as above.
+        Player.position.keepOnScreen();
+      }
     });
 
     // Fit what's laid out around the player (see fitAround) when its size, place or styling
@@ -5916,9 +6751,15 @@ module.exports = {
 
     Player.position.resize(Player._startWidth + xDelta, Player._startHeight + yDelta, reposition || Player._resizeTarget.dataset.allowOffscreen);
 
-    // If the direction is north or east then the player will need moving first.
+    // If the direction is north or west then the player will need moving first. Keep the
+    // opposite edge fixed using the size it actually got: past its CSS min-width/height the
+    // requested size keeps shrinking, and adding the pointer delta slid the whole player.
     if (reposition) {
-      Player.position.move(Player._startLeft + (xDelta * Player._resizeMoveX), Player._startTop + (yDelta * Player._resizeMoveY));
+      const { width, height } = Player.container.getBoundingClientRect();
+      Player.position.move(
+        Player._resizeMoveX ? Player._startLeft + Player._startWidth - width : Player._startLeft,
+        Player._resizeMoveY ? Player._startTop + Player._startHeight - height : Player._startTop
+      );
     }
   },
 
@@ -5972,6 +6813,19 @@ module.exports = {
     Player.position._temporarySize = false;
     const [ width, height ] = (await GM.getValue('size') || '').split(':');
     +width && +height ? Player.position.resize(+width, +height, true) : Player.position.resize(360, 360, true);
+    // Resizing with allowOffscreen can leave its right or bottom edge past the window.
+    Player.position.keepOnScreen();
+  },
+
+  /**
+   * Clamp the player back inside the window where it is, without saving the position.
+   */
+  keepOnScreen() {
+    // Not while hidden (offsetLeft/Top read 0 then) or in fullscreen, where it isn't placed.
+    if (!Player.container || Player.isHidden || Player.config.viewStyle === 'fullscreen') {
+      return;
+    }
+    Player.position.move(Player.container.offsetLeft, Player.container.offsetTop);
   },
 
   /**
@@ -6129,6 +6983,7 @@ module.exports = {
 /* provided dependency */ var _ = __webpack_require__(/*! ./src/_ */ "./src/_.js");
 const selectors = __webpack_require__(/*! ../../selectors */ "./src/selectors.js");
 const hosts = __webpack_require__(/*! ../../hosts */ "./src/hosts.js");
+const mirror = __webpack_require__(/*! ../../mirror */ "./src/mirror.js");
 
 const protocolRE = /^(https?:)?\/\//;
 // A tag closes with the bracket it opened with, so "[sound=…song(1).mp3]" keeps the ")" in
@@ -6144,29 +6999,61 @@ const filenameRE = new RegExp('(.*?)(?:'
   + tagRE('(', ')', [ [ '[', ']' ], [ '{', '}' ] ]) + '|'
   + tagRE('{', '}', [ [ '[', ']' ], [ '(', ')' ] ]) + '|'
   + `[[({](${hostAlternatives})[ =:|$](.*?)[\\])}])`, 'gi');
-// Hostname-anchored: requires // (or userinfo@) immediately before the matched
-// catbox.moe, and a path/port/query/fragment/end immediately after. So substrings
-// in paths or query strings don't match, and `xcatbox.moe` doesn't either.
-const catboxHostReplaceRE = /(\/\/(?:[^/?#]*@)?(?:[^/?#]*\.)?)catbox\.moe(?=[:/?#]|$)/i;
-
 let localCounter = 0;
 
-// Returns the URL to actually use for `src`, given the user's stored original.
-// Hostname-anchored so non-canonical bytes (raw spaces, casing, encoding) elsewhere
-// in the URL are preserved verbatim — only the catbox.moe portion of the hostname
-// changes. This avoids the URL-roundtrip normalization that would otherwise leave
-// sound.src and sound._origSrc differing in more than just the host.
+// Returns the URL to actually use for `src`, given the user's stored original. The host
+// rewrite is hostname-anchored (see mirror.js) so the rest of the URL's bytes are preserved.
 function rerouteSrc(src) {
-  // Strict whitelist of "enabled" values. boolean true or the literal string "true" (from a
-  // settings import that stringified the boolean) enable; anything else — including string
-  // "false"/"False"/"0"/"no", or numeric coercions — leaves src untouched.
-  const enabled = Player.config.fatboxRerouter;
-  if (!src || (enabled !== true && enabled !== 'true')) return src;
-  return src.replace(catboxHostReplaceRE, '$1fatbox.moe');
+  return mirror.rerouteSrc(src, Player.config.fatboxRerouter);
 }
 
 module.exports = {
   rerouteSrc,
+
+  /**
+   * The other catbox/fatbox host to retry a failed sound on, or null: none for the mode,
+   * already tried for this sound, or a host the user removed from Allowed Hosts or filtered.
+   * `sound` can be a plain { src, _origSrc } for a URL with no sound behind it.
+   * With `hostOnly` only Allowed Hosts is checked, not the filters: for a filtered sound that
+   * Expanded Allow Filtered plays inline anyway.
+   */
+  mirrorAlternate(sound, { hostOnly = false } = {}) {
+    const alt = !sound._mirrorTried && mirror.alternateSrc(sound.src, sound._origSrc, Player.config.fatboxRerouter);
+    // The retry goes to another host than the one checked when the post was parsed: check it too.
+    const disallow = alt && Player.disallowedSound({ ...sound, src: alt });
+    return alt && !(hostOnly ? disallow && (disallow.host || disallow.invalid) : disallow) ? alt : null;
+  },
+
+  /**
+   * Switch `sound` to its mirror `alt` (counting as its one retry) and refresh its row.
+   * Loading the new link into a media element is left to the caller.
+   */
+  useMirror(sound, alt) {
+    sound._mirrorTried = true;
+    sound.src = alt;
+    Player.playlist.refreshRow(sound);
+  },
+
+  /**
+   * The mirror failed too: put `sound` back on its own link, so the next try starts there.
+   * Returns whether it was on its mirror retry. The row isn't refreshed.
+   */
+  resetMirror(sound) {
+    if (!sound._mirrorTried) {
+      return false;
+    }
+    delete sound._mirrorTried;
+    typeof sound._origSrc === 'string' && (sound.src = rerouteSrc(sound._origSrc));
+    return true;
+  },
+
+  /**
+   * A download only found `sound` on its mirror: keep it there for playback too, unless its
+   * link changed from `src` meanwhile (the Fatbox Rerouter setting changed mid-download).
+   */
+  keepMirror(sound, src, alt) {
+    sound.src === src && Player.posts.useMirror(sound, alt);
+  },
 
   initialize() {
     // "Include Video" applies to the open thread straight away (it needed a reload): drop
@@ -6187,21 +7074,30 @@ module.exports = {
       Player.posts.addPosts(document.body, true);
       Player.trigger('filters-applied');
     });
-    Player.on('config:fatboxRerouter', () => {
+    Player.on('config:fatboxRerouter', (value, previous) => {
       // Re-derive src from each sound's stored original. Idempotent and safe to repeat.
       // fatbox is a byte-identical mirror so sound.tags (ID3) stays valid; no cache wipe.
       let changed = false;
       let deadCleared = false;
+      // Off -> On error keeps every link, but dead catbox sounds now have a retry to make.
+      const retryDead = mirror.normalizeMode(previous) === 'off' && mirror.normalizeMode(value) !== 'off';
+      const retryable = [];
       Player.allSounds(sound => {
         if (typeof sound._origSrc !== 'string') return;
+        // A changed setting also forgets any earlier on-error retry of this sound.
+        delete sound._mirrorTried;
         const newSrc = rerouteSrc(sound._origSrc);
         if (sound.src !== newSrc) {
           sound.src = newSrc;
           // A new link deserves a new try: dead marks are often what the rerouter fixes.
           sound.error && (delete sound.error, deadCleared = true);
           changed = true;
+        } else if (retryDead && sound.error && mirror.isCatbox(sound._origSrc)) {
+          retryable.push(sound);
         }
       });
+      // Clears their marks, refreshes their rows and announces the change.
+      retryable.length && Player.controls.clearDeadMarks(retryable);
       // Skip the downstream cascade when nothing was actually rerouted (no catbox sounds).
       if (!changed) return;
       Player._failStreak = 0;
@@ -6215,8 +7111,18 @@ module.exports = {
       Player.playlist.render();
       // Reload the live audio element in place for non-standalone playback. Gate on the
       // playing sound still being in Player.sounds (applyFilters may have moved it).
+      // audio.src reads back the URL as the browser normalized it (percent-encoded), while
+      // sound.src can hold raw spaces or unicode: compare them in the same form, or a sound
+      // the rerouter didn't change was reloaded.
+      const norm = s => {
+        try {
+          return new URL(s, location.href).href;
+        } catch (e) {
+          return s;
+        }
+      };
       const playing = Player.playing;
-      if (playing && !playing.standaloneVideo && Player.sounds.indexOf(playing) !== -1 && Player.audio.src && Player.audio.src !== playing.src) {
+      if (playing && !playing.standaloneVideo && Player.sounds.indexOf(playing) !== -1 && Player.audio.src && norm(Player.audio.src) !== norm(playing.src)) {
         // Capture the audio element so the swap can't get redirected if Player.audio
         // is reassigned to a standalone video mid-load. getVideo() re-reads
         // Player.video at apply-time so display.render reassignments are honored.
@@ -7079,10 +7985,10 @@ module.exports = {
     try {
       storedVersion = (typeof stored === 'string' ? JSON.parse(stored) : stored).VERSION;
     } catch (err) { /* reported by load() */ }
-    if (storedVersion !== "3.7.3.632") {
+    if (storedVersion !== "3.7.3.650") {
       // Show update notifications.
       if (storedVersion && Player.config.showUpdatedNotification) {
-        Player.alert(`4chan Sounds Player has been updated to <a href="${Player.settings.changelog}" target="_blank">version ${"3.7.3.632"}</a>.`);
+        Player.alert(`4chan Sounds Player has been updated to <a href="${Player.settings.changelog}" target="_blank">version ${"3.7.3.650"}</a>.`);
       }
       // Persist the new version (and any migration changes) now. load() above bypasses
       // saving, so without this the notification and migrations repeat on every page
@@ -7167,7 +8073,8 @@ module.exports = {
       return false;
     }
     if (conf.options) {
-      return Object.prototype.hasOwnProperty.call(conf.options, value);
+      // hasOwnProperty coerces its key, so ['always'] would pass as 'always'.
+      return typeof value === 'string' && Object.prototype.hasOwnProperty.call(conf.options, value);
     }
     if (typeof conf.default === 'boolean') {
       return typeof value === 'boolean';
@@ -7225,6 +8132,13 @@ module.exports = {
 	 * Reset every setting (except the current view) to its default.
 	 */
   resetAll() {
+    // Nothing keeps the old settings, so a misclick on the small reset icon would lose
+    // saved themes, hosts, filters and templates for good. Ask first.
+    if (!confirm('Reset every 4chan Sounds Player setting to its default?\n\n'
+      + 'This removes your saved themes, upload hosts, filters, templates and keybinds, and can\'t be undone. '
+      + 'Use Export first if you want to keep a copy.')) {
+      return;
+    }
     Player.settings.load({}, { applyDefault: true, ignore: [ 'viewStyle' ], bypassSave: true, bypassRender: true });
     // Rebuild the saved themes order from the default themes before saving/rendering.
     Player.theme.validateOrder();
@@ -7291,7 +8205,7 @@ module.exports = {
     // For an import, only keep migrations of settings the file contains: the upgrade steps
     // (e.g. turning inline playback off) aren't meant for the current settings.
     const beforeMigrations = opts.migrateImportedOnly && _.clone(Player.config);
-    Object.entries(await Player.settings.migrate(settings.VERSION)).forEach(([ prop, [ previous, current ] ]) => {
+    Object.entries(await Player.settings.migrate(settings.VERSION, settings)).forEach(([ prop, [ previous, current ] ]) => {
       if (beforeMigrations && _.get(settings, prop) === undefined) {
         _.set(Player.config, prop, _.get(beforeMigrations, prop));
         return;
@@ -7398,7 +8312,7 @@ module.exports = {
       const view = Player.config.viewStyle;
       settings.viewStyle = view === 'playlist' || view === 'image' ? view : Player.playlist._lastView || view;
       // Store the player version with the settings.
-      settings.VERSION = "3.7.3.632";
+      settings.VERSION = "3.7.3.650";
       // Save the settings. The surrounding try/catch only covers synchronous
       // serialization errors, so attach a .catch for an async write rejection too.
       return GM.setValue('settings', JSON.stringify(settings)).catch(err => {
@@ -7410,11 +8324,12 @@ module.exports = {
   },
 
   /**
-	 * Run migrations when the player is updated.
+	 * Run migrations when the player is updated. `settings` is the raw stored or imported
+	 * object, for migrations that need a value the type check in load() discarded.
 	 */
-  async migrate(fromVersion) {
+  async migrate(fromVersion, settings) {
     // Fall out if the player hasn't updated.
-    if (!fromVersion || fromVersion === "3.7.3.632") {
+    if (!fromVersion || fromVersion === "3.7.3.650") {
       return {};
     }
     const changes = {};
@@ -7426,7 +8341,7 @@ module.exports = {
           // migrations touch the same prop (e.g. `allow` in 3.4.7 and 3.6.3) keep the
           // ORIGINAL previous (changes[prop][0]) and the latest updated value so the
           // emitted config event reflects the full before/after, not an intermediate.
-          Object.entries(await mig.run()).forEach(([ prop, [ previous, current ] ]) => {
+          Object.entries(await mig.run(settings || {})).forEach(([ prop, [ previous, current ] ]) => {
             changes[prop] = [ changes[prop] ? changes[prop][0] : previous, current ];
           });
         } catch (err) {					console.error(err);
@@ -7552,12 +8467,29 @@ module.exports = {
     const fileInput = _.element('<input type="file">');
     const _import = async () => {
       let config;
+      fileInput.removeEventListener('change', _import);
       try {
         config = JSON.parse(await fileInput.files[0].text());
+        // load() parses a string again, so a double-encoded file must be parsed here too
+        // or the risk check below would see a string and wave it through.
+        typeof config === 'string' && (config = JSON.parse(config));
       } catch (err) {
         Player.logError(`Expected a JSON config file and got ${_.escHTML(fileInput.files[0].type)}.`, err, 'warning');
+        return;
       }
-      fileInput.removeEventListener('change', _import);
+      // Only a plain object is a config; anything else would skip the risk check.
+      if (!config || typeof config !== 'object' || Array.isArray(config)) {
+        Player.logError('The config file does not contain a settings object.', null, 'warning');
+        return;
+      }
+      // Templates' @-handlers can run code and hosts decide where sounds are loaded from
+      // and uploads are sent, so a shared config file can't just be applied silently.
+      const risky = Player.settings._importRisks(config);
+      if (risky.length && !confirm('This file changes:\n\n- ' + risky.join('\n- ') + '\n\n'
+        + 'Imported templates and themes can run code in the player, and hosts control where sounds '
+        + 'are loaded from and uploads are sent. Only import files from people you trust.\n\nImport it?')) {
+        return;
+      }
       // Keep the current view (exports include viewStyle), merge themes and hosts into the
       // current ones, and only migrate what the file contains. Then reconcile the theme
       // order with the themes before saving and rendering.
@@ -7574,6 +8506,45 @@ module.exports = {
     };
     fileInput.addEventListener('change', _import);
     fileInput.click();
+  },
+
+  /**
+	 * Names of the settings in an import that can run code or send data elsewhere
+	 * (templates, custom CSS, themes and hosts) and differ from the current values.
+	 */
+  _importRisks(config) {
+    if (!config || typeof config !== 'object') {
+      return [];
+    }
+    const risky = [];
+    const labels = {
+      headerTemplate: 'Header template',
+      rowTemplate: 'Row template',
+      footerTemplate: 'Footer template',
+      chanXTemplate: '4chan X header template',
+      customCSS: 'Custom CSS',
+      uploadHosts: 'Upload hosts',
+      allow: 'Allowed hosts'
+    };
+    Object.keys(labels).forEach(prop => {
+      const value = _.get(config, prop);
+      if (value === undefined) {
+        return;
+      }
+      // Hosts are merged into the current ones, so only new or changed hosts matter.
+      const changed = prop === 'uploadHosts' && value && typeof value === 'object'
+        ? Object.keys(value).some(name => !_.isEqual(value[name], (Player.config.uploadHosts || {})[name]))
+        : !_.isEqual(value, _.get(Player.config, prop));
+      changed && risky.push(labels[prop]);
+    });
+    // Themes are merged too, and a theme carries its own templates and CSS.
+    const themes = _.get(config, 'savedThemes');
+    if (themes && typeof themes === 'object') {
+      const current = Player.config.savedThemes || {};
+      const changedThemes = Object.keys(themes).filter(name => themes[name] && !_.isEqual(themes[name], current[name]));
+      changedThemes.length && risky.push('Themes: ' + changedThemes.join(', '));
+    }
+    return risky;
   },
 
   async export(e) {
@@ -7918,7 +8889,7 @@ module.exports = (data = {}) => `<div class="${ns}-settings-tabs ${ns}-row">
 			title="Import. Settings not included in the import will be left as their current value.">
 			${Icons.boxArrowInLeft}
 		</a>
-		<a href="${Player.settings.changelog}" class="${ns}-settings-tab" target="_blank" title="v${"3.7.3.632"}">
+		<a href="${Player.settings.changelog}" class="${ns}-settings-tab" target="_blank" title="v${"3.7.3.650"}">
 			${Icons.github}
 		</a>
 	</div>
@@ -8208,7 +9179,7 @@ module.exports = {
     const name = row.dataset.theme;
     // Can't delete the default. It's not actually a stored theme.
     if (name === 'Default') {
-      return Player.logError('Cannot delete the default theme. You can instead overwrite it.', null, 'warning');
+      return Player.logError('Cannot delete the default theme.', null, 'warning');
     }
     // Switch away first, while its settings are still known, so they're put back.
     const wasSelected = Player.config.selectedTheme === name;
@@ -8444,6 +9415,9 @@ module.exports = {
   displayThreads: {},
   selectedBoards: Board ? [ Board ] : [ 'a' ],
   showAllBoards: false,
+  // Set when the board view fails to build, to show the table for the rest of the
+  // session without changing the user's saved threadsViewStyle.
+  _boardBroken: false,
 
   async initialize() {
     Player.threads.hasParser = is4chan && typeof Parser !== 'undefined';
@@ -8456,7 +9430,11 @@ module.exports = {
     Player.on('show', Player.threads._initialFetch);
     Player.on('view', Player.threads._initialFetch);
     Player.on('rendered', Player.threads.afterRender);
-    Player.on('config:threadsViewStyle', Player.threads.render);
+    // Any change of the setting, including from the settings panel, retries the board view.
+    Player.on('config:threadsViewStyle', () => {
+      Player.threads._boardBroken = false;
+      Player.threads.render();
+    });
     try {
       const savedBoards = await GM.getValue('threads_board_selection');
       savedBoards && (Player.threads.selectedBoards = savedBoards.split(','));
@@ -8499,10 +9477,31 @@ module.exports = {
   },
 
   /**
+	 * The threads view style to show: the setting, or the table if the board view broke.
+	 */
+  viewStyle() {
+    return !Player.threads.hasParser || Player.threads._boardBroken ? 'table' : Player.config.threadsViewStyle;
+  },
+
+  /**
+	 * Pick the threads view style. Choosing it clears a board view fallback, so picking
+	 * Board again retries it even though the saved setting didn't change.
+	 */
+  setViewStyle(style) {
+    const wasBroken = Player.threads._boardBroken;
+    Player.threads._boardBroken = false;
+    if (Player.config.threadsViewStyle !== style) {
+      Player.set('threadsViewStyle', style);
+    } else if (wasBroken) {
+      Player.threads.render();
+    }
+  },
+
+  /**
 	 * Render just the threads.
 	 */
   renderThreads() {
-    if (!Player.threads.hasParser || Player.config.threadsViewStyle === 'table') {
+    if (Player.threads.viewStyle() === 'table') {
       _.elementHTML(Player.$(`.${ns}-threads-body`), Player.threads.listsTemplate());
     } else {
       try {
@@ -8527,11 +9526,11 @@ module.exports = {
         }
       } catch (err) {
         Player.logError('Unable to display the threads board view.', err, 'warning');
-        // If there was an error fall back to the table view. Previous code called
-        // `Player.renderThreads()` which doesn't exist (not exported at root) —
-        // crashing the fallback too.
-        Player.set('threadsViewStyle', 'table');
-        Player.threads.renderThreads();
+        // If there was an error fall back to the table view for this session only. Saving
+        // threadsViewStyle here would turn a one-off rendering problem into a permanent
+        // change of the user's setting. The table needs the full template, not just the body.
+        Player.threads._boardBroken = true;
+        Player.threads.render();
       }
     }
   },
@@ -8791,17 +9790,17 @@ module.exports = (data = {}) => `<div class="${ns}-heading lined">
 	${!Player.threads.hasParser
 		? ''
 		: `<div class="${ns}-heading" style="text-align: center">
-			${Player.config.threadsViewStyle !== 'table'
-				? `<a class="${ns}-heading-action" @click.prevent='set("threadsViewStyle","table")' href="#">Table</a>`
+			${Player.threads.viewStyle() !== 'table'
+				? `<a class="${ns}-heading-action" @click.prevent='threads.setViewStyle("table")' href="#">Table</a>`
 				: `<span>Table</span>`}
 			|
-			${Player.config.threadsViewStyle !== 'board'
-				? `<a class="${ns}-heading-action" @click.prevent='set("threadsViewStyle","board")' href="#">Board</a>`
+			${Player.threads.viewStyle() !== 'board'
+				? `<a class="${ns}-heading-action" @click.prevent='threads.setViewStyle("board")' href="#">Board</a>`
 				: `<span>Board</span>`}
 		</div>`
 	}
 	${
-		!Player.threads.hasParser || Player.config.threadsViewStyle === 'table'
+		Player.threads.viewStyle() === 'table'
 		? `<table>
 				<tr>
 					<th>Thread</th>
@@ -8832,6 +9831,10 @@ const maxFilenameLength = 218;
 
 const completeTemplate = __webpack_require__(/*! ./templates/create-complete.tpl */ "./src/components/tools/templates/create-complete.tpl");
 const hostsTemplate = __webpack_require__(/*! ./templates/hosts-select.tpl */ "./src/components/tools/templates/hosts-select.tpl");
+const uploadUtil = __webpack_require__(/*! ./upload-util */ "./src/components/tools/upload-util.js");
+
+// How long to wait for a media file to load before giving up on checking it for audio.
+const AUDIO_PROBE_TIMEOUT_MS = 10000;
 
 /**
  * This component is mixed into tools so these function are under `Player.tools`.
@@ -8861,7 +9864,7 @@ const createTool = module.exports = {
   },
 
   /**
-	 * Show/hide the "Use webm" checkbox when an image is selected.
+	 * Use the selected image's name as the name placeholder, and warn if a video image has audio.
 	 */
   async handleImageSelect(e) {
     const input = e && e.currentTarget || Player.tools.imgInput;
@@ -8871,12 +9874,18 @@ const createTool = module.exports = {
     }
     let placeholder = image.name.replace(/\.[^/.]+$/, '');
 
-    if (await Player.tools.hasAudio(image)) {
-      Player.logError('Audio not allowed for the image video.', null, 'warning');
-    }
-
-    // Show the image name as the placeholder for the name input since it's the default
+    // Show the image name as the placeholder for the name input since it's the default.
+    // Set before the audio check, which can fail for a file the browser can't play.
     Player.$(`.${ns}-create-sound-name`).setAttribute('placeholder', placeholder);
+
+    // This runs from a change listener, so a failed check has to be handled here.
+    try {
+      if (await Player.tools.hasAudio(image) === true) {
+        Player.logError('Audio not allowed for the image video.', null, 'warning');
+      }
+    } catch (err) {
+      Player.logError(err && err.reason || 'Couldn\'t read the selected image.', err, 'warning');
+    }
   },
 
   /**
@@ -8912,15 +9921,6 @@ const createTool = module.exports = {
     }
     input.files = dataTransfer.files;
     Player.tools.handleFileSelect(input);
-  },
-
-  /**
-	 * Show/hide the sound input when "Use webm" is changed.
-	 */
-  handleWebmSoundChange(e) {
-    const sound = Player.tools.sndInput;
-    const image = Player.tools.imgInput;
-    Player.tools.handleFileSelect(sound, e.currentTarget.checked && [image.files[0]]);
   },
 
   toggleSoundInput(type) {
@@ -8981,9 +9981,7 @@ const createTool = module.exports = {
     const useSoundURL = Player.tools.useSoundURL;
     let image = Player.tools.imgInput.files[0];
     let soundURLs = useSoundURL && Player.$(`.${ns}-create-sound-snd-url`).value.split(',').map(v => v.trim()).filter(v => v);
-    let sounds = !(Player.$(`.${ns}-use-video`) || {}).checked || !image || !image.type.startsWith('video')
-      ? [...Player.tools.sndInput.files]
-      : image && [image];
+    let sounds = [...Player.tools.sndInput.files];
     const customName = Player.$(`.${ns}-create-sound-name`).value;
     // Only split a given name if there's multiple sounds.
     const names = customName
@@ -8995,8 +9993,8 @@ const createTool = module.exports = {
         throw new PlayerError('Select an image or video.', 'warning');
       }
 
-      // No audio allowed for the "image" webm.
-      if (image.type.startsWith('video') && await Player.tools.hasAudio(image)) {
+      // No audio allowed for the "image" webm. (When it can't be told, let it through.)
+      if (image.type.startsWith('video') && await Player.tools.hasAudio(image) === true) {
         createTool.status.innerHTML += '<br>Audio not allowed for the image video.'
 					+ '<br>Remove the audio from the video and try again.';
         throw new PlayerError('Audio not allowed for the image video.', 'warning');
@@ -9007,12 +10005,10 @@ const createTool = module.exports = {
         try {
           // Strip the protocol, then make sure what's left is a valid URL. Scheme-less
           // URLs (files.catbox.moe/x.mp3) are the format sound filenames use, so accept them.
+          // (See bareSoundURL for what's accepted.)
           soundURLs = soundURLs.map(url => {
-            const bare = url.replace(/^(https?:)?\/\//, '');
-            // Browsers accept a lot as a URL ("not a url at all" included): require a host
-            // with a dot and no spaces (spaces in the path are fine).
-            const host = bare.split(/[/?#]/)[0];
-            if (/\s/.test(host) || !host.includes('.') || !new URL('https://' + bare).hostname) {
+            const bare = uploadUtil.bareSoundURL(url);
+            if (!bare) {
               throw new Error('Invalid URL');
             }
             return bare;
@@ -9103,6 +10099,11 @@ const createTool = module.exports = {
     Player.$(`.${ns}-create-button`).disabled = false;
   },
 
+  /**
+	 * Check whether a media file has audio. Resolves true or false, or 'unknown' if the file
+	 * doesn't load in time or the browser can't tell; rejects with a PlayerError if the
+	 * browser can't read it.
+	 */
   hasAudio(file) {
     if (!file.type.startsWith('audio') && !file.type.startsWith('video')) {
       return false;
@@ -9110,15 +10111,40 @@ const createTool = module.exports = {
     return new Promise((resolve, reject) => {
       const url = URL.createObjectURL(file);
       const video = document.createElement('video');
+      let timer;
+      let settled = false;
+      // Settle once, and let go of the file (the object URL and the element's hold on it).
+      const done = (settle, value) => {
+        if (settled) {
+          return;
+        }
+        settled = true;
+        clearTimeout(timer);
+        URL.revokeObjectURL(url);
+        video.removeAttribute('src');
+        video.load();
+        settle(value);
+      };
       video.addEventListener('loadeddata', () => {
-        URL.revokeObjectURL(url);
-        resolve(video.mozHasAudio || !!video.webkitAudioDecodedByteCount);
-      });
+        // Use whichever detector the browser has; with none, the answer is unknown.
+        if ('mozHasAudio' in video) {
+          done(resolve, !!video.mozHasAudio);
+        } else if (video.audioTracks) {
+          done(resolve, video.audioTracks.length > 0);
+        } else if ('webkitAudioDecodedByteCount' in video) {
+          done(resolve, !!video.webkitAudioDecodedByteCount);
+        } else {
+          done(resolve, 'unknown');
+        }
+      }, { once: true });
       video.addEventListener('error', e => {
-        // Revoke on the error path too so a probe failure doesn't leak the object URL.
-        URL.revokeObjectURL(url);
-        reject(e);
-      });
+        // A DOM event says nothing to the user: name the file instead.
+        done(reject, new PlayerError(`Couldn't read ${file.name}.`, 'warning', e));
+      }, { once: true });
+      // A browser that doesn't load media until it's played never answers: don't leave
+      // Create disabled, let the file through.
+      timer = setTimeout(() => done(resolve, 'unknown'), AUDIO_PROBE_TIMEOUT_MS);
+      video.preload = 'auto';
       video.src = url;
     });
   },
@@ -9173,26 +10199,18 @@ const createTool = module.exports = {
           // Anything thrown here has to reject the upload: the create flow awaits this
           // promise, and an uncaught throw left it pending with the Create button disabled.
           try {
-            const responseVal = host.responsePath
-              ? _.get(response.response, host.responsePath)
-              : responseRE
-                ? (response.responseText.match(responseRE) || [])[1]
-                : response.responseText;
-            // A host that answers 200 with an error body has no link at the expected place.
-            // (A number is fine, e.g. a file id used with the file URL format.)
-            if (responseVal == null || typeof responseVal === 'object' || !String(responseVal).trim()) {
+            // (See upload-util.js for how the response is read and what gets linked.)
+            const responseVal = uploadUtil.uploadResponseValue(response, host, responseRE);
+            if (responseVal == null) {
               throw new PlayerError(`The upload host's response didn't include a link for ${file.name}.`, 'error');
             }
-            // A function replacement, so '$&' and the like in the response aren't patterns.
-            const uploadedUrl = (host.soundUrl ? host.soundUrl.replace('%s', () => String(responseVal)) : String(responseVal)).trim();
+            const uploadedUrl = uploadUtil.uploadedSoundURL(host, responseVal);
             // uploadedUrl comes from the upload host's response — escape so a host
             // that returns HTML can't inject scripts into the status panel.
             // escAttr is used for the href attribute; escHTML for the visible text.
-            // Only link http(s) addresses (a hostile host could answer with a javascript:
-            // URL); scheme-less ones, like the file URL formats produce, get https.
-            const href = /^https?:\/\//i.test(uploadedUrl) ? uploadedUrl
-              : /^[a-z][a-z0-9+.-]*:/i.test(uploadedUrl) ? null
-                : 'https://' + uploadedUrl.replace(/^\/\//, '');
+            // Only http(s) addresses are linked (a hostile host could answer with a
+            // javascript: URL).
+            const href = uploadUtil.uploadedHref(uploadedUrl);
             const shown = href ? `<a href="${_.escAttr(href)}" target="_blank">${_.escHTML(uploadedUrl)}</a>` : _.escHTML(uploadedUrl);
             const statusEl = Player.$(`.${ns}-upload-status-${idx}`);
             statusEl && (statusEl.innerHTML = `Uploaded ${_.escHTML(file.name)} to ${shown}`);
@@ -9263,9 +10281,17 @@ const createTool = module.exports = {
       qrLink.click();
       fileInput = document.querySelector('#qrFile');
     } else {
-      document.querySelector('#togglePostFormLink a').click();
+      // An archived or closed thread has no post form (and 4chan X without its QR falls
+      // through to here too).
+      const toggleLink = document.querySelector('#togglePostFormLink a');
+      toggleLink && toggleLink.click();
       fileInput = document.querySelector('#postFile');
-      document.querySelector('.postForm').scrollIntoView();
+      const postForm = document.querySelector('.postForm');
+      fileInput && postForm && postForm.scrollIntoView();
+    }
+    if (!fileInput) {
+      Player.logError('No post form on this page. Use Download instead.', null, 'warning');
+      return;
     }
     fileInput.files = dataTransfer.files;
     // Let scripts with their own file box (StyleChan) see the file. Deliberately not
@@ -9286,23 +10312,15 @@ const createTool = module.exports = {
 /* provided dependency */ var _ = __webpack_require__(/*! ./src/_ */ "./src/_.js");
 const progressBarsTemplate = __webpack_require__(/*! ./templates/download-progress.tpl */ "./src/components/tools/templates/download-progress.tpl");
 const videoUtil = __webpack_require__(/*! ./video-util */ "./src/components/tools/video-util.js");
-
-// File types that run or render as code when opened.
-const RISKY_EXTENSIONS = /\.(exe|com|bat|cmd|scr|pif|cpl|msi|msp|hta|html?|xhtml|mht|svg|js|jse|vbs|vbe|wsf|wsh|ps1|psm1|lnk|url|reg|jar|sh|app|dmg|pkg|deb|rpm|apk)$/i;
+const mirror = __webpack_require__(/*! ../../mirror */ "./src/mirror.js");
+// A file name that can't be saved as something that runs (see upload-util.js).
+const { safeFileName } = __webpack_require__(/*! ./upload-util */ "./src/components/tools/upload-util.js");
 
 const MEDIA_EXTENSIONS = {
   'audio/mpeg': 'mp3', 'audio/mp3': 'mp3', 'audio/ogg': 'ogg', 'audio/opus': 'opus', 'audio/wav': 'wav',
   'audio/x-wav': 'wav', 'audio/flac': 'flac', 'audio/mp4': 'm4a', 'audio/aac': 'aac', 'audio/webm': 'weba',
   'video/webm': 'webm', 'video/mp4': 'mp4', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif'
 };
-
-// A file name that can't be saved as something that runs: posts choose both the name and
-// the link, so either can carry the extension. Windows drops trailing dots and spaces
-// ("invoice.exe." saves as invoice.exe), so those go first; a risky extension gets .bin.
-function safeFileName(name) {
-  name = String(name || '').replace(/[. ]+$/, '') || 'download';
-  return RISKY_EXTENSIONS.test(name) ? `${name}.bin` : name;
-}
 
 const get = (src, opts) => {
   let xhr;
@@ -9420,11 +10438,19 @@ const downloadTool = module.exports = {
       // script type.
       const urlExt = (String(src).split(/[?#]/)[0].match(/\.([a-z0-9]{1,5})$/i) || [])[1];
       name = String(name || 'download');
-      const base = name.replace(/\.[a-z0-9]{1,5}$/i, '') || 'download';
+      // Only drop a media extension: names are free text, and stripping any short suffix
+      // saved "Song v1.2" as "Song v1.mp3". Another extension ("setup.exe") stays in the
+      // middle, which is harmless once the real one follows it.
+      const base = name.replace(videoUtil.MEDIA_EXTENSION_RE, '') || 'download';
       name = safeFileName(urlExt ? `${base}.${urlExt}` : name);
-      const blob = await get(src);
+      // A catbox link that fails is retried once on the fatbox mirror. The sound behind the
+      // link, if it's one, has the original link (Always mode falls back to it) and the
+      // retry state; anything else (an image) goes by its URL alone.
+      // Saved-list sounds too, so Always mode still has their catbox link to fall back to.
+      const sound = Player.findSoundBy(s => s.src === src);
+      const blob = await mirror.retryOnMirror(get, src, Player.posts.mirrorAlternate(sound || { src }));
       // Nothing to go on from the link (a local file's blob: URL): name it by its type.
-      const typeExt = !urlExt && !/\.[a-z0-9]{1,5}$/i.test(name) && MEDIA_EXTENSIONS[(blob.type || '').split(';')[0]];
+      const typeExt = !urlExt && !videoUtil.MEDIA_EXTENSION_RE.test(name) && MEDIA_EXTENSIONS[(blob.type || '').split(';')[0]];
       typeExt && (name = `${name}.${typeExt}`);
       const a = _.element(`<a href="${URL.createObjectURL(blob)}" download="${_.escAttr(name)}" rel="noopener" target="_blank"></a>`);
       a.click();
@@ -9494,7 +10520,8 @@ const downloadTool = module.exports = {
         sound: el && el.querySelector(`.${ns}-sound-bar`)
       };
       // Allow each download to be canceled individually. In case there's a huge download you don't want to include.
-      // skipped also stops a combine job, which has no request here to abort.
+      // skipped also stops a combine job between steps; the request it has running (if
+      // any) is registered in dlRef so it's aborted too.
       el && (el.querySelector(`.${ns}-cancel-download`).onclick = () => {
         data.skipped = true;
         dlRef.forEach(dl => dl && dl.abort());
@@ -9539,6 +10566,19 @@ const downloadTool = module.exports = {
       }
     });
 
+    // Fetches a sound, retrying once on the fatbox mirror. The args' catch is applied after the
+    // retry (a catch inside get would resolve failures, so the retry would never run), and
+    // abort is re-attached so Skip and Cancel reach whichever request is current.
+    const getSound = (data, sound, src) => {
+      const { catch: onError, ...args } = getArgs(data, sound, 'sound');
+      const req = mirror.retryOnMirror(u => get(u, args), src, Player.posts.mirrorAlternate({ ...sound, src }),
+        // Found only on the mirror: play it from there too.
+        alt => Player.posts.keepMirror(sound, src, alt));
+      const p = req.catch(onError);
+      p.abort = req.abort;
+      return p;
+    };
+
     await Promise.all(elementsArr.map(async function downloadNext(data) {
       const sound = toDownload.shift();
       // Fall out if all downlads were canceled.
@@ -9568,7 +10608,7 @@ const downloadTool = module.exports = {
       // Download image and sound as selected.
       const [ imageRsp, soundRsp ] = await Promise.all([
         data.dlRef[0] = (combineVideo ? standalone : includeImages || (standalone && includeSounds)) && get(sound.image, getArgs(data, sound, 'image')),
-        data.dlRef[1] = !combineVideo && includeSounds && !standalone && get(soundSrc, getArgs(data, sound, 'sound'))
+        data.dlRef[1] = !combineVideo && includeSounds && !standalone && getSound(data, sound, soundSrc)
       ]);
 
       // No post-handling if the whole download was canceled.
@@ -9584,7 +10624,12 @@ const downloadTool = module.exports = {
           try {
             const blob = await Player.tools.mux(sound, {
               onProgress: data.sound && (p => data.sound.style.width = (p * 100) + '%'),
-              isCanceled: () => Player.tools._downloadAllCanceled || data.skipped
+              isCanceled: () => Player.tools._downloadAllCanceled || data.skipped,
+              // The encoder and media downloads: put them where the cancel buttons abort.
+              // Skipping one sound leaves the encoder downloading for the next one; only
+              // canceling everything stops it.
+              onRequest: req => data.dlRef[1] = !req.encoder ? req
+                : { abort: () => Player.tools._downloadAllCanceled && req.abort() }
             });
             // Always folder combined videos per-post: muxFileName (from the title) is
             // NOT unique across posts, so a flat layout would silently overwrite
@@ -10002,10 +11047,87 @@ ${Player.tools.downloadTemplate()}
 <div class="${ns}-heading lined mt-5">Encode / Decode URL</div>
 <div class="m-2">
 	<div class="${ns}-row">
-		<input type="text" class="${ns}-col ${ns}-decoded-input" @keyup="tools.handleDecoded" placeholder="https://">
-		<input type="text" class="${ns}-col ${ns}-encoded-input" @keyup="tools.handleEncoded" placeholder="https%3A%2F%2F">
+		<input type="text" class="${ns}-col ${ns}-decoded-input" @input="tools.handleDecoded" placeholder="https://">
+		<input type="text" class="${ns}-col ${ns}-encoded-input" @input="tools.handleEncoded" placeholder="https%3A%2F%2F">
 	</div>
 </div>`
+
+/***/ },
+
+/***/ "./src/components/tools/upload-util.js"
+/*!*********************************************!*\
+  !*** ./src/components/tools/upload-util.js ***!
+  \*********************************************/
+(module, __unused_webpack_exports, __webpack_require__) {
+
+// Pure helpers for creating and saving sound files: reading an upload host's response,
+// choosing what to link, checking sound URLs and making file names safe to save.
+// No DOM / GM / Player / ns usage, so this file is require-able and unit-testable under
+// plain Node (see test/upload-util.test.js).
+const _ = __webpack_require__(/*! ../../_ */ "./src/_.js");
+
+// File types that run or render as code when opened.
+const RISKY_EXTENSIONS = /\.(exe|com|bat|cmd|scr|pif|cpl|msi|msp|hta|html?|xhtml|mht|svg|js|jse|vbs|vbe|wsf|wsh|ps1|psm1|lnk|url|reg|jar|sh|app|dmg|pkg|deb|rpm|apk)$/i;
+
+// A file name that can't be saved as something that runs: posts choose both the name and
+// the link, so either can carry the extension. Windows drops trailing dots and spaces
+// ("invoice.exe." saves as invoice.exe), so those go first; a risky extension gets .bin.
+function safeFileName(name) {
+  name = String(name || '').replace(/[. ]+$/, '') || 'download';
+  return RISKY_EXTENSIONS.test(name) ? `${name}.bin` : name;
+}
+
+// The link (or file id) in an upload host's response, as a string, or null when there
+// isn't one. A host that answers 200 with an error body has no link at the expected place.
+// (A number is fine, e.g. a file id used with the file URL format.)
+function uploadResponseValue(response, host, responseRE) {
+  response = response || {};
+  const value = host.responsePath
+    ? _.get(response.response, host.responsePath)
+    : responseRE
+      ? (String(response.responseText || '').match(responseRE) || [])[1]
+      : response.responseText;
+  return value == null || typeof value === 'object' || !String(value).trim() ? null : String(value);
+}
+
+// The sound URL for a response value, put into the host's file URL format if it has one.
+// A function replacement, so '$&' and the like in the response aren't patterns.
+function uploadedSoundURL(host, value) {
+  return (host.soundUrl ? host.soundUrl.replace('%s', () => String(value)) : String(value)).trim();
+}
+
+// What to link an uploaded URL to, or null to show it as text only. Only http(s)
+// addresses are linked (a hostile host could answer with a javascript: URL); scheme-less
+// ones, like the file URL formats produce, get https.
+function uploadedHref(url) {
+  return /^https?:\/\//i.test(url) ? url
+    : /^[a-z][a-z0-9+.-]*:/i.test(url) ? null
+      : 'https://' + url.replace(/^\/\//, '');
+}
+
+// A sound URL given to Create with its protocol stripped, or null if it isn't a valid URL.
+// Scheme-less URLs (files.catbox.moe/x.mp3) are the format sound filenames use, so accept
+// them. Browsers accept a lot as a URL ("not a url at all" included): require a host with
+// a dot and no spaces (spaces in the path are fine).
+function bareSoundURL(url) {
+  const bare = String(url).replace(/^(https?:)?\/\//, '');
+  const host = bare.split(/[/?#]/)[0];
+  try {
+    return /\s/.test(host) || !host.includes('.') || !new URL('https://' + bare).hostname ? null : bare;
+  } catch (err) {
+    return null;
+  }
+}
+
+module.exports = {
+  RISKY_EXTENSIONS,
+  safeFileName,
+  uploadResponseValue,
+  uploadedSoundURL,
+  uploadedHref,
+  bareSoundURL
+};
+
 
 /***/ },
 
@@ -10037,13 +11159,17 @@ function classifyVisual(image, type) {
   return 'still';
 }
 
+// A media file extension at the end of a name. Titles are free text, so only these are
+// stripped: stripping any ".xyz" suffix turned "Mr. Blue Sky" into "Mr" and
+// "Song v1.5 remix" into "Song v1".
+const MEDIA_EXTENSION_RE = /\.(webm|weba|mp4|m4a|mp3|ogg|oga|opus|flac|wav|aac|png|jpe?g|gif|webp)$/i;
+
 // Build a filesystem-safe output name ending in .mp4. Preserves spaces; replaces
 // only characters that are actually illegal in filenames (and control chars).
 function muxFileName(title, fallback) {
   let base = (title || fallback || 'sound').toString();
-  // Drop a media extension only. Titles are free text, so stripping any ".xyz" suffix
-  // turned "Mr. Blue Sky" into "Mr" and "Song v1.5 remix" into "Song v1".
-  base = base.replace(/\.(webm|mp4|m4a|mp3|ogg|oga|opus|flac|wav|aac|png|jpe?g|gif|webp)$/i, '');
+  // Drop a media extension only (see MEDIA_EXTENSION_RE).
+  base = base.replace(MEDIA_EXTENSION_RE, '');
   // eslint-disable-next-line no-control-regex
   base = base.replace(/[\\/:*?"<>|\x00-\x1f]/g, '_');    // FS-illegal -> _
   base = base.replace(/\s+/g, ' ').trim().slice(0, 200);
@@ -10135,6 +11261,7 @@ function loopMuxArgs({ loop, audio, out, dur, audioBitrate }) {
 
 module.exports = {
   EVEN_SCALE,
+  MEDIA_EXTENSION_RE,
   classifyVisual,
   muxFileName,
   singleFrameRate,
@@ -10155,6 +11282,7 @@ module.exports = {
 /* provided dependency */ var _ = __webpack_require__(/*! ./src/_ */ "./src/_.js");
 const cfg = __webpack_require__(/*! ./ffmpeg-config */ "./src/components/tools/ffmpeg-config.js");
 const util = __webpack_require__(/*! ./video-util */ "./src/components/tools/video-util.js");
+const mirror = __webpack_require__(/*! ../../mirror */ "./src/mirror.js");
 
 // The main-thread core loader eval()s the ffmpeg glue, which needs 'unsafe-eval'.
 // Some archives (e.g. desuarchive) ship a CSP without it, so the feature can't run there.
@@ -10188,21 +11316,34 @@ const httpError = r => Object.assign(new Error(`Request failed with status ${r.s
 // Fetch a URL as raw bytes. Remote -> GM.xmlHttpRequest (avoids CORS); local blob: -> fetch.
 // Always resolves a Uint8Array (never a GM Blob — cross-realm .arrayBuffer() can be undefined).
 // onProgress (if given) receives a 0-1 ratio while downloading.
+// The promise has an abort() that stops the transfer and rejects with `aborted` set.
 function fetchBytes(url, onProgress) {
+  let abort;
+  let p;
   if (/^blob:/.test(url)) {
-    return fetch(url).then(r => r.arrayBuffer()).then(b => new Uint8Array(b));
-  }
-  return new Promise((resolve, reject) => {
-    GM.xmlHttpRequest({
-      method: 'GET',
-      url,
-      responseType: 'arraybuffer',
-      onprogress: onProgress && (r => r.total > 0 && onProgress(r.loaded / r.total)),
-      onload: r => r.status >= 400 ? reject(httpError(r)) : resolve(new Uint8Array(r.response)),
-      onerror: reject,
-      onabort: () => reject(Object.assign(new Error('aborted'), { aborted: true }))
+    const controller = new AbortController();
+    abort = () => controller.abort();
+    p = fetch(url, { signal: controller.signal }).then(r => r.arrayBuffer()).then(b => new Uint8Array(b), err => {
+      err && err.name === 'AbortError' && (err.aborted = true);
+      throw err;
     });
-  });
+  } else {
+    p = new Promise((resolve, reject) => {
+      const xhr = GM.xmlHttpRequest({
+        method: 'GET',
+        url,
+        responseType: 'arraybuffer',
+        onprogress: onProgress && (r => r.total > 0 && onProgress(r.loaded / r.total)),
+        onload: r => r.status >= 400 ? reject(httpError(r)) : resolve(new Uint8Array(r.response)),
+        onerror: reject,
+        onabort: () => reject(Object.assign(new Error('aborted'), { aborted: true }))
+      });
+      // Bound, as some managers' abort uses `this`.
+      abort = () => xhr && xhr.abort && xhr.abort();
+    });
+  }
+  p.abort = () => abort && abort();
+  return p;
 }
 
 // Refuse a download that isn't byte-for-byte the pinned file: it's about to be run.
@@ -10314,7 +11455,8 @@ const videoTool = module.exports = {
   // 4chan's CSP blocks blob:/cross-origin workers (worker-src falls back to
   // script-src, which lacks blob:), but allows 'unsafe-eval' — so we eval the core
   // glue and run the wasm inline. The single-thread core spawns no workers itself.
-  async loadFFmpeg(onProgress) {
+  // onRequest (if given) receives a handle whose abort() stops the core download.
+  async loadFFmpeg(onProgress, onRequest) {
     // Bail before the ~31MB download if this site's CSP won't let us run the core.
     videoTool._assertEncoderAvailable();
     if (videoTool._loaded) {
@@ -10326,10 +11468,20 @@ const videoTool = module.exports = {
     videoTool._loadingPromise = (async () => {
       if (!videoTool._createCore) {
         // The wasm is ~31MB and dominates the wait, so it drives the progress ratio.
-        const [ coreBytes, wasmBytes ] = await Promise.all([
+        const requests = [
           fetchBytes(`${cfg.FFMPEG_CORE_BASE}/ffmpeg-core.js`),
           fetchBytes(`${cfg.FFMPEG_CORE_BASE}/ffmpeg-core.wasm`, onProgress)
-        ]);
+        ];
+        // Marked, as it isn't one sound's: a caller may want to keep it for the next.
+        onRequest && onRequest({ encoder: true, abort: () => requests.forEach(req => req.abort()) });
+        let coreBytes, wasmBytes;
+        try {
+          [ coreBytes, wasmBytes ] = await Promise.all(requests);
+        } catch (err) {
+          // Stop the other one: left running, a retry would download a second copy beside it.
+          requests.forEach(req => req.abort());
+          throw err;
+        }
         await verifySha256(coreBytes, cfg.FFMPEG_CORE_JS_SHA256);
         await verifySha256(wasmBytes, cfg.FFMPEG_CORE_WASM_SHA256);
         const coreText = new TextDecoder().decode(coreBytes);
@@ -10350,8 +11502,9 @@ const videoTool = module.exports = {
         videoTool._createCore = create;
         videoTool._wasmBinary = wasmBytes.buffer;
         // A fallback wasm URL for the core's own loader; wasmBinary above means it
-        // usually never needs to fetch this.
-        videoTool._wasmURL = URL.createObjectURL(new Blob([ wasmBytes ], { type: 'application/wasm' }));
+        // usually never needs to fetch this. The pinned URL rather than a Blob of the
+        // same bytes, which kept a second ~31MB copy for the rest of the session.
+        videoTool._wasmURL = `${cfg.FFMPEG_CORE_BASE}/ffmpeg-core.wasm`;
       }
       const core = await videoTool._createCore({
         wasmBinary: videoTool._wasmBinary,
@@ -10427,8 +11580,11 @@ const videoTool = module.exports = {
   // (e.g. two download surfaces clicked in quick succession) would clash in MEMFS.
   mux(sound, opts) {
     const run = () => videoTool._muxJob(sound, opts);
-    videoTool._muxChain = (videoTool._muxChain || Promise.resolve()).then(run, run);
-    return videoTool._muxChain;
+    const job = (videoTool._muxChain || Promise.resolve()).then(run, run);
+    // Chain on a tail that settles to nothing: the job's own promise keeps its result,
+    // so storing it kept the last mp4 Blob in memory until the next mux.
+    videoTool._muxChain = job.then(() => {}, () => {});
+    return job;
   },
 
   // Wrap a job with the busy-spinner state (set before the async work so it paints
@@ -10468,8 +11624,21 @@ const videoTool = module.exports = {
       }
     };
 
+    // Hand each download to the caller so its cancel can abort it (checkCanceled alone
+    // waited for a transfer, the ~31MB encoder included, to finish).
+    const track = req => {
+      opts.onRequest && opts.onRequest(req);
+      return req;
+    };
+
     report('Loading the video encoder', needsLoad ? 0 : W.load);
-    await videoTool.loadFFmpeg(r => report('Loading the video encoder', r * W.load));
+    try {
+      await videoTool.loadFFmpeg(r => report('Loading the video encoder', r * W.load), opts.onRequest);
+    } catch (err) {
+      // An aborted load is a cancel, not an encoder that can't load.
+      checkCanceled();
+      throw err;
+    }
     checkCanceled();
     const core = videoTool._ffmpeg;
     const kind = util.classifyVisual(sound.image, sound.type);
@@ -10477,8 +11646,13 @@ const videoTool = module.exports = {
     // Fetch both streams (remote via GM.xhr, local blob: via fetch).
     let audioBytes;
     try {
-      audioBytes = await fetchBytes(sound.src, r => report('Downloading the sound', W.load + r * W.fetch * 0.5));
+      // Retry once on the fatbox mirror (and keep a sound found only there on it for playback);
+      // tracked so cancel aborts whichever request is current.
+      const src = sound.src;
+      audioBytes = await track(mirror.retryOnMirror(u => fetchBytes(u, r => report('Downloading the sound', W.load + r * W.fetch * 0.5)), src, Player.posts.mirrorAlternate(sound),
+        alt => Player.posts.keepMirror(sound, src, alt)));
     } catch (err) {
+      checkCanceled();
       let host = '';
       try {
         host = ' from ' + new URL(sound.src).host;
@@ -10486,7 +11660,13 @@ const videoTool = module.exports = {
       throw new PlayerError(`Couldn't fetch the sound${host}.`, 'warning', err);
     }
     checkCanceled();
-    const visualBytes = await fetchBytes(sound.image, r => report('Downloading the image', W.load + W.fetch * 0.5 + r * W.fetch * 0.5));
+    let visualBytes;
+    try {
+      visualBytes = await track(fetchBytes(sound.image, r => report('Downloading the image', W.load + W.fetch * 0.5 + r * W.fetch * 0.5)));
+    } catch (err) {
+      checkCanceled();
+      throw err;
+    }
     checkCanceled();
     const encBase = W.load + W.fetch;
 
@@ -10579,9 +11759,8 @@ const videoTool = module.exports = {
 
   // Public entry point for all three UI surfaces.
   async downloadVideo(soundOrId) {
-    const sound = typeof soundOrId === 'object'
-      ? soundOrId
-      : Player.sounds.find(s => s.id === soundOrId);
+    // By id from the footer too, where the playing sound can be from a saved list.
+    const sound = typeof soundOrId === 'object' ? soundOrId : Player.findSound(soundOrId);
     if (!sound) {
       return;
     }
@@ -10722,6 +11901,29 @@ module.exports = [
     }
   },
   {
+    property: 'viewStyle',
+    tplName: 'favourites',
+    action: 'favourites.toggleView',
+    actionMods: '.prevent',
+    icon: Icons.star,
+    attrs: [ 'title="Favourites"' ],
+    values: {
+      default: { class: 'muted' },
+      favourites: { }
+    }
+  },
+  {
+    // Written in templates as favourite-button (the -button suffix is added by the matcher).
+    tplName: 'favourite',
+    requireSound: true,
+    // Local sounds are never saved, so they get no star.
+    showIf: data => !data.sound.local,
+    action: data => `favourites.toggle("${_.escAttr(data.sound.id, true)}")`,
+    actionMods: '.prevent',
+    icon: data => (Player.favourites.isFavourite(data.sound) ? Icons.starFill : Icons.star),
+    attrs: data => [ `title="${Player.favourites.isFavourite(data.sound) ? 'Remove from favourites' : 'Add to favourites'}"` ]
+  },
+  {
     tplName: 'close',
     action: 'hide',
     actionMods: '.prevent',
@@ -10775,6 +11977,8 @@ module.exports = [
       return `tools.download("${_.escAttr(src, true)}", "${_.escAttr(name, true)}")`;
     },
     actionMods: '.prevent',
+    // A saved sound can have no image to download.
+    showIf: data => data.tplNameMatch[1] !== 'image' || data.sound.image,
     icon: data => data.tplNameMatch[1] === 'image'
       ? Icons.fileEarmarkImage
       : Icons.fileEarmarkMusic,
@@ -10788,7 +11992,7 @@ module.exports = [
     class: `${ns}-download-video-button`,
     action: data => `tools.downloadVideo("${_.escAttr(data.sound.id, true)}")`,
     actionMods: '.prevent',
-    showIf: data => !data.sound.standaloneVideo && Player.tools._encoderAvailable(),
+    showIf: data => data.sound.image && !data.sound.standaloneVideo && Player.tools._encoderAvailable(),
     icon: Icons.fileEarmarkPlay,
     attrs: [ 'title="Download the image/video combined with the sound as an mp4"' ]
   },
@@ -10906,6 +12110,11 @@ const removedCountRE = /removed-count/g;
 const restoreButtonRE = /restore-(?:button|link)/g;
 const configRE = /\$config\[([^\]]+)\]/g;
 
+/** The list a sound is played in: the active saved list when it holds the sound, else the thread. */
+function soundList(sound) {
+  return sound && Player.queue && Player.queue.sounds.includes(sound) ? Player.queue.sounds : Player.sounds;
+}
+
 // Hold information on which config values components templates depend on.
 const componentDeps = [ ];
 
@@ -10923,7 +12132,8 @@ module.exports = {
     // entries in findDependencies become dead code.
     // 'dead-change' fires when a sound is marked dead (failed to load) or recovers, so
     // sound-count templates refresh their playable total / "(+ N dead)" suffix.
-    [ 'add', 'remove', 'order', 'show', 'hide', 'stop', 'filters-applied', 'dead-change' ].forEach(evt => {
+    // 'library-change' fires when favourites change, for templates with the star button.
+    [ 'add', 'remove', 'order', 'show', 'hide', 'stop', 'filters-applied', 'dead-change', 'library-change' ].forEach(evt => {
       Player.on(evt, Player.userTemplate._handleEvent.bind(null, evt));
     });
   },
@@ -11017,11 +12227,12 @@ module.exports = {
       // exclude them from the index too — otherwise "sound-index / sound-count" can read
       // e.g. 3 / 2 when the playing sound sits after a dead one. Lazy function so builds
       // without the token skip the O(n) walk (the old eager indexOf ran on every build).
+      // A saved-list sound's position is in that list (blocked ones are skipped there too).
       .replace(soundIndexRE, () => {
         if (!data.sound) return 0;
         let idx = 0;
-        for (const s of Player.sounds) {
-          !s.error && idx++;
+        for (const s of soundList(data.sound)) {
+          !s.error && !s.disallow && idx++;
           if (s === data.sound) return idx;
         }
         return 0;
@@ -11030,11 +12241,12 @@ module.exports = {
       // excluded. The dead total is exposed separately via the `dead-count` token and
       // the `d:{ }` block (shown only when something is dead). Computed lazily so
       // templates without the token (e.g. the per-sound row template) skip the scan.
-      .replace(soundCountRE, () => Player.sounds.reduce((n, s) => s.error ? n : n + 1, 0))
+      // While a saved-list sound plays it's that list's total.
+      .replace(soundCountRE, () => soundList(Player.playing).reduce((n, s) => s.error || s.disallow ? n : n + 1, 0))
       .replace(deadCountRE, () => Player.sounds.reduce((n, s) => s.error ? n + 1 : n, 0))
       .replace(removedCountRE, () => Player.playlist.removedCount())
       .replace(soundFilterCountRE, Player.filteredSounds.length));
-    !data.ignoreVersion && (html = html.replace(/%v/g, "3.7.3.632"));
+    !data.ignoreVersion && (html = html.replace(/%v/g, "3.7.3.650"));
 
     // Apply any specific replacements
     if (data.replacements) {
@@ -11101,6 +12313,8 @@ module.exports = {
     // suppresses the per-sound 'add'/'remove' cascade) still refresh the count
     // exactly once at the end.
     hasCount && events.push('add', 'remove', 'filters-applied', 'dead-change');
+    // The count is the saved list's while one of its sounds plays, so it changes with the sound.
+    hasCount && property !== 'rowTemplate' && events.push('playsound', 'stop');
     // The row template handles this itself to avoid a full playlist render.
     // hasSoundProp/hasIndex/hasPlaying also subscribe to 'filters-applied' so
     // bulk applyFilters refreshes the dependent template even when its
@@ -11124,8 +12338,11 @@ module.exports = {
       // Buttons for the selected sound appear, disappear and act on it, so follow it.
       // (The row template's rows are rebuilt by the playlist itself.)
       buttonConf.requireSound && property !== 'rowTemplate' && events.push('playsound', 'stop', 'filters-applied');
-      // If user text is given then the display doesn't change.
-      if (!match[2] && buttonConf.property) {
+      // The star fills in or empties when the sound is starred anywhere (rows too).
+      buttonConf.tplName === 'favourite' && events.push('library-change');
+      // Even with user text the button's class (muted) and title follow the value, so
+      // it still has to re-render when the value changes.
+      if (buttonConf.property) {
         config.push(buttonConf.property);
       }
     }
@@ -11482,9 +12699,14 @@ module.exports = [
   {
     property: 'fatboxRerouter',
     title: 'Fatbox Rerouter',
-    description: 'Reroute all catbox.moe sounds through the fatbox.moe mirror.',
-    default: false,
-    displayGroup: 'Filter'
+    description: 'Load catbox.moe sounds from the fatbox.moe mirror: only when catbox fails (On error), for every sound (Always), or never (Off).',
+    default: 'error',
+    displayGroup: 'Filter',
+    options: {
+      off: 'Off',
+      error: 'On error',
+      always: 'Always'
+    }
   },
   {
     property: 'allow',
@@ -11790,6 +13012,12 @@ module.exports = [
         allowFocusedInput: true
       },
       {
+        property: 'hotkey_bindings.favourite',
+        title: 'Favourite',
+        keyHandler: () => Player.playing && Player.favourites.toggle(Player.playing),
+        default: { key: '' }
+      },
+      {
         property: 'hotkey_bindings.scrollToPlaying',
         title: 'Jump To Playing',
         keyHandler: () => Player.playlist.scrollToPlaying(),
@@ -12009,6 +13237,7 @@ module.exports = [
     actions: [ { title: 'Reset', handler: 'settings.reset("footerTemplate")', mods: '.prevent' } ],
     default: 'playing-button:"sound-index /&nbsp;" sound-count sounds d:{ (+ dead-count dead)} r:{ restore-link:"&nbsp;(removed-count removed)"}\n'
 			+ '<div class="fcsp-col"></div>\n'
+			+ 'favourite-button '
 			+ 'p:{\n'
 			+ '		post-link\n'
 			+ '		Open [ image-link sound-link ]\n'
@@ -12155,6 +13384,8 @@ module.exports = {
   soundwave: (__webpack_require__(/*! ../node_modules/bootstrap-icons/icons/soundwave.svg */ "./node_modules/bootstrap-icons/icons/soundwave.svg")["default"]),
   speaker: (__webpack_require__(/*! ../node_modules/bootstrap-icons/icons/speaker.svg */ "./node_modules/bootstrap-icons/icons/speaker.svg")["default"]),
   square: (__webpack_require__(/*! ../node_modules/bootstrap-icons/icons/square.svg */ "./node_modules/bootstrap-icons/icons/square.svg")["default"]),
+  star: (__webpack_require__(/*! ../node_modules/bootstrap-icons/icons/star.svg */ "./node_modules/bootstrap-icons/icons/star.svg")["default"]),
+  starFill: (__webpack_require__(/*! ../node_modules/bootstrap-icons/icons/star-fill.svg */ "./node_modules/bootstrap-icons/icons/star-fill.svg")["default"]),
   tools: (__webpack_require__(/*! ../node_modules/bootstrap-icons/icons/tools.svg */ "./node_modules/bootstrap-icons/icons/tools.svg")["default"]),
   trash: (__webpack_require__(/*! ../node_modules/bootstrap-icons/icons/trash.svg */ "./node_modules/bootstrap-icons/icons/trash.svg")["default"]),
   volumeMute: (__webpack_require__(/*! ../node_modules/bootstrap-icons/icons/volume-mute.svg */ "./node_modules/bootstrap-icons/icons/volume-mute.svg")["default"]).replace(/viewBox="[^"]+"/, 'viewBox="1 1 14 14"'),
@@ -12166,12 +13397,145 @@ module.exports = {
 
 /***/ },
 
+/***/ "./src/library.js"
+/*!************************!*\
+  !*** ./src/library.js ***!
+  \************************/
+(module) {
+
+// Pure data helpers for Favourites and Recently played. Must not touch `Player` or `GM`.
+
+/** Maximum number of entries kept in the recently played list. */
+const RECENT_CAP = 200;
+
+/** Normalizes a sound link to a comparison key: lower-case with the protocol stripped. */
+function keyOf(src) {
+  return String(src).toLowerCase().replace(/^(https?:)?\/\//, '');
+}
+
+/** Builds a library entry from a sound and where it came from, or null for local/src-less sounds. */
+function entryFromSound(sound, origin, now) {
+  if (!sound || sound.local) return null;
+  // Store the original link (not a mirror rewrite) so entries survive mirror changes.
+  const src = sound._origSrc || sound.src;
+  if (!src) return null;
+  origin = origin || {};
+  const entry = {
+    key: keyOf(src),
+    src,
+    title: sound.title,
+    name: sound.name,
+    image: sound.image,
+    thumb: sound.thumb,
+    filename: sound.filename,
+    imageMD5: sound.imageMD5,
+    standaloneVideo: sound.standaloneVideo,
+    board: origin.board,
+    thread: origin.thread,
+    post: sound.post || origin.post,
+    site: origin.site,
+    // The site's post anchor prefix ('p' on 4chan, none on FoolFuuka archives) for the "from" link.
+    postPrefix: origin.postPrefix,
+    at: now
+  };
+  // Drop undefined fields so stored JSON stays compact.
+  Object.keys(entry).forEach(k => entry[k] === undefined && delete entry[k]);
+  return entry;
+}
+
+/** A new, empty library. */
+function empty() {
+  return { version: 1, favourites: [], recent: [] };
+}
+
+/** Whether a stored entry is well-formed and has a safe (http/https/protocol-relative) src. */
+function validEntry(e) {
+  return !!e && typeof e === 'object' && typeof e.src === 'string' && /^(https?:)?\/\//i.test(e.src);
+}
+
+/**
+ * Keeps only valid entries, deduped by key (first wins). The key is always worked out from src
+ * (a stored one can be stale or hand-edited), and a protocol-relative src gets https.
+ */
+function cleanList(list) {
+  const seen = new Set();
+  return (Array.isArray(list) ? list : []).filter(validEntry).map(e => {
+    const src = e.src.replace(/^\/\//, 'https://');
+    return { ...e, src, key: keyOf(src) };
+  }).filter(e => {
+    if (seen.has(e.key)) return false;
+    seen.add(e.key);
+    return true;
+  });
+}
+
+/** Coerces untrusted stored data into a valid library; never throws. */
+function validate(raw) {
+  if (!raw || typeof raw !== 'object') return empty();
+  return {
+    version: 1,
+    favourites: cleanList(raw.favourites),
+    recent: cleanList(raw.recent).slice(0, RECENT_CAP)
+  };
+}
+
+/** Whether `key` is in the favourites. */
+function isFavourite(lib, key) {
+  return lib.favourites.some(e => e.key === key);
+}
+
+/** Returns a library with `entry` prepended to favourites (no-op if already present). */
+function addFavourite(lib, entry) {
+  if (isFavourite(lib, entry.key)) return lib;
+  return { ...lib, favourites: [ entry, ...lib.favourites ] };
+}
+
+/** Returns a library without the favourite `key`. */
+function removeFavourite(lib, key) {
+  return { ...lib, favourites: lib.favourites.filter(e => e.key !== key) };
+}
+
+/** Returns a library without the recent entry `key`. */
+function removeRecent(lib, key) {
+  return { ...lib, recent: lib.recent.filter(e => e.key !== key) };
+}
+
+/** Returns a library with an empty recent list. */
+function clearRecent(lib) {
+  return { ...lib, recent: [] };
+}
+
+/** Returns a library with `entry` moved/added to the front of recent, capped at RECENT_CAP. */
+function recordRecent(lib, entry) {
+  return { ...lib, recent: [ entry, ...lib.recent.filter(e => e.key !== entry.key) ].slice(0, RECENT_CAP) };
+}
+
+/** Appends entries from `incoming` whose key isn't already present; existing entries stay in place. */
+function merge(lib, incoming) {
+  const inc = validate(incoming);
+  const add = (mine, theirs) => {
+    const have = new Set(mine.map(e => e.key));
+    return mine.concat(theirs.filter(e => !have.has(e.key)));
+  };
+  return {
+    ...lib,
+    favourites: add(lib.favourites, inc.favourites),
+    recent: add(lib.recent, inc.recent).slice(0, RECENT_CAP)
+  };
+}
+
+module.exports = { RECENT_CAP, keyOf, entryFromSound, empty, validate, isFavourite, addFavourite, removeFavourite, removeRecent, clearRecent, recordRecent, merge };
+
+
+/***/ },
+
 /***/ "./src/migrations.js"
 /*!***************************!*\
   !*** ./src/migrations.js ***!
   \***************************/
-(module) {
+(module, __unused_webpack_exports, __webpack_require__) {
 
+/* provided dependency */ var _ = __webpack_require__(/*! ./src/_ */ "./src/_.js");
 // Migrations must return { [prop]: [ previous, updated ], ... }
 module.exports = [
   {
@@ -12313,8 +13677,123 @@ module.exports = [
       Player.config.footerTemplate = updated;
       return { footerTemplate: [ tpl, updated ] };
     }
+  },
+  {
+    version: '3.8.0',
+    name: 'fatbox-rerouter-modes',
+    // The Fatbox Rerouter was an on/off switch and is now Off / On error / Always. Loading
+    // rejects the stored boolean as the wrong type, so read it from the raw settings: a
+    // user who had it on keeps rerouting everything (Always).
+    async run(settings) {
+      const old = _.get(settings, 'fatboxRerouter');
+      if ((old !== true && old !== 'true') || Player.config.fatboxRerouter === 'always') {
+        return {};
+      }
+      const previous = Player.config.fatboxRerouter;
+      Player.config.fatboxRerouter = 'always';
+      return { fatboxRerouter: [ previous, 'always' ] };
+    }
+  },
+  {
+    version: '3.8.0',
+    name: 'add-favourite-button-to-footer',
+    async run() {
+      // Put the star button on its own line right after the footer's column break, the
+      // same spot as in the new default footer. A footer without that break is left alone.
+      const tpl = Player.config.footerTemplate;
+      const marker = '<div class="fcsp-col"></div>\n';
+      if (typeof tpl !== 'string' || tpl.includes('favourite-button') || !tpl.includes(marker)) {
+        return {};
+      }
+      const updated = tpl.replace(marker, marker + 'favourite-button\n');
+      Player.config.footerTemplate = updated;
+      return { footerTemplate: [ tpl, updated ] };
+    }
   }
 ];
+
+
+/***/ },
+
+/***/ "./src/mirror.js"
+/*!***********************!*\
+  !*** ./src/mirror.js ***!
+  \***********************/
+(module) {
+
+// Pure helpers for the catbox.moe -> fatbox.moe mirror fallback. Must not touch `Player`.
+
+// Hostname-anchored: requires // (or userinfo@) immediately before the matched
+// host, and a path/port/query/fragment/end immediately after. So substrings
+// in paths or query strings don't match, and `xcatbox.moe` doesn't either.
+const catboxHostReplaceRE = /(\/\/(?:[^/?#]*@)?(?:[^/?#]*\.)?)catbox\.moe(?=[:/?#]|$)/i;
+const fatboxHostReplaceRE = /(\/\/(?:[^/?#]*@)?(?:[^/?#]*\.)?)fatbox\.moe(?=[:/?#]|$)/i;
+
+/** Whether `src` is hosted on catbox.moe (or a subdomain). */
+function isCatbox(src) {
+  return !!src && catboxHostReplaceRE.test(src);
+}
+
+/** Whether `src` is hosted on fatbox.moe (or a subdomain). */
+function isFatbox(src) {
+  return !!src && fatboxHostReplaceRE.test(src);
+}
+
+/** Swaps the catbox host for fatbox, leaving every other byte of the URL untouched. */
+function toFatbox(src) {
+  return src ? src.replace(catboxHostReplaceRE, '$1fatbox.moe') : src;
+}
+
+/** Normalizes a stored setting to 'off', 'error' or 'always'; the legacy boolean true (or its stringified form) means 'always'. */
+function normalizeMode(value) {
+  if (value === true || value === 'true' || value === 'always') return 'always';
+  return value === 'off' ? 'off' : 'error';
+}
+
+/** The URL to use up front: the fatbox mirror only in 'always' mode. */
+function rerouteSrc(src, mode) {
+  return normalizeMode(mode) === 'always' ? toFatbox(src) : src;
+}
+
+/** The mirror URL to retry with after `src` failed, or null when there is none. */
+function alternateSrc(src, origSrc, mode) {
+  mode = normalizeMode(mode);
+  if (mode === 'off' || !src) return null;
+  if (isCatbox(src)) return toFatbox(src);
+  // Always mode started on fatbox: fall back to the original catbox link, if it was one.
+  if (isFatbox(src) && mode === 'always' && isCatbox(origSrc)) return origSrc;
+  return null;
+}
+
+/** Whether an error is a deliberate abort rather than a request failure. */
+function isAbort(err) {
+  return !!err && (err.aborted === true || err.name === 'AbortError');
+}
+
+/**
+ * Runs start(src); if it fails (not by abort) and `alt` is set, runs start(alt) once and calls
+ * onSwitch(alt) when that succeeds. The returned promise's abort() cancels the current request
+ * and any pending retry.
+ */
+function retryOnMirror(start, src, alt, onSwitch) {
+  let current = null;
+  let aborted = false;
+  const run = url => (current = start(url));
+  const promise = run(src).catch(err => {
+    if (!alt || aborted || isAbort(err)) throw err;
+    return run(alt).then(result => {
+      if (onSwitch) onSwitch(alt);
+      return result;
+    });
+  });
+  promise.abort = () => {
+    aborted = true;
+    if (current && current.abort) current.abort();
+  };
+  return promise;
+}
+
+module.exports = { isCatbox, isFatbox, toFatbox, normalizeMode, rerouteSrc, alternateSrc, retryOnMirror };
 
 
 /***/ },
@@ -12334,6 +13813,7 @@ const components = {
   colorpicker: __webpack_require__(/*! ./components/settings/colorpicker */ "./src/components/settings/colorpicker.js"),
   controls: __webpack_require__(/*! ./components/controls */ "./src/components/controls/index.js"),
   display: __webpack_require__(/*! ./components/display */ "./src/components/display/index.js"),
+  favourites: __webpack_require__(/*! ./components/favourites */ "./src/components/favourites/index.js"),
   footer: __webpack_require__(/*! ./components/footer */ "./src/components/footer/index.js"),
   header: __webpack_require__(/*! ./components/header */ "./src/components/header/index.js"),
   hotkeys: __webpack_require__(/*! ./components/hotkeys */ "./src/components/hotkeys/index.js"),
@@ -12360,6 +13840,10 @@ const Player =
 
       audio: new Audio(),
       sounds: [],
+      // null, not undefined: a lookup that finds no sound mustn't match "nothing playing".
+      playing: null,
+      // The saved list (favourites or recent) next/previous follow, or null for the thread.
+      queue: null,
       filteredSounds: [],
       isHidden: true,
       container: null,
@@ -12469,6 +13953,26 @@ const Player =
       allSounds(fn) {
         const snapshot = Player.sounds.concat(Player.filteredSounds);
         snapshot.forEach(fn);
+      },
+
+      /**
+       * The sound with an id from a template: the thread's sounds first, then the saved list
+       * being played (its lib-<tab>-N sounds are never in Player.sounds). Undefined when it's neither.
+       */
+      findSound(id) {
+        return Player.findSoundBy(s => s.id === id);
+      },
+
+      /**
+       * The first sound matching a predicate, from everywhere a sound can be listed: the
+       * thread's sounds, the filtered ones, the ones removed from the playlist, then the saved
+       * list being played. Undefined when none matches.
+       */
+      findSoundBy(pred) {
+        return Player.sounds.find(pred)
+          || Player.filteredSounds.find(pred)
+          || [ ...(Player.playlist && Player.playlist._removed || new Map()).values() ].find(pred)
+          || (Player.queue && Player.queue.sounds || []).find(pred);
       },
 
       /**
@@ -12932,6 +14436,66 @@ span.${ns}-chan-x-controls .${ns}-current-time, span.${ns}-chan-x-controls .${ns
     transform: rotate(360deg);
   }
 }
+.${ns}-favourites .${ns}-favourites-actions {
+  margin: 0.25rem 0 0.5rem;
+}
+.${ns}-favourites .${ns}-favourites-empty {
+  margin: 1rem 0.25rem;
+  opacity: 0.7;
+}
+.${ns}-favourites table {
+  border-top: solid 1px var(--fcsp-border);
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.${ns}-favourites table td {
+  text-align: left;
+  padding: 0.25rem;
+  vertical-align: middle;
+}
+.${ns}-favourites .${ns}-favourites-body tr {
+  background: var(--fcsp-even-row);
+  cursor: pointer;
+}
+.${ns}-favourites .${ns}-favourites-body tr:nth-child(2n) {
+  background: var(--fcsp-odd-row);
+}
+.${ns}-favourites .${ns}-favourites-body tr.playing {
+  font-weight: 600;
+}
+.${ns}-favourites .${ns}-favourites-body tr.${ns}-disallowed {
+  opacity: 0.5;
+  cursor: default;
+}
+.${ns}-favourites .${ns}-favourites-body tr.${ns}-dead {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+.${ns}-favourites .${ns}-favourites-thumb {
+  width: 2.5rem;
+}
+.${ns}-favourites .${ns}-favourites-thumb img {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: cover;
+}
+.${ns}-favourites .${ns}-favourites-title {
+  overflow: hidden;
+}
+.${ns}-favourites .${ns}-favourites-from {
+  font-size: 0.85em;
+}
+.${ns}-favourites .${ns}-favourites-actions-cell {
+  width: 3rem;
+  white-space: nowrap;
+  text-align: right;
+}
+.${ns}-favourites .${ns}-favourites-actions-cell a {
+  text-decoration: none;
+}
+
 .${ns}-header, .${ns}-footer {
   text-align: center;
   padding: 0.125rem;
@@ -13740,7 +15304,7 @@ pre.option {
   background: var(--fcsp-border);
 }
 
-.${ns}-threads, .${ns}-settings, .${ns}-tools, .${ns}-player, .fullscreen-details {
+.${ns}-threads, .${ns}-favourites, .${ns}-settings, .${ns}-tools, .${ns}-player, .fullscreen-details {
   display: none;
 }
 
@@ -13749,6 +15313,10 @@ pre.option {
 }
 
 #${ns}-container[data-view-style=threads] .${ns}-threads {
+  display: block;
+}
+
+#${ns}-container[data-view-style=favourites] .${ns}-favourites {
   display: block;
 }
 
